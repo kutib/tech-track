@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Track — 2026-12-20</title>
+<meta name="description" content="Daily chief-architect briefing: cloud, AI, cybersecurity, software, agentic SDLC, search engines and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;--surface:#fffdf8;--surface-alt:#efe9dc;
+  --text:#14213d;--dim:#5b6472;--border:#ddd5c3;
+  --accent:#b45309;--on-accent:#fffdf8;
+  --navy:#14213d;--cream:#f7f5ef;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1420;--surface:#16202f;--surface-alt:#1d2a3d;
+    --text:#eef1f6;--dim:#9aa7b8;--border:#2b3a4f;
+    --accent:#f59e0b;--on-accent:#1a1205;
+    --navy:#eef1f6;--cream:#0e1420;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:768px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+  background:rgba(247,245,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(prefers-color-scheme:dark){header{background:rgba(14,20,32,.88)}}
+.header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--accent);flex:none}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.header-note{margin-left:auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){.header-note{display:none}}
+
+/* Executive take */
+.exec{padding-top:26px;padding-bottom:20px;border-bottom:2px solid var(--text)}
+.meta-line{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.exec h1{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.18;margin:10px 0 14px}
+@media(min-width:641px){.exec h1{font-size:36px}}
+.exec ul{margin:0;padding:0;list-style:none}
+.exec li{position:relative;padding-left:18px;margin:8px 0;font-size:15px}
+.exec li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exec-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.updated{color:var(--dim);font-size:13px}
+.mark-all{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:36px}
+.mark-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Controls */
+.controls{padding-top:18px}
+.search{width:100%;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.search::placeholder{color:var(--dim)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.chip{font:inherit;font-size:12.5px;font-weight:600;border:none;border-radius:999px;padding:7px 13px;
+  cursor:pointer;color:#fff;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip .count{font-family:var(--mono);font-size:11px;font-weight:500;opacity:.85}
+.chip-all{background:var(--navy);color:var(--cream)}
+.chip.dimmed{opacity:.45}
+.chip-hide{margin-left:auto;background:var(--surface);color:var(--dim);border:1px solid var(--border)}
+.chip-hide[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy);opacity:1}
+
+/* Sections + story rows */
+section.cat{margin-top:30px}
+section.cat>h2,.view>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--cat,var(--text));display:flex;align-items:baseline;gap:10px}
+section.cat>h2 .count{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500}
+.view{padding-top:26px}
+.view>h2{border-bottom:2px solid var(--text)}
+.top-signals{margin-top:30px}
+.top-signals>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.signal{display:flex;gap:12px;align-items:flex-start}
+.rank{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;padding-top:16px;min-width:26px;text-align:center}
+.signal .story{flex:1;min-width:0}
+
+.story{display:flex;gap:10px;padding:16px 0;border-bottom:1px solid var(--border)}
+.story-main{flex:1;min-width:0}
+.story.is-read .story-main,.story.is-read+.x{opacity:.55}
+.story.is-read .story-actions{opacity:.55}
+.story.is-read:focus-within .story-main,.story.is-read:focus-within .story-actions{opacity:1}
+.story .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.cat-pill{color:#fff;font-weight:600;font-size:11px;letter-spacing:.02em;border-radius:999px;padding:2.5px 9px;white-space:nowrap}
+.story .src{font-weight:600;color:var(--text)}
+.story time{font-family:var(--mono);font-size:11.5px}
+.score{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--text)}
+.story h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;margin:7px 0 5px}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.summary{margin:0;color:var(--dim);font-size:14px}
+.why{margin:7px 0 0;font-size:14px}
+.why-label{font-weight:600}
+.tags{margin:7px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-word}
+
+.story-actions{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.icon-btn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.mark-all:focus-visible,.show-all:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.bookmark .check{display:none}
+.bookmark[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bookmark[aria-pressed="true"] .bm-body{fill:var(--accent)}
+.bookmark[aria-pressed="true"] .check{display:block;stroke:var(--on-accent)}
+.read-btn .eye-off{display:none}
+.read-btn[aria-pressed="true"] .eye{display:none}
+.read-btn[aria-pressed="true"] .eye-off{display:block}
+
+.show-all{font:inherit;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--accent);
+  cursor:pointer;padding:12px 2px;min-height:36px}
+.empty{color:var(--dim);font-size:15px;padding:28px 0}
+[hidden]{display:none!important}
+
+/* Sources */
+.source-group{margin-top:22px}
+.source-group h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 8px;
+  display:flex;align-items:center;gap:8px}
+.source-group ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+@media(max-width:560px){.source-group ul{columns:1}}
+.source-group li{padding:5px 0;border-bottom:1px solid var(--border);font-size:14.5px;break-inside:avoid}
+
+footer{margin-top:44px;padding:20px 0 44px;border-top:1px solid var(--border);color:var(--dim);font-size:13px}
+footer p{margin:5px 0}
+</style></head><body>
+<header><div class="wrap header-in">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Daily Tech Briefing</span></div>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button type="button" class="tab" data-view="briefing" role="tab" aria-selected="true">Briefing</button>
+<button type="button" class="tab" data-view="saved" role="tab" aria-selected="false">Saved <span id="saved-count">(0)</span></button>
+<button type="button" class="tab" data-view="sources" role="tab" aria-selected="false">Sources</button>
+</nav>
+<span class="header-note">New briefing daily approx 7:30 AM</span>
+</div></header>
+<main class="wrap">
+<div id="view-briefing">
+<div class="exec">
+<div class="meta-line">Sunday, December 20, 2026 · 18 stories · <span id="unread-count">18 unread</span></div>
+<h1>AI throughput is outrunning review, verification, observability, and patching across the software stack.</h1>
+<ul><li>OpenAI reached one million PRs in about six years, then two million in about six months; invest accordingly in requirements, review, source control, and testing.</li><li>Anthropic&#x27;s Rattle embeds formal verification in builds for AI-generated code, while agents can answer wrongly with green dashboards; require correctness checks beyond traditional operational metrics.</li><li>Google Project Zero triggered a critical Linux TCP flaw over ordinary TCP in lab test, so disabling Multipath TCP is not sufficient protection; apply October kernel fix.</li><li>Microsoft patched 1,300+ flaws but warns attackers exploit an unpatched Exchange Outlook Web Access bug; CISA lists exploited Acronis Backup flaws; triage Exchange exposure and inventory cPanel plugins.</li><li>Cloudflare&#x27;s beta Spend Management adds alerts, limits, and automatic pausing for Workers and Durable Objects; treat usage-based platforms as needing explicit cost circuit-breakers.</li></ul>
+<div class="exec-foot"><span class="updated" id="updated-at" data-iso="2026-12-20T05:14:02.541Z">Updated Dec 20, 2026, 05:14 UTC</span><button type="button" class="mark-all" id="mark-all-read">Mark all read</button></div>
+</div>
+<div class="controls">
+<input id="q" class="search" type="search" placeholder="Search titles, summaries, sources, tags…" aria-label="Search stories">
+<div class="chips"><button type="button" class="chip chip-all" data-cat="all" aria-pressed="true">All <span class="count">18</span></button><button type="button" class="chip" data-cat="cloud" aria-pressed="false" style="background:#2563eb">Cloud <span class="count">1</span></button><button type="button" class="chip" data-cat="ai" aria-pressed="false" style="background:#7c3aed">AI <span class="count">7</span></button><button type="button" class="chip" data-cat="cyber" aria-pressed="false" style="background:#dc2626">Cybersecurity <span class="count">6</span></button><button type="button" class="chip" data-cat="software" aria-pressed="false" style="background:#0f766e">Software <span class="count">1</span></button><button type="button" class="chip" data-cat="agentic-sdlc" aria-pressed="false" style="background:#16a34a">Agentic SDLC <span class="count">2</span></button><button type="button" class="chip" data-cat="search" aria-pressed="false" style="background:#ea580c">Search Engines <span class="count">1</span></button><button type="button" class="chip" data-cat="data" aria-pressed="false" style="background:#4f46e5">Data Engineering <span class="count">0</span></button><button type="button" class="chip chip-hide" id="hide-read" aria-pressed="false">Hide read</button></div>
+</div>
+<div class="top-signals" id="top-signals"><h2>Top signals</h2><div class="signal"><span class="rank" style="color:#dc2626">1</span><article class="story" data-url="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-19T07:23:54.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a></h3>
+<p class="summary">Google Project Zero researcher Jann Horn triggered a critical Linux kernel TCP flaw over a single ordinary TCP connection in a lab test. The test used a modified kernel; the report says servers are not out of reach merely because Multipath TCP is off, and a kernel fix has been available since October.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical kernel exposure may affect ordinary TCP servers, so disabling Multipath TCP is not sufficient mitigation.</p>
+<p class="tags">#linux #kernel #tcp #project-zero</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">2</span><article class="story" data-url="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-19T06:49:06.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</a></h3>
+<p class="summary">CISA added two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WebHost Manager on Linux to its Known Exploited Vulnerabilities catalog following reports of active exploitation.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Actively exploited backup and hosting plugin flaws require urgent patching and exposure review.</p>
+<p class="tags">#CISA-KEV #Acronis #cPanel #Linux</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">3</span><article class="story" data-url="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">Krebs on Security</span><span aria-hidden="true">·</span><time datetime="2026-12-09T00:42:14.000Z">Dec 9, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener noreferrer">Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day</a></h3>
+<p class="summary">Microsoft released updates for more than 1,300 security holes in Windows and related software, its second-largest Patch Tuesday ever. It warned attackers are exploiting a critical unpatched Outlook Web Access bug to read or send email from vulnerable Exchange Server mailboxes.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Actively exploited Exchange flaw plus a very large patch release demand urgent exposure assessment and patching.</p>
+<p class="tags">#microsoft #patch-tuesday #exchange #zero-day</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#16a34a">4</span><article class="story" data-url="https://www.infoq.com/news/2026/12/openai-software-factory/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-19T14:17:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/openai-software-factory/" target="_blank" rel="noopener noreferrer">OpenAI at QCon AI NY 2026: How AI Reshapes Organizations</a></h3>
+<p class="summary">Jason Zhou said OpenAI&#x27;s software factory moved the bottleneck from writing code to requirements, review, source control, and testing. OpenAI took about six years to reach one million pull requests and about six months to reach two million.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> AI delivery shifts bottlenecks to requirements, review, source control, and testing, requiring redesign of engineering controls.</p>
+<p class="tags">#openai #software-factory #code-review #pull-requests</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#0f766e">5</span><article class="story" data-url="https://thenewstack.io/anthropic-rattle-verified-language/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-19T15:30:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thenewstack.io/anthropic-rattle-verified-language/" target="_blank" rel="noopener noreferrer">Anthropic built a programming language to verify AI-generated code — but there’s a catch</a></h3>
+<p class="summary">Anthropic released Rattle, a Rust-like programming language that incorporates formal verification into the build process to verify AI-generated code.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Formal verification in the build could change assurance practices for AI-generated code, despite an unspecified catch.</p>
+<p class="tags">#Rattle #formal-verification #AI-generated-code #programming-languages</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Anthropic built a programming language to verify AI-generated code — but there’s a catch" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Anthropic built a programming language to verify AI-generated code — but there’s a catch" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div></div>
+<section class="cat" data-section="cloud" style="--cat:#2563eb"><h2>Cloud <span class="count">1 stories</span></h2><article class="story" data-url="https://www.infoq.com/news/2026/12/cloudflare-spending-limits/" data-cat="cloud">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#2563eb">Cloud</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-19T10:29:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/cloudflare-spending-limits/" target="_blank" rel="noopener noreferrer">Cloudflare Introduces Spending Limits for Workers and Durable Objects</a></h3>
+<p class="summary">Cloudflare&#x27;s beta Spend Management lets pay-as-you-go customers set spending limits and receive alerts as usage approaches predefined thresholds. It initially covers Workers and Durable Objects and can automatically pause billable activity.</p>
+<p class="why"><span class="why-label" style="color:#2563eb">Architect lens:</span> Native spending limits and automatic pauses can prevent runaway serverless costs and shape workload design.</p>
+<p class="tags">#cloudflare #workers #durable-objects #spend-management</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Cloudflare Introduces Spending Limits for Workers and Durable Objects" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Cloudflare Introduces Spending Limits for Workers and Durable Objects" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="ai" style="--cat:#7c3aed"><h2>AI <span class="count">7 stories</span></h2><article class="story" data-url="https://thenewstack.io/ai-agent-observability-decisions/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-19T15:30:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thenewstack.io/ai-agent-observability-decisions/" target="_blank" rel="noopener noreferrer">Your agent’s answer was wrong. Every dashboard showed green.</a></h3>
+<p class="summary">An agent can provide a wrong answer while every dashboard shows green, appearing successful by traditional measures.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Traditional monitoring can miss incorrect agent outputs, requiring outcome-level evaluation beyond system health dashboards.</p>
+<p class="tags">#agents #observability #evaluation #reliability</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Your agent’s answer was wrong. Every dashboard showed green." title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Your agent’s answer was wrong. Every dashboard showed green." title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">Netflix TechBlog</span><span aria-hidden="true">·</span><time datetime="2026-12-19T11:16:31.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4" target="_blank" rel="noopener noreferrer">Generative Recommendation at Netflix with Semantic IDs</a></h3>
+<p class="summary">Netflix&#x27;s post on generative recommendation with semantic IDs notes that a newly released show has a synopsis, cast, and story information but little viewing history.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Semantic-ID recommendation architecture may help match new content to audiences despite sparse viewing history.</p>
+<p class="tags">#netflix #recommendations #semantic-ids #new-shows</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Generative Recommendation at Netflix with Semantic IDs" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Generative Recommendation at Netflix with Semantic IDs" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-19T15:00:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review" target="_blank" rel="noopener noreferrer">The year AI got better, and the backlash got worse</a></h3>
+<p class="summary">Hayden Field returns for The Verge&#x27;s end-of-year AI review, answering questions about AI and its coverage. The piece frames the year as AI&#x27;s shift from chatbots to agents, with much more capable models and a worsening backlash.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Signals agent capabilities and public backlash are now central constraints on enterprise AI adoption and governance.</p>
+<p class="tags">#ai-agents #model-capabilities #backlash #year-in-review</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: The year AI got better, and the backlash got worse" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: The year AI got better, and the backlash got worse" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://blog.bytebytego.com/p/ep237-top-ai-lab-model-families" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">ByteByteGo</span><span aria-hidden="true">·</span><time datetime="2026-12-19T16:31:17.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://blog.bytebytego.com/p/ep237-top-ai-lab-model-families" target="_blank" rel="noopener noreferrer">EP237: Top AI Lab Model Families</a></h3>
+<p class="summary">ByteByteGo covers top AI lab model families. It notes that every top AI lab now offers a family of models, and most extend beyond text.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Choosing among model families that extend beyond text affects platform capability and vendor-selection decisions.</p>
+<p class="tags">#ai-models #model-families #beyond-text</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: EP237: Top AI Lab Model Families" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: EP237: Top AI Lab Model Families" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-19T14:00:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games" target="_blank" rel="noopener noreferrer">Of course AI can’t make GTA VI</a></h3>
+<p class="summary">The Verge argues that GTA VI, described as the year&#x27;s biggest and most influential cultural piece and the biggest video-game launch ever in the US, was made by people. It calls the game a huge technical achievement filled with carefully crafted details.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Mainly cultural commentary, with limited direct implications for enterprise architecture or platform decisions.</p>
+<p class="tags">#gta-vi #games #creativity #human-made</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Of course AI can’t make GTA VI" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Of course AI can’t make GTA VI" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://www.wired.com/story/dune-ai-weapons-warfare/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">WIRED · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-19T11:00:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.wired.com/story/dune-ai-weapons-warfare/" target="_blank" rel="noopener noreferrer">The ‘Dune’ Universe Hates AI Weapons. We All Should</a></h3>
+<p class="summary">WIRED contrasts Dune&#x27;s universe, where thinking machines are banned, with AI weapons. It suggests 21st-century humans should pay attention.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Ethical framing for AI weapons, but little direct guidance for enterprise systems architecture.</p>
+<p class="tags">#dune #ai-weapons #ethics</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: The ‘Dune’ Universe Hates AI Weapons. We All Should" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: The ‘Dune’ Universe Hates AI Weapons. We All Should" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://www.theverge.com/tech/1059462/best-things-installer-2026" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-19T13:00:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">1.0</span></div>
+<h3><a href="https://www.theverge.com/tech/1059462/best-things-installer-2026" target="_blank" rel="noopener noreferrer">Our favorite Installer things of 2026</a></h3>
+<p class="summary">Installer No. 156 is a guide to notable items, including reading about Mira Murati, AI computers, and professional stone skimmers.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> General-interest roundup with little direct platform, architecture, or engineering impact for chief architects.</p>
+<p class="tags">#newsletter #roundup #AI-computers</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Our favorite Installer things of 2026" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Our favorite Installer things of 2026" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><button type="button" class="show-all" data-section="ai" aria-expanded="false">Show all 7 AI stories</button></section><section class="cat" data-section="cyber" style="--cat:#dc2626"><h2>Cybersecurity <span class="count">6 stories</span></h2><article class="story" data-url="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-19T07:23:54.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a></h3>
+<p class="summary">Google Project Zero researcher Jann Horn triggered a critical Linux kernel TCP flaw over a single ordinary TCP connection in a lab test. The test used a modified kernel; the report says servers are not out of reach merely because Multipath TCP is off, and a kernel fix has been available since October.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical kernel exposure may affect ordinary TCP servers, so disabling Multipath TCP is not sufficient mitigation.</p>
+<p class="tags">#linux #kernel #tcp #project-zero</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-19T06:49:06.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</a></h3>
+<p class="summary">CISA added two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WebHost Manager on Linux to its Known Exploited Vulnerabilities catalog following reports of active exploitation.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Actively exploited backup and hosting plugin flaws require urgent patching and exposure review.</p>
+<p class="tags">#CISA-KEV #Acronis #cPanel #Linux</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">Krebs on Security</span><span aria-hidden="true">·</span><time datetime="2026-12-09T00:42:14.000Z">Dec 9, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener noreferrer">Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day</a></h3>
+<p class="summary">Microsoft released updates for more than 1,300 security holes in Windows and related software, its second-largest Patch Tuesday ever. It warned attackers are exploiting a critical unpatched Outlook Web Access bug to read or send email from vulnerable Exchange Server mailboxes.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Actively exploited Exchange flaw plus a very large patch release demand urgent exposure assessment and patching.</p>
+<p class="tags">#microsoft #patch-tuesday #exchange #zero-day</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-19T06:57:04.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener noreferrer">Five Fake Meta Muse Apps on Apple&#x27;s App Store Hijack Facebook Accounts Despite 2FA</a></h3>
+<p class="summary">The headline reports five fake Meta Muse apps on Apple&#x27;s App Store hijack Facebook accounts despite 2FA. The excerpt instead describes Meta&#x27;s optional Interests feature, which shares Muse users&#x27; interests and shopping preferences with Facebook and Instagram to personalize content, ads, and shopping recommendations.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Fake apps hijacking accounts despite 2FA highlight risks in app distribution, identity, and user trust.</p>
+<p class="tags">#fake-apps #app-store #account-hijack #2fa</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Five Fake Meta Muse Apps on Apple&#x27;s App Store Hijack Facebook Accounts Despite 2FA" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Five Fake Meta Muse Apps on Apple&#x27;s App Store Hijack Facebook Accounts Despite 2FA" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">WIRED · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-19T13:00:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/" target="_blank" rel="noopener noreferrer">Celebrities Aren’t the Worst Part of the Border Control Data Exposures</a></h3>
+<p class="summary">WIRED reports that multiple countries have opened investigations into widespread travel-data exposures it revealed. Affected individuals have not been notified about possible privacy risks.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Shows exposed travel data can trigger multi-country investigations while leaving affected people uninformed about privacy risk.</p>
+<p class="tags">#border-control #data-exposure #privacy #investigations</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Celebrities Aren’t the Worst Part of the Border Control Data Exposures" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Celebrities Aren’t the Worst Part of the Border Control Data Exposures" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">Krebs on Security</span><span aria-hidden="true">·</span><time datetime="2026-12-11T13:07:34.000Z">Dec 11, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/" target="_blank" rel="noopener noreferrer">Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model</a></h3>
+<p class="summary">Cryptomus, sanctioned by the UK for processing billions of dollars in transactions benefiting Russian banks, is transitioning to the name Enigmoss in its fifth reincarnation. Since the sanctions, it has adopted botnet-like infrastructure that can rapidly swap in a new customer-facing presence.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Illustrates how sanctioned services use resilient, replaceable infrastructure to evade enforcement and maintain operations.</p>
+<p class="tags">#cryptomus #sanctions #botnet-infrastructure #rebranding</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><button type="button" class="show-all" data-section="cyber" aria-expanded="false">Show all 6 Cybersecurity stories</button></section><section class="cat" data-section="software" style="--cat:#0f766e"><h2>Software <span class="count">1 stories</span></h2><article class="story" data-url="https://thenewstack.io/anthropic-rattle-verified-language/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-19T15:30:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thenewstack.io/anthropic-rattle-verified-language/" target="_blank" rel="noopener noreferrer">Anthropic built a programming language to verify AI-generated code — but there’s a catch</a></h3>
+<p class="summary">Anthropic released Rattle, a Rust-like programming language that incorporates formal verification into the build process to verify AI-generated code.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Formal verification in the build could change assurance practices for AI-generated code, despite an unspecified catch.</p>
+<p class="tags">#Rattle #formal-verification #AI-generated-code #programming-languages</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Anthropic built a programming language to verify AI-generated code — but there’s a catch" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Anthropic built a programming language to verify AI-generated code — but there’s a catch" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="agentic-sdlc" style="--cat:#16a34a"><h2>Agentic SDLC <span class="count">2 stories</span></h2><article class="story" data-url="https://www.infoq.com/news/2026/12/openai-software-factory/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-19T14:17:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/openai-software-factory/" target="_blank" rel="noopener noreferrer">OpenAI at QCon AI NY 2026: How AI Reshapes Organizations</a></h3>
+<p class="summary">Jason Zhou said OpenAI&#x27;s software factory moved the bottleneck from writing code to requirements, review, source control, and testing. OpenAI took about six years to reach one million pull requests and about six months to reach two million.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> AI delivery shifts bottlenecks to requirements, review, source control, and testing, requiring redesign of engineering controls.</p>
+<p class="tags">#openai #software-factory #code-review #pull-requests</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" data-url="https://thenewstack.io/ai-code-review-rubric-2/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-19T16:30:00.000Z">Dec 19, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thenewstack.io/ai-code-review-rubric-2/" target="_blank" rel="noopener noreferrer">One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers.</a></h3>
+<p class="summary">The New Stack describes one engineer rebuilding code review around his AI outages and why that matters for reviewers. It argues that when AI writes most of the syntax, the scarce skill on an engineering team changes.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Review practices must adapt when AI-generated code changes which engineering skills are scarce.</p>
+<p class="tags">#code-review #ai-coding #reviewers #outages</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers." title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers." title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="search" style="--cat:#ea580c"><h2>Search Engines <span class="count">1 stories</span></h2><article class="story" data-url="https://searchengineland.com/guide/ai-search-engines" data-cat="search">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#ea580c">Search Engines</span><span class="src">Search Engine Land</span><span aria-hidden="true">·</span><time datetime="">date n/a</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://searchengineland.com/guide/ai-search-engines" target="_blank" rel="noopener noreferrer">I tested 11 AI search engines: Only these 4 made the cut</a></h3>
+<p class="summary">Search Engine Land tested 11 popular and lesser-known AI search engines on accuracy, depth, user experience, and other factors, with only four making its cut. Its guide compares the top choices&#x27; pros, cons, and pricing and explains the exclusions.</p>
+<p class="why"><span class="why-label" style="color:#ea580c">Architect lens:</span> Inconsistent answers across AI search engines make evaluation essential before integrating search into products.</p>
+<p class="tags">#ai-search #evaluation #accuracy #pricing</p>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: I tested 11 AI search engines: Only these 4 made the cut" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: I tested 11 AI search engines: Only these 4 made the cut" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section>
+<p class="empty" id="empty-state" hidden>No stories match your search or filters. Try clearing the search or choosing another category.</p>
+</div>
+<div id="view-saved" class="view" hidden>
+<h2>Saved for deeper reading</h2>
+<div id="saved-list"></div>
+<p class="empty" id="saved-empty">Nothing bookmarked yet. Tap the bookmark on any story and it will wait for you here, across days.</p>
+</div>
+<div id="view-sources" class="view" hidden>
+<h2>Trusted sources</h2>
+<div class="source-group"><h3><span class="cat-pill" style="background:#2563eb">Cloud</span></h3><ul><li>AWS News Blog</li><li>Google Cloud Blog</li><li>Microsoft Azure Blog</li><li>Cloudflare Blog</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#7c3aed">AI</span></h3><ul><li>OpenAI</li><li>Google AI Blog</li><li>MIT Technology Review</li><li>The Verge · AI</li><li>WIRED · AI</li><li>Google Research</li><li>Anthropic</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#dc2626">Cybersecurity</span></h3><ul><li>Krebs on Security</li><li>The Hacker News</li><li>CISA Advisories</li><li>Dark Reading</li><li>Google Security Blog</li><li>BleepingComputer</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#0f766e">Software</span></h3><ul><li>InfoQ</li><li>The New Stack</li><li>Ars Technica · Biz &amp; IT</li><li>The Register · Software</li><li>Martin Fowler</li><li>Meta Engineering</li><li>Netflix TechBlog</li><li>ByteByteGo</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span></h3><ul><li>GitHub Blog</li><li>InfoWorld</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#ea580c">Search Engines</span></h3><ul><li>Google Search Central</li><li>Bing Blogs</li><li>Elastic Blog</li><li>Search Engine Land</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#4f46e5">Data Engineering</span></h3><ul><li>Databricks</li><li>dbt Labs Blog</li><li>Snowflake</li></ul></div>
+</div>
+<footer>
+<p>Crawled daily approx 7:30 AM from 34 trusted sources. Scores are architectural relevance, 1–10. Summaries are editorial notes and link to the original reporting — check the source before acting.</p>
+<p>Saved and read marks are stored in this browser only (localStorage) and don’t sync with Muse or across devices.</p>
+</footer>
+</main>
+<script type="application/json" id="stories-data">[{"title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP", "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html", "source": "The Hacker News", "category": "cyber", "summary": "Google Project Zero researcher Jann Horn triggered a critical Linux kernel TCP flaw over a single ordinary TCP connection in a lab test. The test used a modified kernel; the report says servers are not out of reach merely because Multipath TCP is off, and a kernel fix has been available since October.", "why": "Critical kernel exposure may affect ordinary TCP servers, so disabling Multipath TCP is not sufficient mitigation.", "tags": ["linux", "kernel", "tcp", "project-zero"], "score": 9, "publishedAt": "2026-12-19T07:23:54.000Z"}, {"title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers", "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html", "source": "The Hacker News", "category": "cyber", "summary": "CISA added two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WebHost Manager on Linux to its Known Exploited Vulnerabilities catalog following reports of active exploitation.", "why": "Actively exploited backup and hosting plugin flaws require urgent patching and exposure review.", "tags": ["CISA KEV", "Acronis", "cPanel", "Linux"], "score": 9, "publishedAt": "2026-12-19T06:49:06.000Z"}, {"title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day", "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/", "source": "Krebs on Security", "category": "cyber", "summary": "Microsoft released updates for more than 1,300 security holes in Windows and related software, its second-largest Patch Tuesday ever. It warned attackers are exploiting a critical unpatched Outlook Web Access bug to read or send email from vulnerable Exchange Server mailboxes.", "why": "Actively exploited Exchange flaw plus a very large patch release demand urgent exposure assessment and patching.", "tags": ["microsoft", "patch-tuesday", "exchange", "zero-day"], "score": 9, "publishedAt": "2026-12-09T00:42:14.000Z"}, {"title": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations", "url": "https://www.infoq.com/news/2026/12/openai-software-factory/", "source": "InfoQ", "category": "agentic-sdlc", "summary": "Jason Zhou said OpenAI's software factory moved the bottleneck from writing code to requirements, review, source control, and testing. OpenAI took about six years to reach one million pull requests and about six months to reach two million.", "why": "AI delivery shifts bottlenecks to requirements, review, source control, and testing, requiring redesign of engineering controls.", "tags": ["openai", "software-factory", "code-review", "pull-requests"], "score": 9, "publishedAt": "2026-12-19T14:17:00.000Z"}, {"title": "Anthropic built a programming language to verify AI-generated code — but there’s a catch", "url": "https://thenewstack.io/anthropic-rattle-verified-language/", "source": "The New Stack", "category": "software", "summary": "Anthropic released Rattle, a Rust-like programming language that incorporates formal verification into the build process to verify AI-generated code.", "why": "Formal verification in the build could change assurance practices for AI-generated code, despite an unspecified catch.", "tags": ["Rattle", "formal verification", "AI-generated code", "programming languages"], "score": 8, "publishedAt": "2026-12-19T15:30:00.000Z"}, {"title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA", "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html", "source": "The Hacker News", "category": "cyber", "summary": "The headline reports five fake Meta Muse apps on Apple's App Store hijack Facebook accounts despite 2FA. The excerpt instead describes Meta's optional Interests feature, which shares Muse users' interests and shopping preferences with Facebook and Instagram to personalize content, ads, and shopping recommendations.", "why": "Fake apps hijacking accounts despite 2FA highlight risks in app distribution, identity, and user trust.", "tags": ["fake-apps", "app-store", "account-hijack", "2fa"], "score": 8, "publishedAt": "2026-12-19T06:57:04.000Z"}, {"title": "Celebrities Aren’t the Worst Part of the Border Control Data Exposures", "url": "https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/", "source": "WIRED · AI", "category": "cyber", "summary": "WIRED reports that multiple countries have opened investigations into widespread travel-data exposures it revealed. Affected individuals have not been notified about possible privacy risks.", "why": "Shows exposed travel data can trigger multi-country investigations while leaving affected people uninformed about privacy risk.", "tags": ["border-control", "data-exposure", "privacy", "investigations"], "score": 7, "publishedAt": "2026-12-19T13:00:00.000Z"}, {"title": "Cloudflare Introduces Spending Limits for Workers and Durable Objects", "url": "https://www.infoq.com/news/2026/12/cloudflare-spending-limits/", "source": "InfoQ", "category": "cloud", "summary": "Cloudflare's beta Spend Management lets pay-as-you-go customers set spending limits and receive alerts as usage approaches predefined thresholds. It initially covers Workers and Durable Objects and can automatically pause billable activity.", "why": "Native spending limits and automatic pauses can prevent runaway serverless costs and shape workload design.", "tags": ["cloudflare", "workers", "durable-objects", "spend-management"], "score": 7, "publishedAt": "2026-12-19T10:29:00.000Z"}, {"title": "One engineer just rebuilt code review around his AI outages. Here’s why it matters for reviewers.", "url": "https://thenewstack.io/ai-code-review-rubric-2/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "The New Stack describes one engineer rebuilding code review around his AI outages and why that matters for reviewers. It argues that when AI writes most of the syntax, the scarce skill on an engineering team changes.", "why": "Review practices must adapt when AI-generated code changes which engineering skills are scarce.", "tags": ["code-review", "ai-coding", "reviewers", "outages"], "score": 7, "publishedAt": "2026-12-19T16:30:00.000Z"}, {"title": "Your agent’s answer was wrong. Every dashboard showed green.", "url": "https://thenewstack.io/ai-agent-observability-decisions/", "source": "The New Stack", "category": "ai", "summary": "An agent can provide a wrong answer while every dashboard shows green, appearing successful by traditional measures.", "why": "Traditional monitoring can miss incorrect agent outputs, requiring outcome-level evaluation beyond system health dashboards.", "tags": ["agents", "observability", "evaluation", "reliability"], "score": 7, "publishedAt": "2026-12-19T15:30:00.000Z"}, {"title": "Generative Recommendation at Netflix with Semantic IDs", "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4", "source": "Netflix TechBlog", "category": "ai", "summary": "Netflix's post on generative recommendation with semantic IDs notes that a newly released show has a synopsis, cast, and story information but little viewing history.", "why": "Semantic-ID recommendation architecture may help match new content to audiences despite sparse viewing history.", "tags": ["netflix", "recommendations", "semantic-ids", "new-shows"], "score": 6, "publishedAt": "2026-12-19T11:16:31.000Z"}, {"title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model", "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/", "source": "Krebs on Security", "category": "cyber", "summary": "Cryptomus, sanctioned by the UK for processing billions of dollars in transactions benefiting Russian banks, is transitioning to the name Enigmoss in its fifth reincarnation. Since the sanctions, it has adopted botnet-like infrastructure that can rapidly swap in a new customer-facing presence.", "why": "Illustrates how sanctioned services use resilient, replaceable infrastructure to evade enforcement and maintain operations.", "tags": ["cryptomus", "sanctions", "botnet-infrastructure", "rebranding"], "score": 6, "publishedAt": "2026-12-11T13:07:34.000Z"}, {"title": "The year AI got better, and the backlash got worse", "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review", "source": "The Verge · AI", "category": "ai", "summary": "Hayden Field returns for The Verge's end-of-year AI review, answering questions about AI and its coverage. The piece frames the year as AI's shift from chatbots to agents, with much more capable models and a worsening backlash.", "why": "Signals agent capabilities and public backlash are now central constraints on enterprise AI adoption and governance.", "tags": ["ai-agents", "model-capabilities", "backlash", "year-in-review"], "score": 6, "publishedAt": "2026-12-19T15:00:00.000Z"}, {"title": "EP237: Top AI Lab Model Families", "url": "https://blog.bytebytego.com/p/ep237-top-ai-lab-model-families", "source": "ByteByteGo", "category": "ai", "summary": "ByteByteGo covers top AI lab model families. It notes that every top AI lab now offers a family of models, and most extend beyond text.", "why": "Choosing among model families that extend beyond text affects platform capability and vendor-selection decisions.", "tags": ["ai-models", "model-families", "beyond-text"], "score": 5, "publishedAt": "2026-12-19T16:31:17.000Z"}, {"title": "I tested 11 AI search engines: Only these 4 made the cut", "url": "https://searchengineland.com/guide/ai-search-engines", "source": "Search Engine Land", "category": "search", "summary": "Search Engine Land tested 11 popular and lesser-known AI search engines on accuracy, depth, user experience, and other factors, with only four making its cut. Its guide compares the top choices' pros, cons, and pricing and explains the exclusions.", "why": "Inconsistent answers across AI search engines make evaluation essential before integrating search into products.", "tags": ["ai-search", "evaluation", "accuracy", "pricing"], "score": 5, "publishedAt": null}, {"title": "Of course AI can’t make GTA VI", "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games", "source": "The Verge · AI", "category": "ai", "summary": "The Verge argues that GTA VI, described as the year's biggest and most influential cultural piece and the biggest video-game launch ever in the US, was made by people. It calls the game a huge technical achievement filled with carefully crafted details.", "why": "Mainly cultural commentary, with limited direct implications for enterprise architecture or platform decisions.", "tags": ["gta-vi", "games", "creativity", "human-made"], "score": 2, "publishedAt": "2026-12-19T14:00:00.000Z"}, {"title": "The ‘Dune’ Universe Hates AI Weapons. We All Should", "url": "https://www.wired.com/story/dune-ai-weapons-warfare/", "source": "WIRED · AI", "category": "ai", "summary": "WIRED contrasts Dune's universe, where thinking machines are banned, with AI weapons. It suggests 21st-century humans should pay attention.", "why": "Ethical framing for AI weapons, but little direct guidance for enterprise systems architecture.", "tags": ["dune", "ai-weapons", "ethics"], "score": 2, "publishedAt": "2026-12-19T11:00:00.000Z"}, {"title": "Our favorite Installer things of 2026", "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026", "source": "The Verge · AI", "category": "ai", "summary": "Installer No. 156 is a guide to notable items, including reading about Mira Murati, AI computers, and professional stone skimmers.", "why": "General-interest roundup with little direct platform, architecture, or engineering impact for chief architects.", "tags": ["newsletter", "roundup", "AI computers"], "score": 1, "publishedAt": "2026-12-19T13:00:00.000Z"}]</script>
+<script>
+(function(){
+"use strict";
+var KEY="tech-track-state-v1";
+var stories=[];
+try{stories=JSON.parse(document.getElementById("stories-data").textContent)||[];}catch(e){stories=[];}
+var byUrl={};
+stories.forEach(function(s){byUrl[s.url]=s;});
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return{saved:p.saved||{},read:p.read||{}};}
+  }catch(e){}
+  return{saved:{},read:{}};
+}
+var state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(v){
+  return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+    return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?String(u):"#";}
+var CAT_LABEL={cloud:"Cloud",ai:"AI",cyber:"Cybersecurity",software:"Software",
+  "agentic-sdlc":"Agentic SDLC",search:"Search Engines",data:"Data Engineering"};
+var CAT_COLOR={cloud:"#2563eb",ai:"#7c3aed",cyber:"#dc2626",software:"#0f766e",
+  "agentic-sdlc":"#16a34a",search:"#ea580c",data:"#4f46e5"};
+
+var BM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'+
+  '<path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg>';
+var EYE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'+
+  '<circle cx="12" cy="12" r="3"/></g>'+
+  '<g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/>'+
+  '<path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg>';
+
+function fmtScore(s){
+  var n=Number(s);return isFinite(n)?n.toFixed(1):String(s==null?"":s);
+}
+function relDate(iso){
+  if(!iso)return"date n/a";
+  var d=new Date(iso);if(isNaN(d))return"date n/a";
+  var now=new Date();
+  var days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-
+    new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+  if(days<=0)return"today";
+  if(days===1)return"yesterday";
+  if(days<30)return days+"d ago";
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+}
+function storyRow(s){
+  var color=CAT_COLOR[s.category]||"#5b6472";
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var tags=(s.tags||[]).map(function(t){return"#"+String(t).replace(/\s+/g,"-");}).join(" ");
+  return '<article class="story" data-url="'+esc(s.url)+'" data-cat="'+esc(s.category)+'">'+
+    '<div class="story-main">'+
+    '<div class="meta"><span class="cat-pill" style="background:'+color+'">'+esc(label)+'</span>'+
+    '<span class="src">'+esc(s.source)+'</span><span aria-hidden="true">·</span>'+
+    '<time datetime="'+esc(s.publishedAt||"")+'">'+esc(relDate(s.publishedAt))+'</time>'+
+    '<span class="score" title="Architectural relevance">'+esc(fmtScore(s.score))+'</span></div>'+
+    '<h3><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h3>'+
+    '<p class="summary">'+esc(s.summary)+'</p>'+
+    (s.why?'<p class="why"><span class="why-label" style="color:'+color+'">Architect lens:</span> '+esc(s.why)+'</p>':"")+
+    (tags?'<p class="tags">'+esc(tags)+'</p>':"")+
+    '</div>'+
+    '<div class="story-actions">'+
+    '<button type="button" class="icon-btn bookmark" aria-pressed="false">'+BM_SVG+'</button>'+
+    '<button type="button" class="icon-btn read-btn" aria-pressed="false">'+EYE_SVG+'</button>'+
+    '</div></article>';
+}
+
+/* --- state application --- */
+var savedCountEl=document.getElementById("saved-count");
+var unreadEl=document.getElementById("unread-count");
+var markAllBtn=document.getElementById("mark-all-read");
+
+function applyState(){
+  document.querySelectorAll("article.story").forEach(function(a){
+    var url=a.getAttribute("data-url");
+    var meta=byUrl[url]||state.saved[url]||{};
+    var title=meta.title||"";
+    var isSaved=!!state.saved[url];
+    var isRead=!!state.read[url];
+    a.classList.toggle("is-read",isRead);
+    var bm=a.querySelector(".bookmark");
+    if(bm){
+      bm.setAttribute("aria-pressed",isSaved?"true":"false");
+      bm.setAttribute("aria-label",(isSaved?"Remove from saved: ":"Save for later: ")+title);
+      bm.title=isSaved?"Saved — tap to remove":"Keep / save for later";
+    }
+    var rb=a.querySelector(".read-btn");
+    if(rb){
+      rb.setAttribute("aria-pressed",isRead?"true":"false");
+      rb.setAttribute("aria-label",(isRead?"Mark as unread: ":"Mark as read: ")+title);
+      rb.title=isRead?"Read — tap to mark unread":"Mark as read";
+    }
+  });
+  var savedN=Object.keys(state.saved).length;
+  if(savedCountEl)savedCountEl.textContent="("+savedN+")";
+  var unread=stories.filter(function(s){return!state.read[s.url];}).length;
+  if(unreadEl)unreadEl.textContent=unread+" unread";
+  if(markAllBtn)markAllBtn.hidden=unread===0;
+}
+
+/* --- filtering --- */
+var filter={cat:"all",q:"",hideRead:false};
+var expanded={};
+var topSignals=document.getElementById("top-signals");
+var emptyState=document.getElementById("empty-state");
+
+function isFiltering(){return filter.cat!=="all"||filter.q!==""||filter.hideRead;}
+function matches(a){
+  if(filter.cat!=="all"&&a.getAttribute("data-cat")!==filter.cat)return false;
+  if(filter.hideRead&&state.read[a.getAttribute("data-url")])return false;
+  if(filter.q){
+    var s=byUrl[a.getAttribute("data-url")]||{};
+    var hay=[s.title,s.summary,s.source,CAT_LABEL[s.category]||s.category,
+      (s.tags||[]).join(" ")].join(" ").toLowerCase();
+    var words=filter.q.split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])===-1)return false;}
+  }
+  return true;
+}
+function applyFilter(){
+  var filtering=isFiltering();
+  if(topSignals)topSignals.hidden=filtering;
+  var anyVisible=false;
+  document.querySelectorAll("section.cat").forEach(function(sec){
+    var key=sec.getAttribute("data-section");
+    var rows=[].slice.call(sec.querySelectorAll("article.story"));
+    var visible=0;
+    rows.forEach(function(a,i){
+      var show=matches(a)&&(filtering||expanded[key]||i<4);
+      a.hidden=!show;
+      if(show&&matches(a))visible++;
+    });
+    sec.hidden=visible===0;
+    if(visible>0)anyVisible=true;
+    var btn=sec.querySelector(".show-all");
+    if(btn){
+      btn.hidden=filtering||rows.length<=4;
+      btn.setAttribute("aria-expanded",expanded[key]?"true":"false");
+      btn.textContent=expanded[key]
+        ?"Show fewer"
+        :"Show all "+rows.length+" "+(CAT_LABEL[key]||key)+" stories";
+    }
+  });
+  if(emptyState)emptyState.hidden=anyVisible;
+  document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+    var active=chip.getAttribute("data-cat")===filter.cat;
+    chip.setAttribute("aria-pressed",active?"true":"false");
+    chip.classList.toggle("dimmed",filter.cat!=="all"&&!active);
+  });
+  var hideBtn=document.getElementById("hide-read");
+  if(hideBtn)hideBtn.setAttribute("aria-pressed",filter.hideRead?"true":"false");
+}
+
+document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var cat=chip.getAttribute("data-cat");
+    filter.cat=(cat===filter.cat&&cat!=="all")?"all":cat;
+    applyFilter();
+  });
+});
+var searchInput=document.getElementById("q");
+if(searchInput)searchInput.addEventListener("input",function(){
+  filter.q=searchInput.value.trim().toLowerCase();applyFilter();
+});
+var hideBtn=document.getElementById("hide-read");
+if(hideBtn)hideBtn.addEventListener("click",function(){
+  filter.hideRead=!filter.hideRead;applyFilter();
+});
+document.querySelectorAll(".show-all").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-section");
+    expanded[key]=!expanded[key];applyFilter();
+  });
+});
+if(markAllBtn)markAllBtn.addEventListener("click",function(){
+  stories.forEach(function(s){state.read[s.url]=true;});
+  persist();applyState();applyFilter();
+});
+
+/* --- keep / watch toggles (event delegation, covers saved view) --- */
+document.addEventListener("click",function(ev){
+  var bm=ev.target.closest(".bookmark");
+  var rb=ev.target.closest(".read-btn");
+  var btn=bm||rb;
+  if(!btn)return;
+  var article=btn.closest("article.story");
+  if(!article)return;
+  var url=article.getAttribute("data-url");
+  if(bm){
+    if(state.saved[url]){delete state.saved[url];}
+    else{
+      var s=byUrl[url];
+      if(s){
+        state.saved[url]={title:s.title,url:s.url,source:s.source,category:s.category,
+          summary:s.summary,why:s.why,tags:s.tags||[],score:s.score,
+          publishedAt:s.publishedAt||null,savedAt:new Date().toISOString()};
+      }
+    }
+  }else{
+    if(state.read[url]){delete state.read[url];}else{state.read[url]=true;}
+  }
+  persist();
+  if(!document.getElementById("view-saved").hidden)renderSaved();
+  applyState();applyFilter();
+});
+
+/* --- saved view --- */
+function renderSaved(){
+  var list=document.getElementById("saved-list");
+  var empty=document.getElementById("saved-empty");
+  var items=Object.keys(state.saved).map(function(u){return state.saved[u];});
+  items.sort(function(a,b){return String(b.savedAt||"").localeCompare(String(a.savedAt||""));});
+  list.innerHTML=items.map(storyRow).join("");
+  empty.hidden=items.length>0;
+  list.hidden=items.length===0;
+}
+
+/* --- tabs --- */
+var views={briefing:"view-briefing",saved:"view-saved",sources:"view-sources"};
+document.querySelectorAll(".tab[data-view]").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    var view=tab.getAttribute("data-view");
+    document.querySelectorAll(".tab[data-view]").forEach(function(t){
+      t.setAttribute("aria-selected",t===tab?"true":"false");
+    });
+    Object.keys(views).forEach(function(k){
+      document.getElementById(views[k]).hidden=k!==view;
+    });
+    if(view==="saved"){renderSaved();applyState();}
+    window.scrollTo({top:0});
+  });
+});
+
+/* --- localised dates --- */
+document.querySelectorAll("time[datetime]").forEach(function(t){
+  var iso=t.getAttribute("datetime");
+  if(iso)t.textContent=relDate(iso);
+});
+var upd=document.getElementById("updated-at");
+if(upd&&upd.getAttribute("data-iso")){
+  var d=new Date(upd.getAttribute("data-iso"));
+  if(!isNaN(d))upd.textContent="Updated "+d.toLocaleString(undefined,
+    {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+
+applyState();
+applyFilter();
+})();
+</script>
+</body></html>
