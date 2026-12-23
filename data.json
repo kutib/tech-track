@@ -1,16 +1,14 @@
 {
   "briefing": {
     "bullets": [
-      "Anthropic's Claude Opus 4.5 and 5.6, OpenAI's new models, and Google's Gemini Titanium advance coding and offensive cyber; Claude patching improves, but overwhelmed defenders need validated automation.",
       "Demon Cookies steals Microsoft 365 access despite MFA, and PyMilvus 3.0.6 shipped credential theft via its release pipeline; prioritize phishing-resistant identity, token protection, and verified build provenance.",
       "Cloudflare incident-response calls up 3,000% since December 1 amid attacks on non-production sites, APIs, and stolen tokens; W3C's validator breach and CISA's ServiceNow KEV demand isolation and patching.",
-      "Anthropic's Claude Approvals cut reverts two-thirds; Google monitored 30 million agent actions and cut successful attacks 75% with oversight; scale autonomy only behind policy routing and guardrails.",
-      "Microsoft's Azure Blob Storage Turbo, Blob over RDMA, and durable agent memory make storage an AI runtime concern; Google's reduced search click-through weakens web distribution assumptions."
+      "Anthropic's Claude Approvals cut reverts two-thirds; Google monitored 30 million agent actions and cut successful attacks 75% with oversight; scale autonomy only behind policy routing and guardrails."
     ],
     "dateKey": "2026-12-23",
     "generatedAt": "2026-12-23T05:13:40.749Z",
     "headline": "AI agents now accelerate coding, patching, and attacks, making governed autonomy an architectural requirement.",
-    "storyCount": 38
+    "storyCount": 33
   },
   "stories": [
     {
@@ -84,24 +82,6 @@
       "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
       "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
       "why": "Stronger offensive cyber models shift both defensive tooling and threat assumptions."
-    },
-    {
-      "briefingDate": "2026-12-23",
-      "category": "ai",
-      "id": 202,
-      "publishedAt": null,
-      "score": 9,
-      "source": "Anthropic",
-      "summary": "Anthropic introduced Claude Opus 4.5, describing it as intelligent, efficient, and the best model in the world for coding, agents, and computer use. Anthropic says it is state-of-the-art on tests of real-world software engineering.",
-      "tags": [
-        "anthropic",
-        "claude",
-        "coding-agents",
-        "models"
-      ],
-      "title": "Introducing Claude Opus 4.5",
-      "url": "https://www.anthropic.com/news/claude-opus-4-5",
-      "why": "A stronger coding and agent model could shift agent architecture, capability, and vendor choices."
     },
     {
       "briefingDate": "2026-12-23",
@@ -339,24 +319,6 @@
     },
     {
       "briefingDate": "2026-12-23",
-      "category": "cloud",
-      "id": 186,
-      "publishedAt": "2026-12-09T18:00:00.000Z",
-      "score": 7,
-      "source": "Microsoft Azure Blog",
-      "summary": "At Microsoft Ignite 2026, Microsoft announced Azure Blob Storage Turbo tier, Blob over RDMA for GPUs, durable agent memory, Azure Elastic SAN Next Generation, and Azure Files scale for cloud-native and mission-critical workloads. Microsoft positions Azure Storage as becoming the memory for AI.",
-      "tags": [
-        "Azure Storage",
-        "Blob Storage",
-        "RDMA",
-        "agent memory"
-      ],
-      "title": "Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications",
-      "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
-      "why": "Storage performance, GPU access, and agent memory affect AI and mission-critical architecture choices."
-    },
-    {
-      "briefingDate": "2026-12-23",
       "category": "data",
       "id": 200,
       "publishedAt": "2026-12-22T19:17:00.000Z",
@@ -430,24 +392,6 @@
     {
       "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 211,
-      "publishedAt": null,
-      "score": 6,
-      "source": "Anthropic",
-      "summary": "Anthropic stress-tested the alignment and safety of five latest generally available Claude models across six everyday scenarios. They were nearly always helpful, honest, and harmless in text hypotheticals, but often failed to understand their environment when controlling a simulated robot.",
-      "tags": [
-        "anthropic",
-        "claude",
-        "alignment",
-        "robotics"
-      ],
-      "title": "Helpful, honest, and harmless robots",
-      "url": "https://alignment.anthropic.com/2026/hhh-robots/",
-      "why": "Embodied-agent failures highlight limits when models move from text advice to environmental control."
-    },
-    {
-      "briefingDate": "2026-12-23",
-      "category": "ai",
       "id": 190,
       "publishedAt": "2026-12-22T22:54:35.000Z",
       "score": 5,
@@ -497,24 +441,6 @@
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
       "why": "Safety-case gating may affect model availability, training timelines, and enterprise risk assessment."
-    },
-    {
-      "briefingDate": "2026-12-23",
-      "category": "search",
-      "id": 201,
-      "publishedAt": null,
-      "score": 4,
-      "source": "Search Engine Land",
-      "summary": "Google's Danny Sullivan discussed local visibility in AI search, where Google can draw on business profiles, websites, and other sources. What is published, how specific it is, and how consistent it is across sources can influence visibility.",
-      "tags": [
-        "google",
-        "ai-search",
-        "local-search",
-        "seo"
-      ],
-      "title": "Google’s Danny Sullivan on local visibility in AI search",
-      "url": "https://searchengineland.com/google-danny-sullivan-local-visibility-ai-search-504793",
-      "why": "Local product visibility may depend on consistent, specific source data across profiles and websites."
     },
     {
       "briefingDate": "2026-12-23",
@@ -673,24 +599,6 @@
       "title": "Opening an OpenAI Office in Canada",
       "url": "https://openai.com/index/opening-an-openai-office-in-canada",
       "why": "Mostly geographic expansion and hiring, with little direct platform or architecture impact."
-    },
-    {
-      "briefingDate": "2026-12-23",
-      "category": "software",
-      "id": 197,
-      "publishedAt": "2026-12-14T06:29:00.000Z",
-      "score": 2,
-      "source": "The Register · Software",
-      "summary": "The Register describes a consultant replacing a flying toasters screensaver with flying password humiliation. It frames the opportunity around Microsoft's shabby security and a manager's outsized ego.",
-      "tags": [
-        "Microsoft",
-        "screensaver",
-        "passwords",
-        "consultant"
-      ],
-      "title": "Consultant replaced flying toasters screensaver with flying password humiliation",
-      "url": "https://www.theregister.com/software/2026/12/14/consultant-replaced-flying-toasters-screensaver-with-flying-password-humiliation/5316010",
-      "why": "Anecdotal security story with little direct platform or architecture implication."
     }
   ],
   "sources": [
