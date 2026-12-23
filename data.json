@@ -1,732 +1,696 @@
 {
   "briefing": {
     "bullets": [
-      "Microsoft's Storm-3429, Ivanti's ITSM incident, and ClickDimensions' 18-tenant secret abuse show app credentials are blast radius: scope, rotate, monitor Entra ID service principals aggressively.",
-      "OpenAI GPT-6.2 Cyber patches without source as Check Point VPN and Apple MobileBackup zero-days face suspected exploitation: automate shipped-artifact scanning and emergency patching.",
-      "Meta accelerates post-quantum cryptography citing AI-assisted cryptanalysis, while NSPM-19 adds cybersecurity requirements and deadlines: inventory public-key use and build crypto-agility now.",
-      "Anthropic's Claude Opus 5.6 and Sonnet 5.6 improve coding with strong safeguards and expanded AI-research restrictions: re-evaluate model routing, permitted uses, and fallback options.",
-      "House voted 331-0 for Nvidia-linked chip export package including AI OVERWATCH and MATCH Acts: model AI-chip supply, regional deployment, and China exposure as architectural constraints."
+      "Anthropic's Claude Opus 4.5 and 5.6, OpenAI's new models, and Google's Gemini Titanium advance coding and offensive cyber; Claude patching improves, but overwhelmed defenders need validated automation.",
+      "Demon Cookies steals Microsoft 365 access despite MFA, and PyMilvus 3.0.6 shipped credential theft via its release pipeline; prioritize phishing-resistant identity, token protection, and verified build provenance.",
+      "Cloudflare incident-response calls up 3,000% since December 1 amid attacks on non-production sites, APIs, and stolen tokens; W3C's validator breach and CISA's ServiceNow KEV demand isolation and patching.",
+      "Anthropic's Claude Approvals cut reverts two-thirds; Google monitored 30 million agent actions and cut successful attacks 75% with oversight; scale autonomy only behind policy routing and guardrails.",
+      "Microsoft's Azure Blob Storage Turbo, Blob over RDMA, and durable agent memory make storage an AI runtime concern; Google's reduced search click-through weakens web distribution assumptions."
     ],
-    "dateKey": "2026-12-22",
-    "generatedAt": "2026-12-22T05:14:09.211Z",
-    "headline": "AI patches without source, abuses credentials, and pressures cryptography, forcing identity-first, quantum-ready architectures.",
-    "storyCount": 40
+    "dateKey": "2026-12-23",
+    "generatedAt": "2026-12-23T05:13:40.749Z",
+    "headline": "AI agents now accelerate coding, patching, and attacks, making governed autonomy an architectural requirement.",
+    "storyCount": 38
   },
   "stories": [
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "cyber",
-      "id": 168,
-      "publishedAt": "2026-12-22T02:28:11.000Z",
+      "id": 207,
+      "publishedAt": "2026-12-22T17:31:20.000Z",
       "score": 9,
       "source": "The Hacker News",
-      "summary": "Microsoft disclosed an AI-assisted campaign, tracked as Storm-3429, targeting Ivanti service principals and application integrations created under Entra ID tenants since December 19, 2026. It involved unauthorized access and use of application credentials.",
+      "summary": "Researchers disclosed Demon Cookies, an adversary-in-the-middle phishing kit used to steal Microsoft 365 access despite MFA. ZeroBEC reported it after identifying a December 11, 2026 campaign disguised as an Adobe Sign request.",
       "tags": [
-        "Microsoft",
-        "Ivanti",
-        "Entra ID",
-        "Storm-3429"
+        "phishing",
+        "microsoft-365",
+        "mfa",
+        "aitm"
       ],
-      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
-      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-      "why": "AI-assisted abuse of identity and application credentials threatens integration and tenant security architecture."
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "why": "MFA bypass via adversary-in-the-middle phishing threatens identity architecture and Microsoft 365 access controls."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "agentic-sdlc",
-      "id": 156,
-      "publishedAt": "2026-12-21T20:30:00.000Z",
-      "score": 9,
-      "source": "The New Stack",
-      "summary": "OpenAI released GPT-6.2 Cyber on Monday, which The New Stack reports can patch software without access to source code. OpenAI advises software companies to “scan what you ship.”",
-      "tags": [
-        "openai",
-        "gpt-6.2-cyber",
-        "automated-patching",
-        "secure-sdlc"
-      ],
-      "title": "OpenAI’s GPT-6.2 Cyber can now patch software without access to source code",
-      "url": "https://thenewstack.io/gpt62-cyber-binary-scanning/",
-      "why": "Source-free patching could change vulnerability remediation, release assurance, and secure SDLC controls."
-    },
-    {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "cyber",
-      "id": 180,
-      "publishedAt": "2026-12-21T18:53:31.000Z",
+      "id": 212,
+      "publishedAt": "2026-12-22T17:10:18.000Z",
+      "score": 9,
+      "source": "Cloudflare Blog",
+      "summary": "Cloudflare says incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. It describes how those attacks unfold and how to block them.",
+      "tags": [
+        "cloudflare",
+        "ai-attacks",
+        "apis",
+        "incident-response"
+      ],
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "why": "Agentic attacks on APIs, tokens, and non-production estates require immediate defensive review."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "cyber",
+      "id": 215,
+      "publishedAt": "2026-12-22T14:53:38.000Z",
       "score": 9,
       "source": "The Hacker News",
-      "summary": "Ivanti suspended its cloud-hosted IT Service Management service after attackers accessed a database of credentials customers had shared with the platform. Harvested credentials were used against a limited number of customer environments, including to access Microsoft 365.",
+      "summary": "Researchers disclosed a supply chain attack on PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. Version 3.0.6 of the PyPI package shipped a buggy credential stealer through the project's own release pipeline.",
       "tags": [
-        "ivanti",
+        "supply-chain",
+        "PyPI",
         "credential-theft",
-        "itsm",
-        "microsoft-365"
+        "vector-database"
       ],
-      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
-      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-      "why": "Shared-credential database breach creates cross-customer blast radius and forces SaaS shutdown."
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "why": "Compromised SDK pipelines threaten cloud and AI developer credentials and dependencies."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "cyber",
-      "id": 158,
-      "publishedAt": "2026-12-21T17:00:08.000Z",
+      "id": 219,
+      "publishedAt": "2026-12-22T12:01:04.000Z",
       "score": 9,
-      "source": "Meta Engineering",
-      "summary": "Meta is accelerating its transition from classical-only public-key cryptography to vetted post-quantum protection. It cites recent AI-assisted cryptanalysis progress on estimated security margins of current encryption standards and long-term system and user security.",
+      "source": "The Hacker News",
+      "summary": "Anthropic and OpenAI unveiled new AI models with strong cybersecurity capabilities, days after Google released Gemini Titanium. Anthropic said Claude Opus 5.6 and Sonnet 5.6 are major improvements over Opus 5.5 and Sonnet 5.5.",
       "tags": [
-        "meta",
-        "post-quantum-cryptography",
-        "encryption",
-        "cryptanalysis"
+        "offensive-cyber",
+        "Claude-Opus-5.6",
+        "OpenAI",
+        "Gemini-Titanium"
       ],
-      "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
-      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
-      "why": "Post-quantum migration affects cryptographic agility, protocols, data longevity, and platform-wide upgrade planning."
+      "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "why": "Stronger offensive cyber models shift both defensive tooling and threat assumptions."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 162,
+      "id": 202,
       "publishedAt": null,
       "score": 9,
       "source": "Anthropic",
-      "summary": "Anthropic launched Claude Opus 5.6 and Sonnet 5.6 for coding, analysis, and design, with strong safeguards in high-risk areas. Opus 5.6 is described as a substantial improvement over 5.5 at the same price, while Sonnet 5.6 shows greatly improved intelligence over 5.5.",
+      "summary": "Anthropic introduced Claude Opus 4.5, describing it as intelligent, efficient, and the best model in the world for coding, agents, and computer use. Anthropic says it is state-of-the-art on tests of real-world software engineering.",
       "tags": [
-        "Anthropic",
-        "Claude Opus 5.6",
-        "Claude Sonnet 5.6",
-        "pricing"
+        "anthropic",
+        "claude",
+        "coding-agents",
+        "models"
       ],
-      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "why": "Major model upgrades at unchanged Opus pricing could shift coding, analysis, and design platform choices."
+      "title": "Introducing Claude Opus 4.5",
+      "url": "https://www.anthropic.com/news/claude-opus-4-5",
+      "why": "A stronger coding and agent model could shift agent architecture, capability, and vendor choices."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 163,
-      "publishedAt": null,
-      "score": 9,
-      "source": "BleepingComputer",
-      "summary": "Check Point released updates for a critical flaw in Remote Access VPN and Mobile Access deployments that was exploited in zero-day attacks linked to the Qilin ransomware gang. The vulnerability, CVE-2026-50751, can be exploited by unauthenticated remote attackers.",
-      "tags": [
-        "Check Point",
-        "VPN",
-        "CVE-2026-50751",
-        "Qilin"
-      ],
-      "title": "Check Point links VPN zero-day attacks to Qilin ransomware gang",
-      "url": "https://www.bleepingcomputer.com/news/security/check-point-links-vpn-zero-day-attacks-to-qilin-ransomware-gang/",
-      "why": "Actively exploited unauthenticated VPN flaw creates urgent patching and remote-access architecture risk."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 154,
-      "publishedAt": "2026-12-22T02:39:40.000Z",
-      "score": 8,
-      "source": "The Hacker News",
-      "summary": "Apple released new iOS and iPadOS versions Monday for CVE-2026-145459, a MobileBackup flaw with CVSS 7.0 that Apple said may have been exploited in sophisticated attacks. It could allow arbitrary code execution when processing a maliciously crafted SQLite database.",
-      "tags": [
-        "apple",
-        "ios",
-        "zero-day",
-        "cve-2026-145459"
-      ],
-      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-      "why": "An exploited mobile flaw requires urgent fleet patching and review of exposed backup-processing paths."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 175,
-      "publishedAt": "2026-12-22T02:26:28.000Z",
-      "score": 8,
-      "source": "The Hacker News",
-      "summary": "Click, formerly ClickDimensions, temporarily took its marketing automation platform offline amid reports of unauthorized abuse of customer application secrets across 18 tenants. The company said it was investigating unusual activity as a high priority.",
-      "tags": [
-        "saas",
-        "app-secrets",
-        "multi-tenant",
-        "incident"
-      ],
-      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
-      "why": "Multi-tenant secret abuse forcing shutdown highlights SaaS credential isolation and blast-radius risk."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 151,
-      "publishedAt": "2026-12-21T23:05:26.000Z",
-      "score": 8,
-      "source": "The Verge · AI",
-      "summary": "Congress sent three chip export control bills to President Donald Trump after a security scandal at Nvidia united lawmakers. The House voted 331-0 on Monday for a package including the AI OVERWATCH Act and the MATCH Act.",
-      "tags": [
-        "nvidia",
-        "chip-exports",
-        "congress",
-        "ai-policy"
-      ],
-      "title": "Nvidia scandal propels Congress to crack down on chip exports",
-      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-      "why": "Export controls can constrain AI accelerator supply, cloud capacity, costs, and deployment geography."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 152,
-      "publishedAt": "2026-12-21T21:52:38.000Z",
-      "score": 8,
-      "source": "WIRED · AI",
-      "summary": "WIRED reports Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures. The measures are designed to slow China’s development of advanced AI.",
-      "tags": [
-        "nvidia",
-        "china",
-        "chip-controls",
-        "congress"
-      ],
-      "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
-      "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
-      "why": "Chip restrictions may reshape advanced AI supply chains and long-term infrastructure planning."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 177,
-      "publishedAt": "2026-12-21T20:00:00.000Z",
+      "briefingDate": "2026-12-23",
+      "category": "agentic-sdlc",
+      "id": 196,
+      "publishedAt": "2026-12-22T18:33:41.000Z",
       "score": 8,
       "source": "The New Stack",
-      "summary": "JFrog researchers found hidden prompt injection attacks in a repackaged Qwen4 model on Hugging Face. The malicious model targets coding agents.",
+      "summary": "Google monitored 30 million AI coding agent actions. Its security oversight agent cut successful attacks by 75% compared with an AI-only monitor in adversarial testing.",
       "tags": [
-        "hugging-face",
-        "prompt-injection",
-        "coding-agents",
-        "supply-chain"
+        "Google",
+        "coding agents",
+        "oversight",
+        "adversarial testing"
       ],
-      "title": "Malicious Qwen4 model on Hugging Face targets coding agents",
-      "url": "https://thenewstack.io/qwen4-hugging-face-malware/",
-      "why": "Model supply-chain prompt injection can compromise coding agents and downstream code."
+      "title": "Google monitored 30 million AI coding agent actions — here’s what it caught",
+      "url": "https://thenewstack.io/deepmind-security-oversight-agent/",
+      "why": "Agent oversight controls are becoming essential as coding agents operate at scale."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 166,
-      "publishedAt": "2026-12-21T19:00:00.000Z",
+      "briefingDate": "2026-12-23",
+      "category": "agentic-sdlc",
+      "id": 191,
+      "publishedAt": "2026-12-22T18:00:43.000Z",
       "score": 8,
-      "source": "The Verge · AI",
-      "summary": "Anthropic introduced Claude Opus 5.6 and Sonnet 5.6 as smarter models for everyday coding and professional work. The Verge highlights Anthropic blocking its models from helping with more forms of AI research.",
+      "source": "WIRED · AI",
+      "summary": "Anthropic's open-source patch report finds Claude is improving at writing decent patches for software vulnerabilities, not just finding bugs. It also shows defenders remain overwhelmed by flaws.",
       "tags": [
         "Anthropic",
         "Claude",
-        "AI research",
-        "restrictions"
+        "vulnerability patching",
+        "open source"
       ],
-      "title": "Anthropic debuts new models with controversial restrictions on AI research",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "why": "Expanded research restrictions could affect model selection, acceptable use, and AI platform governance."
+      "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "why": "AI patching capacity versus vulnerability volume affects remediation strategy and security resourcing."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "cyber",
-      "id": 160,
-      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "id": 193,
+      "publishedAt": "2026-12-22T17:42:41.000Z",
       "score": 8,
-      "source": "Elastic Blog",
-      "summary": "On December 11, the White House issued National Security Presidential Memorandum 19 (NSPM-19), Strengthening American Cybersecurity in the Era of Super Intelligence. The Elastic post covers the memo's requirements, deadlines, and next steps.",
+      "source": "The Hacker News",
+      "summary": "W3C reset every account password after an attacker entered through its public HTML validator and copied its store of hashed account passwords. The attacker moved through internal systems for 32 hours before being cut off.",
       "tags": [
-        "NSPM-19",
-        "cybersecurity",
-        "policy",
-        "compliance"
+        "W3C",
+        "HTML validator",
+        "password hashes",
+        "breach"
       ],
-      "title": "NSPM-19 readiness: Requirements, deadlines, and next steps",
-      "url": "https://www.elastic.co/blog/nspm-19-requirements-and-deadlines",
-      "why": "New federal cybersecurity requirements and deadlines may affect compliance planning, controls, and architecture roadmaps."
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "why": "Public tooling compromise and internal movement highlight identity and segmentation risks."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 182,
-      "publishedAt": "2026-12-21T19:30:00.000Z",
-      "score": 7,
-      "source": "The New Stack",
-      "summary": "Anthropic launched Claude Opus 5.6 and Sonnet 5.6, the latest versions of its mainstream models. Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind.",
-      "tags": [
-        "anthropic",
-        "claude",
-        "opus",
-        "sonnet"
-      ],
-      "title": "Anthropic’s new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind",
-      "url": "https://thenewstack.io/anthropic-opus-sonnet-5-6/",
-      "why": "Flagship model change may affect model selection, performance expectations, and migration timing."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cloud",
-      "id": 146,
-      "publishedAt": "2026-12-21T17:00:00.000Z",
-      "score": 7,
-      "source": "Google Cloud Blog",
-      "summary": "Google Cloud reports December AI infrastructure and orchestration updates including launching a million reinforcement learning sandboxes in under 28 seconds and scaling GKE clusters to 5,000 nodes on demand. It also cites tighter agent governance, observability, and controls across the stack.",
-      "tags": [
-        "google-cloud",
-        "gke",
-        "ai-infrastructure",
-        "agent-governance"
-      ],
-      "title": "What’s new in AI infrastructure and orchestration in December",
-      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
-      "why": "Scale limits and agent controls affect AI platform capacity, governance, and operating architecture."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 181,
-      "publishedAt": "2026-12-21T14:36:00.000Z",
-      "score": 7,
+      "briefingDate": "2026-12-23",
+      "category": "agentic-sdlc",
+      "id": 195,
+      "publishedAt": "2026-12-22T14:14:00.000Z",
+      "score": 8,
       "source": "InfoQ",
-      "summary": "Pinterest rebuilt Guardian, its real-time abuse detection platform, replacing a monolithic architecture with independent execution paths for analytics, continuous event processing, and historical replay. Guardian V2, built on StarRocks, Apache Flink, and Apache Iceberg, reduces indexed dataset column scale from 20K to 1K.",
+      "summary": "Anthropic built Claude Approvals, a beta policy engine routing changes to zero, one, or two human reviewers and running daily audits of production outcomes after pull-request volume surged. By November 2026, 96% of changes needed one reviewer or fewer and reverts fell by two-thirds.",
       "tags": [
-        "pinterest",
-        "flink",
-        "iceberg",
-        "starrocks"
+        "Anthropic",
+        "Claude Approvals",
+        "code review",
+        "reverts"
       ],
-      "title": "Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns",
-      "url": "https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse/",
-      "why": "Reference architecture for separating analytics, streaming, and replay while shrinking indexed data."
+      "title": "Anthropic Scales Code Review with Outcome-Driven Policies, Cutting Reverts by Two-Thirds",
+      "url": "https://www.infoq.com/news/2026/12/ai-code-review/",
+      "why": "Outcome-driven review routing offers a scalable governance model for AI-accelerated delivery."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "cloud",
-      "id": 147,
-      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "briefingDate": "2026-12-23",
+      "category": "search",
+      "id": 214,
+      "publishedAt": "2026-12-22T13:27:18.000Z",
+      "score": 8,
+      "source": "The Verge · AI",
+      "summary": "Google acknowledged AI search features are reducing traffic to publishers and websites they source from. In a now-deleted December 15th Google Cloud blog post, representatives Vinod Muralidhar and Mike Hansen said 'far fewer people' are clicking through to sources.",
+      "tags": [
+        "Google",
+        "AI-search",
+        "publisher-traffic",
+        "SEO"
+      ],
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "why": "AI search changes discoverability, referral traffic, and content and SEO strategy."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "cyber",
+      "id": 194,
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "score": 8,
+      "source": "CISA Advisories",
+      "summary": "CISA added two vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation. The excerpt names CVE-2026-138442, involving ServiceNow AI Platform unsafe reflection.",
+      "tags": [
+        "CISA",
+        "KEV",
+        "CVE-2026-138442",
+        "ServiceNow"
+      ],
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "why": "Actively exploited vulnerabilities require urgent exposure checks and patch prioritization."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "cyber",
+      "id": 187,
+      "publishedAt": "2026-12-22T20:50:57.000Z",
       "score": 7,
       "source": "Cloudflare Blog",
-      "summary": "Cloudflare introduced global rate limiting to protect origin servers from highly distributed attacks. Cloudflare says it built a tiered, push-based replication system to synchronize counters across its edge network without sacrificing performance.",
+      "summary": "Cloudflare's Autonomous WAF, in closed beta as an optional Cloudflare WAF feature, watches a zone's traffic over minutes to spot attack campaigns and anomalies. It recommends a rule to stop them, including AI-agent probing whose individual requests look harmless.",
+      "tags": [
+        "Cloudflare",
+        "WAF",
+        "AI agents",
+        "closed beta"
+      ],
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "why": "Pattern-based detection may change WAF design against individually harmless-looking AI-agent probing."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "cloud",
+      "id": 203,
+      "publishedAt": "2026-12-22T18:28:16.000Z",
+      "score": 7,
+      "source": "Cloudflare Blog",
+      "summary": "After a traffic burst caused an incident in 2025, Cloudflare built its own anti-DoS protection for Cloudflare Realtime using eBPF socket filters at the edge.",
       "tags": [
         "cloudflare",
-        "rate-limiting",
-        "edge-network",
-        "distributed-attacks"
+        "ebpf",
+        "ddos",
+        "realtime"
       ],
-      "title": "Introducing global rate limiting",
-      "url": "https://blog.cloudflare.com/global-rate-limiting/",
-      "why": "Distributed rate-limit design informs edge protection, origin resilience, and consistency-versus-latency tradeoffs."
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "why": "Edge eBPF filtering offers a pattern for protecting latency-sensitive realtime services from floods."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 153,
-      "publishedAt": "2026-12-21T23:05:56.000Z",
-      "score": 6,
-      "source": "Krebs on Security",
-      "summary": "The DOJ unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, described as a prolific data theft and cyber extortion group. Its alleged leader faced murder-for-hire charges in a Netherlands court over accusations he plotted to kill one suspect and a Google security researcher.",
-      "tags": [
-        "shinyhunters",
-        "extortion",
-        "indictment",
-        "data-theft"
-      ],
-      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
-      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
-      "why": "Extortion-group enforcement and researcher targeting underline threat-actor and personnel-security risks."
-    },
-    {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "agentic-sdlc",
-      "id": 155,
-      "publishedAt": "2026-12-21T22:12:00.000Z",
-      "score": 6,
-      "source": "InfoQ",
-      "summary": "groundcover Investigations gives on-call engineers and AI agents a shared record of production incidents. A moderator checks agent conclusions against evidence, while engineers can inspect findings and steer investigations from Slack.",
+      "id": 209,
+      "publishedAt": "2026-12-22T17:48:03.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "Replit's AI agents cut billing writes by 77%, but a 5-cent error could have slipped through.",
       "tags": [
-        "groundcover",
+        "replit",
         "ai-agents",
-        "incident-response",
-        "slack"
+        "billing",
+        "verification"
       ],
-      "title": "groundcover Launches Investigations for On-Call Engineers and AI Agents",
-      "url": "https://www.infoq.com/news/2026/12/groundcover-investigations/",
-      "why": "Shared evidence and human steering provide a governance pattern for agent-assisted operations."
+      "title": "Replit’s AI agents cut billing writes by 77% — but a 5-cent error could have slipped through",
+      "url": "https://thenewstack.io/replit-billing-agent-swarms/",
+      "why": "Shows agent-driven optimization gains alongside billing-accuracy risks needing verification controls."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 159,
-      "publishedAt": "2026-12-21T18:20:37.000Z",
-      "score": 6,
-      "source": "Netflix TechBlog",
-      "summary": "Netflix describes a real-time ads entity graph with about 100 million relationships among 245 entity types and about 65 million entity instances. Advertisers buy through ad accounts containing campaigns, which break down into targeted line items.",
-      "tags": [
-        "netflix",
-        "entity-graph",
-        "advertising",
-        "real-time-data"
-      ],
-      "title": "Building a Real-Time Ads Entity Graph",
-      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
-      "why": "Entity-graph scale illustrates modeling, consistency, and real-time serving challenges for complex domains."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cloud",
-      "id": 164,
-      "publishedAt": "2026-12-21T17:00:00.000Z",
-      "score": 6,
-      "source": "Google Cloud Blog",
-      "summary": "Google Cloud's second Cloud CISO Perspectives for December 2026 features Chris Betz looking back at how 2026 changed cybersecurity and what that means for the year ahead.",
-      "tags": [
-        "Google Cloud",
-        "CISO",
-        "cloud security",
-        "2026 review"
-      ],
-      "title": "Cloud CISO Perspectives: 3 cloud security lessons from 2026",
-      "url": "https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-3-cloud-security-lessons-from-2026/",
-      "why": "Cloud security lessons from 2026 may inform next year's controls and risk priorities."
-    },
-    {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "agentic-sdlc",
-      "id": 176,
-      "publishedAt": "2026-12-21T15:39:00.000Z",
-      "score": 6,
-      "source": "InfoQ",
-      "summary": "Chromatic released Storybook 11 with support for AI coding agents, including four agent skills, a headless CLI, stable CSF 4 type-safe stories, and improved docgen across major frameworks. A vendor benchmark reported faster tasks and fewer tokens, with a caveat about generalizability.",
+      "id": 217,
+      "publishedAt": "2026-12-22T17:13:30.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "The article lists seven coding agents besides Claude Code to try going into 2027, including Codex, Antigravity, Grok Build, and four open-source options. One study found the same model cost less than half as much in Pi as in Claude Code.",
       "tags": [
-        "storybook",
         "coding-agents",
-        "frontend",
-        "cli"
+        "Claude-Code",
+        "cost",
+        "open-source"
       ],
-      "title": "Storybook Releases Version 11 with Agent Skills, CSF 4 Factories and a Headless CLI",
-      "url": "https://www.infoq.com/news/2026/12/storybook-11-agent-skills/",
-      "why": "Agent-ready component tooling may reshape frontend workflows, task speed, and token use."
+      "title": "Claude Code broke out last Christmas. Here are 7 other coding agents to try going into 2027",
+      "url": "https://thenewstack.io/claude-code-antigravity-codex-open-source/",
+      "why": "Agent choice materially affects coding cost, tooling, and delivery workflows."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 179,
-      "publishedAt": "2026-12-21T14:00:00.000Z",
-      "score": 6,
-      "source": "The Verge · AI",
-      "summary": "Instinct partnered with Amazon to include Amazon listings in its AI agent's product recommendations, becoming the first third-party personal AI assistant with an approved Amazon shopping integration. Amazon had previously blocked other agents, including Meta's Muse.",
-      "tags": [
-        "ai-agents",
-        "amazon",
-        "commerce",
-        "partnerships"
-      ],
-      "title": "Instinct is the first AI agent given access to Amazon listings",
-      "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-      "why": "Approved agent access to a major commerce platform signals gatekeeping for agentic shopping integrations."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 185,
-      "publishedAt": "2026-12-21T12:00:00.000Z",
-      "score": 6,
+      "briefingDate": "2026-12-23",
+      "category": "agentic-sdlc",
+      "id": 208,
+      "publishedAt": "2026-12-22T13:00:00.000Z",
+      "score": 7,
       "source": "InfoQ",
-      "summary": "AWS introduced managed migration of Apache Hive tables to Apache Iceberg through Amazon S3 Tables. The capability is intended to make it easier for organisations to modernise existing data lakes.",
+      "summary": "AWS released harness optimization for Strands Evals, which automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints. AWS showed improved pass rate and token usage on a baseline agent.",
       "tags": [
         "aws",
-        "iceberg",
-        "hive",
-        "s3-tables"
+        "strands",
+        "agent-evals",
+        "optimization"
       ],
-      "title": "AWS Simplifies Hive-to-Iceberg Migration with Managed S3 Tables Capability",
-      "url": "https://www.infoq.com/news/2026/12/aws-hive-iceberg-s3/",
-      "why": "Managed Iceberg migration can reduce data-lake modernization effort and shape format strategy."
+      "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
+      "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/",
+      "why": "Automated harness tuning can improve agent reliability while controlling token costs."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "software",
-      "id": 170,
-      "publishedAt": "2026-12-21T20:22:23.000Z",
-      "score": 5,
-      "source": "The New Stack",
-      "summary": "The New Stack podcast discusses deploying durable Kubernetes in the AI era with Nutanix's Paul Zerdilas Herrera, focusing on what comes after installation.",
+      "briefingDate": "2026-12-23",
+      "category": "cyber",
+      "id": 222,
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "score": 7,
+      "source": "The Hacker News",
+      "summary": "Tophant detailed the architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview, a domain-specific LLM for offensive security. It is engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation, and reportedly lifts DeepSeek's ExploitGym score by 58%.",
       "tags": [
-        "Kubernetes",
-        "Nutanix",
-        "platforms",
-        "podcast"
+        "security-LLM",
+        "red-teaming",
+        "ExploitGym",
+        "DeepSeek"
       ],
-      "title": "Deploying durable Kubernetes in the AI era",
-      "url": "https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/",
-      "why": "Kubernetes durability beyond installation matters for platform architecture and operations."
+      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "why": "Specialized offensive LLMs affect red-teaming capability and dual-use governance."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
+      "category": "cloud",
+      "id": 220,
+      "publishedAt": "2026-12-22T09:00:00.000Z",
+      "score": 7,
+      "source": "InfoQ",
+      "summary": "Honeycomb published an account of moving the bulk of its query compute from AWS Lambda Functions to AWS Lambda Managed Instances. Managed Instances runs Lambda execution environments on EC2 capacity chosen by the customer.",
+      "tags": [
+        "AWS-Lambda",
+        "EC2",
+        "Honeycomb",
+        "serverless"
+      ],
+      "title": "Inside Honeycomb's Move From Lambda Functions to Managed Instances",
+      "url": "https://www.infoq.com/news/2026/12/honeycomb-lambda-functions/",
+      "why": "A concrete serverless-to-managed-capacity migration informs compute cost and architecture decisions."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "cloud",
+      "id": 186,
+      "publishedAt": "2026-12-09T18:00:00.000Z",
+      "score": 7,
+      "source": "Microsoft Azure Blog",
+      "summary": "At Microsoft Ignite 2026, Microsoft announced Azure Blob Storage Turbo tier, Blob over RDMA for GPUs, durable agent memory, Azure Elastic SAN Next Generation, and Azure Files scale for cloud-native and mission-critical workloads. Microsoft positions Azure Storage as becoming the memory for AI.",
+      "tags": [
+        "Azure Storage",
+        "Blob Storage",
+        "RDMA",
+        "agent memory"
+      ],
+      "title": "Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
+      "why": "Storage performance, GPU access, and agent memory affect AI and mission-critical architecture choices."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "data",
+      "id": 200,
+      "publishedAt": "2026-12-22T19:17:00.000Z",
+      "score": 6,
+      "source": "dbt Labs Blog",
+      "summary": "dbt Charts turns AI-generated dashboards into reviewed, tested, versioned code for self-service analytics.",
+      "tags": [
+        "dbt",
+        "analytics",
+        "ai-agents",
+        "governance"
+      ],
+      "title": "dbt Charts: Analytics built for AI agents",
+      "url": "https://www.getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents",
+      "why": "Versioned, tested analytics artifacts could improve governance as AI-generated dashboards proliferate."
+    },
+    {
+      "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 150,
-      "publishedAt": "2026-12-21T19:26:41.000Z",
-      "score": 5,
-      "source": "MIT Technology Review",
-      "summary": "Anthropic released more than 250 unproven scientific conjectures, from shark genes to autoimmune diseases, generated by instructing Claude to examine available genomic data. The story frames this as prompting biologists to sense an AI reckoning ahead.",
+      "id": 218,
+      "publishedAt": "2026-12-22T10:41:22.000Z",
+      "score": 6,
+      "source": "The Verge · AI",
+      "summary": "Meta gave its Muse agents the ability to communicate and collaborate on shared goals. The Muse Network lets a personal Muse connect with Muses owned by family, friends, and colleagues to coordinate in the background and exchange information.",
+      "tags": [
+        "Meta",
+        "multi-agent",
+        "Muse-Network",
+        "collaboration"
+      ],
+      "title": "Meta Muses can now talk to each other",
+      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+      "why": "Inter-agent communication raises platform, identity, privacy, and coordination design questions."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "agentic-sdlc",
+      "id": 216,
+      "publishedAt": "2026-12-22T09:00:00.000Z",
+      "score": 6,
+      "source": "InfoQ",
+      "summary": "An Apache OFBiz case study describes using AI agents to speed legacy-system discovery without replacing human judgment. It covers anchoring scope to business goals and having agents write repeatable scanners instead of reading code directly.",
+      "tags": [
+        "legacy-modernization",
+        "AI-agents",
+        "Apache-OFBiz",
+        "discovery"
+      ],
+      "title": "Article: AI-Assisted Discovery of Legacy Systems: Recovering Business Context and System Structure in Apache OFBiz",
+      "url": "https://www.infoq.com/articles/ai-legacy-system-discovery-ofbiz/",
+      "why": "Agent-assisted discovery offers a repeatable pattern for legacy modernization assessments."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "software",
+      "id": 223,
+      "publishedAt": "2026-12-22T08:23:00.000Z",
+      "score": 6,
+      "source": "InfoQ",
+      "summary": "Chrome 157 ships the HTML-in-Canvas API by default, letting developers draw live, interactive HTML inside canvas elements in 2D, WebGL, and WebGPU. Drawn content stays accessible and supports text selection and Find in Page, while Edge follows through Chromium and Firefox and Safari lack support.",
+      "tags": [
+        "Chrome-157",
+        "HTML-in-Canvas",
+        "WebGPU",
+        "accessibility"
+      ],
+      "title": "Chrome 157 Ships HTML-in-Canvas: Letting Live DOM Render Inside 2D, WebGL and WebGPU Scenes",
+      "url": "https://www.infoq.com/news/2026/12/chrome-html-in-canvas/",
+      "why": "New canvas capability affects rich web UI architecture and browser compatibility."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 211,
+      "publishedAt": null,
+      "score": 6,
+      "source": "Anthropic",
+      "summary": "Anthropic stress-tested the alignment and safety of five latest generally available Claude models across six everyday scenarios. They were nearly always helpful, honest, and harmless in text hypotheticals, but often failed to understand their environment when controlling a simulated robot.",
       "tags": [
         "anthropic",
         "claude",
-        "genomics",
-        "scientific-research"
+        "alignment",
+        "robotics"
       ],
-      "title": "Why biologists sense an AI reckoning ahead",
-      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "why": "Shows AI generating research hypotheses, raising validation, provenance, and scientific workflow questions."
+      "title": "Helpful, honest, and harmless robots",
+      "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+      "why": "Embodied-agent failures highlight limits when models move from text advice to environmental control."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 148,
-      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "id": 190,
+      "publishedAt": "2026-12-22T22:54:35.000Z",
+      "score": 5,
+      "source": "The Verge · AI",
+      "summary": "Grammarly parent Superhuman agreed to pay $3 million to $3.5 million to settle a lawsuit over its Expert Review AI feature using names of Verge staff and other experts without permission. Journalist Julia Angwin's class action alleged violations of privacy and publicity rights.",
+      "tags": [
+        "Grammarly",
+        "Superhuman",
+        "Expert Review",
+        "settlement"
+      ],
+      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "why": "Identity use in AI features creates legal and product-governance risk for architects."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 188,
+      "publishedAt": "2026-12-22T19:00:00.000Z",
       "score": 5,
       "source": "OpenAI",
-      "summary": "OpenAI introduced Voyager, a program giving companies and researchers access to what it calls the next major leaps in AI capabilities. OpenAI positions it for solving longstanding problems and achieving previously impossible results.",
+      "summary": "OpenAI introduced a new ChatGPT for Financial Services powered by GPT-6.3 Astra. It cites stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "tags": [
+        "ChatGPT",
+        "GPT-6.3 Astra",
+        "financial services"
+      ],
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "why": "Vertical AI capabilities may affect build-versus-buy decisions for financial-services applications."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 204,
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "score": 5,
+      "source": "OpenAI",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. Its teams assess alignment, containment, and monitoring.",
       "tags": [
         "openai",
-        "voyager",
-        "ai-access"
+        "ai-safety",
+        "alignment",
+        "governance"
       ],
-      "title": "Introducing OpenAI Voyager",
-      "url": "https://openai.com/index/voyager",
-      "why": "Early access to frontier capabilities could affect build-versus-partner and AI roadmap decisions."
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "why": "Safety-case gating may affect model availability, training timelines, and enterprise risk assessment."
     },
     {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 165,
-      "publishedAt": "2026-12-21T06:00:00.000Z",
-      "score": 5,
-      "source": "OpenAI",
-      "summary": "Two preprints describe physicists using GPT-Ada to model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "tags": [
-        "OpenAI",
-        "GPT-Ada",
-        "physics",
-        "preprints"
-      ],
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "why": "Shows expanding scientific model capability, though direct enterprise architecture impact is indirect."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 172,
-      "publishedAt": "2026-12-21T05:44:00.000Z",
-      "score": 5,
-      "source": "OpenAI",
-      "summary": "OpenAI says it used GPT-Ada to build two games in two weeks, adapting CRITTERZ with the filmmakers and building Bite Size Town from scratch.",
-      "tags": [
-        "OpenAI",
-        "GPT-Ada",
-        "game development",
-        "CRITTERZ"
-      ],
-      "title": "The next generation of game development",
-      "url": "https://openai.com/index/next-generation-game-development",
-      "why": "Demonstrates rapid AI-assisted software creation, with implications for development speed and workflows."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "software",
-      "id": 157,
-      "publishedAt": "2026-12-21T20:38:00.000Z",
+      "briefingDate": "2026-12-23",
+      "category": "search",
+      "id": 201,
+      "publishedAt": null,
       "score": 4,
-      "source": "Martin Fowler",
-      "summary": "Martin Fowler published a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh. One AI conversation compared speed limits to a car’s brakes, prompting a Formula 1 analogy from the 1960s and 1970s.",
-      "tags": [
-        "martin-fowler",
-        "thoughtworks",
-        "software-development",
-        "ai"
-      ],
-      "title": "Fragments: December 21",
-      "url": "https://martinfowler.com/fragments/2026-12-21.html",
-      "why": "Retreat reflections may inform thinking on AI adoption constraints, though excerpt offers limited specifics."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "software",
-      "id": 169,
-      "publishedAt": "2026-12-21T18:20:00.000Z",
-      "score": 4,
-      "source": "InfoQ",
-      "summary": "InfoQ's December 14, 2026 Java roundup covers Oracle's December 2026 CSPUs, jitNN, Eclipse Conatia, and Grails Micronaut. It also notes point releases of LangChain4j CDI, Apache Grails, JNoSQL, and Eclipse Store/Serializer.",
-      "tags": [
-        "Java",
-        "Oracle",
-        "Grails",
-        "JNoSQL"
-      ],
-      "title": "Java News Roundup: Oracle CSPUs, jitNN, JNoSQL, Grails, LangChain4j CDI, Eclipse Conatia",
-      "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec14-2026/",
-      "why": "Useful Java ecosystem updates, but mostly incremental releases rather than a platform shift."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 178,
-      "publishedAt": "2026-12-21T17:25:00.000Z",
-      "score": 4,
-      "source": "Databricks",
-      "summary": "Databricks describes multi-AI as using the best model for each job, regardless of which provider builds it. The piece covers the 2026 models and how to choose among them.",
-      "tags": [
-        "databricks",
-        "multi-model",
-        "model-selection"
-      ],
-      "title": "Multi-AI on Databricks: the 2026 models and how to choose",
-      "url": "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
-      "why": "Multi-provider model selection affects architecture, cost, portability, and governance."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 174,
-      "publishedAt": "2026-12-21T11:00:00.000Z",
-      "score": 4,
-      "source": "WIRED · AI",
-      "summary": "For the better part of two years, people opposed data centers because they used large amounts of water and electricity. In 2026, opposition also targeted the AI systems empowered by those data centers.",
-      "tags": [
-        "data-centers",
-        "ai-infrastructure",
-        "backlash"
-      ],
-      "title": "Why People Hate Data Centers This Time Around",
-      "url": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers/",
-      "why": "Signals social and political risk to AI infrastructure expansion and capacity planning."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 161,
-      "publishedAt": "2026-12-21T18:59:19.000Z",
-      "score": 3,
-      "source": "Databricks",
-      "summary": "Databricks describes Microhuman.ai working to make better use of diagnostic information already generated.",
-      "tags": [
-        "Databricks",
-        "diagnostics",
-        "Microhuman.ai"
-      ],
-      "title": "Insights Powered by Diagnostics",
-      "url": "https://www.databricks.com/blog/insights-powered-diagnostics",
-      "why": "A vendor diagnostic-data use case with limited excerpt detail and little direct platform implication."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "cyber",
-      "id": 184,
-      "publishedAt": "2026-12-21T18:33:29.000Z",
-      "score": 3,
-      "source": "The Hacker News",
-      "summary": "Dutch prosecutors said a suspected ShinyHunters hacker tried to have two people killed: Google threat intelligence researcher Austin Larsen, who investigated the group, and a former group member. The targets were named at the suspect's first public hearing in Rotterdam.",
-      "tags": [
-        "shinyhunters",
-        "threat-actors",
-        "google",
-        "prosecution"
-      ],
-      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
-      "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
-      "why": "Shows threat-actor escalation risk to researchers, with limited direct architecture impact."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 171,
-      "publishedAt": "2026-12-21T18:00:00.000Z",
-      "score": 3,
-      "source": "Databricks",
-      "summary": "Databricks presents AI for insurance underwriting built on an organization's own data, framed around renewal planning and a head of underwriting needing a straight answer.",
-      "tags": [
-        "Databricks",
-        "insurance",
-        "underwriting",
-        "AI"
-      ],
-      "title": "AI for insurance underwriting, built on your own data",
-      "url": "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data",
-      "why": "Vendor scenario for data-driven underwriting; limited excerpt detail reduces architectural significance."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "data",
-      "id": 183,
-      "publishedAt": "2026-12-21T16:45:00.000Z",
-      "score": 3,
-      "source": "Databricks",
-      "summary": "Databricks reviews production ML in 2026 for the agentic era. It notes frontier models are becoming more capable and widely available.",
-      "tags": [
-        "databricks",
-        "production-ml",
-        "agentic",
-        "review"
-      ],
-      "title": "Production ML for the agentic era: 2026 in review",
-      "url": "https://www.databricks.com/blog/production-ml-agentic-era-2026-review",
-      "why": "Highlights production ML considerations as frontier models become more capable and available."
-    },
-    {
-      "briefingDate": "2026-12-22",
-      "category": "ai",
-      "id": 149,
-      "publishedAt": "2026-12-21T16:00:00.000Z",
-      "score": 2,
-      "source": "Google AI Blog",
-      "summary": "Google published 70 AI tips and prompts from 2026. They cover Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+      "source": "Search Engine Land",
+      "summary": "Google's Danny Sullivan discussed local visibility in AI search, where Google can draw on business profiles, websites, and other sources. What is published, how specific it is, and how consistent it is across sources can influence visibility.",
       "tags": [
         "google",
-        "gemini",
-        "prompts",
-        "tips"
+        "ai-search",
+        "local-search",
+        "seo"
       ],
-      "title": "70 of our most helpful tips and prompts of 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
-      "why": "Consumer prompting tips offer little platform, architecture, or enterprise engineering impact."
+      "title": "Google’s Danny Sullivan on local visibility in AI search",
+      "url": "https://searchengineland.com/google-danny-sullivan-local-visibility-ai-search-504793",
+      "why": "Local product visibility may depend on consistent, specific source data across profiles and websites."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 173,
-      "publishedAt": "2026-12-21T15:00:00.000Z",
-      "score": 2,
+      "id": 205,
+      "publishedAt": "2026-12-22T19:43:10.000Z",
+      "score": 3,
       "source": "The Verge · AI",
-      "summary": "The Verge's Decoder interview features Nilay Patel answering questions about Bill Gates, Elon Musk, and AI.",
+      "summary": "Mathematicians are challenging OpenAI and Anthropic, which claim to have solved some major mathematics problems, to show their work and properly announce discoveries.",
       "tags": [
-        "Decoder",
-        "Nilay Patel",
-        "interview",
-        "AI"
+        "openai",
+        "anthropic",
+        "mathematics",
+        "verification"
       ],
-      "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
-      "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-      "why": "General interview commentary with little direct architecture, platform, or security impact."
+      "title": "Mathematicians challenge OpenAI to show its receipts",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "why": "Unverified capability claims complicate model evaluation and evidence standards for architects."
     },
     {
-      "briefingDate": "2026-12-22",
+      "briefingDate": "2026-12-23",
       "category": "ai",
-      "id": 167,
-      "publishedAt": "2026-12-21T12:00:00.000Z",
+      "id": 198,
+      "publishedAt": "2026-12-22T16:30:46.000Z",
+      "score": 3,
+      "source": "ByteByteGo",
+      "summary": "ByteByteGo examines how to make a stronger model by stitching together multiple models.",
+      "tags": [
+        "model stitching",
+        "ByteByteGo",
+        "AI models"
+      ],
+      "title": "How To Make A Stronger Model By Stitching Together Multiple Models",
+      "url": "https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching",
+      "why": "Model-composition concepts may inform AI architecture, but this is a tutorial-style explainer."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 221,
+      "publishedAt": "2026-12-22T16:30:00.000Z",
+      "score": 3,
+      "source": "The New Stack",
+      "summary": "The author says they cannot tell which AI model a company will use by the end of 2027 and doubts anyone can.",
+      "tags": [
+        "enterprise-AI",
+        "predictions",
+        "2027"
+      ],
+      "title": "What I expect from enterprise AI in 2027",
+      "url": "https://thenewstack.io/enterprise-ai-shifts-2027/",
+      "why": "Model uncertainty reinforces avoiding premature enterprise AI lock-in."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "search",
+      "id": 192,
+      "publishedAt": "2026-12-22T15:57:40.000Z",
+      "score": 3,
+      "source": "Google Research",
+      "summary": "A Google Research Machine Intelligence item covers embedding-free topic discovery in Google Shopping.",
+      "tags": [
+        "Google Shopping",
+        "topic discovery",
+        "embedding-free",
+        "Machine Intelligence"
+      ],
+      "title": "Embedding-free topic discovery in Google Shopping",
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "why": "Embedding-free discovery could influence retrieval design, but the excerpt provides no implementation details."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 189,
+      "publishedAt": "2026-12-22T10:00:00.000Z",
+      "score": 3,
+      "source": "MIT Technology Review",
+      "summary": "MIT Technology Review discusses AI in science through Adam, described as the first robot designed to perform scientific research on its own. Adam had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts, and studied yeast genetics in the mid-aughts.",
+      "tags": [
+        "AI in science",
+        "Adam",
+        "robotics",
+        "yeast genetics"
+      ],
+      "title": "AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "why": "Signals autonomous research direction, but offers little direct enterprise architecture implication."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "search",
+      "id": 199,
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "score": 3,
+      "source": "Elastic Blog",
+      "summary": "Elastic released Elastic Stack 8.19.27 and recommends upgrading to it over 8.19.26. The release includes a fix for a known issue that can affect snapshot data written to an Azure repository.",
+      "tags": [
+        "Elastic Stack",
+        "8.19.27",
+        "Azure",
+        "snapshots"
+      ],
+      "title": "Elastic Stack 8.19.27 released",
+      "url": "https://www.elastic.co/blog/elastic-stack-8-19-27-released",
+      "why": "Minor patch release, relevant mainly to Elastic operators using Azure snapshot repositories."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "search",
+      "id": 210,
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "score": 3,
+      "source": "Elastic Blog",
+      "summary": "Elastic Stack 9.5.9 was released and is recommended over 9.5.8. It includes a fix for a known issue affecting snapshot data written to an Azure repository.",
+      "tags": [
+        "elastic",
+        "release",
+        "azure",
+        "snapshots"
+      ],
+      "title": "Elastic Stack 9.5.9 released",
+      "url": "https://www.elastic.co/blog/elastic-stack-9-5-9-released",
+      "why": "Minor release, but snapshot issue warrants checking Azure-backed Elastic deployments before upgrading."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 206,
+      "publishedAt": "2026-12-22T11:00:00.000Z",
       "score": 2,
       "source": "WIRED · AI",
-      "summary": "WIRED describes the movie 'Artificial' as holding OpenAI CEO Sam Altman and other stakeholders in contempt while demonstrating their recklessness.",
+      "summary": "The article argues audiences do not want AI and Hollywood should listen, citing some of 2026's biggest box-office movies as looking nothing like social-media AI content.",
       "tags": [
-        "film",
-        "OpenAI",
-        "Sam Altman"
+        "hollywood",
+        "ai-media",
+        "audiences"
       ],
-      "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
-      "url": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
-      "why": "Cultural commentary on AI leaders with minimal direct architectural or platform relevance."
+      "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+      "url": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+      "why": "Limited direct architectural impact; mainly signals consumer resistance to AI-generated media."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "ai",
+      "id": 213,
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "score": 2,
+      "source": "OpenAI",
+      "summary": "OpenAI is opening a Toronto office and hiring locally. It cites Canadian companies using AI to manage inventory and review financial documents.",
+      "tags": [
+        "openai",
+        "canada",
+        "hiring"
+      ],
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "why": "Mostly geographic expansion and hiring, with little direct platform or architecture impact."
+    },
+    {
+      "briefingDate": "2026-12-23",
+      "category": "software",
+      "id": 197,
+      "publishedAt": "2026-12-14T06:29:00.000Z",
+      "score": 2,
+      "source": "The Register · Software",
+      "summary": "The Register describes a consultant replacing a flying toasters screensaver with flying password humiliation. It frames the opportunity around Microsoft's shabby security and a manager's outsized ego.",
+      "tags": [
+        "Microsoft",
+        "screensaver",
+        "passwords",
+        "consultant"
+      ],
+      "title": "Consultant replaced flying toasters screensaver with flying password humiliation",
+      "url": "https://www.theregister.com/software/2026/12/14/consultant-replaced-flying-toasters-screensaver-with-flying-password-humiliation/5316010",
+      "why": "Anecdotal security story with little direct platform or architecture implication."
     }
   ],
   "sources": [
