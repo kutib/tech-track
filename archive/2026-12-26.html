@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Track — 2026-12-26</title>
+<meta name="description" content="Daily chief-architect briefing: cloud, AI, cybersecurity, software, agentic SDLC, search engines and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;--surface:#fffdf8;--surface-alt:#efe9dc;
+  --text:#14213d;--dim:#5b6472;--border:#ddd5c3;
+  --accent:#b45309;--on-accent:#fffdf8;
+  --wa:#0e7a5f;--wa-bg:#e2f4ec;
+  --navy:#14213d;--cream:#f7f5ef;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1420;--surface:#16202f;--surface-alt:#1d2a3d;
+    --text:#eef1f6;--dim:#9aa7b8;--border:#2b3a4f;
+    --accent:#f59e0b;--on-accent:#1a1205;
+    --wa:#3ddc97;--wa-bg:#14342a;
+    --navy:#eef1f6;--cream:#0e1420;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:768px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+  background:rgba(247,245,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(prefers-color-scheme:dark){header{background:rgba(14,20,32,.88)}}
+.header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--accent);flex:none}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.header-note{margin-left:auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){.header-note{display:none}}
+
+/* Executive take */
+.exec{padding-top:26px;padding-bottom:20px;border-bottom:2px solid var(--text)}
+.meta-line{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.exec h1{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.18;margin:10px 0 14px}
+@media(min-width:641px){.exec h1{font-size:36px}}
+.exec ul{margin:0;padding:0;list-style:none}
+.exec li{position:relative;padding-left:18px;margin:8px 0;font-size:15px}
+.exec li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exec-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.updated{color:var(--dim);font-size:13px}
+.mark-all{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:36px}
+.mark-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Controls */
+.controls{padding-top:18px}
+.search{width:100%;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.search::placeholder{color:var(--dim)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.chip{font:inherit;font-size:12.5px;font-weight:600;border:none;border-radius:999px;padding:7px 13px;
+  cursor:pointer;color:#fff;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip .count{font-family:var(--mono);font-size:11px;font-weight:500;opacity:.85}
+.chip-all{background:var(--navy);color:var(--cream)}
+.chip.dimmed{opacity:.45}
+.chip-hide{margin-left:auto;background:var(--surface);color:var(--dim);border:1px solid var(--border)}
+.chip-hide[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy);opacity:1}
+
+/* Sections + story rows */
+section.cat{margin-top:30px}
+section.cat>h2,.view>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--cat,var(--text));display:flex;align-items:baseline;gap:10px}
+section.cat>h2 .count{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500}
+.view{padding-top:26px}
+.view>h2{border-bottom:2px solid var(--text)}
+.top-signals{margin-top:30px}
+.top-signals>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.signal{display:flex;gap:12px;align-items:flex-start}
+.rank{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;padding-top:16px;min-width:26px;text-align:center}
+.signal .story{flex:1;min-width:0}
+
+.story{display:flex;gap:10px;padding:16px 0;border-bottom:1px solid var(--border);
+  scroll-margin-top:90px;border-radius:12px}
+.story.highlight{background:var(--surface-alt);outline:2px solid var(--accent);
+  outline-offset:-2px;padding-left:10px;padding-right:10px;margin-left:-10px;margin-right:-10px}
+.story.is-read.highlight .story-main,.story.is-read.highlight .story-actions{opacity:1}
+.story-main{flex:1;min-width:0}
+.share{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:36px;
+  padding:6px 14px;border:1px solid var(--wa);border-radius:999px;background:var(--wa-bg);
+  color:var(--wa);font-size:13px;font-weight:600;text-decoration:none}
+.share svg{width:16px;height:16px;flex:none}
+.share:hover,.share:focus-visible{background:var(--wa);color:var(--bg)}
+.share:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+.story.is-read .story-main,.story.is-read+.x{opacity:.55}
+.story.is-read .story-actions{opacity:.55}
+.story.is-read:focus-within .story-main,.story.is-read:focus-within .story-actions{opacity:1}
+.story .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.cat-pill{color:#fff;font-weight:600;font-size:11px;letter-spacing:.02em;border-radius:999px;padding:2.5px 9px;white-space:nowrap}
+.story .src{font-weight:600;color:var(--text)}
+.story time{font-family:var(--mono);font-size:11.5px}
+.score{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--text)}
+.story h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;margin:7px 0 5px}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.summary{margin:0;color:var(--dim);font-size:14px}
+.why{margin:7px 0 0;font-size:14px}
+.why-label{font-weight:600}
+.tags{margin:7px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-word}
+
+.story-actions{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.icon-btn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.mark-all:focus-visible,.show-all:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.bookmark .check{display:none}
+.bookmark[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bookmark[aria-pressed="true"] .bm-body{fill:var(--accent)}
+.bookmark[aria-pressed="true"] .check{display:block;stroke:var(--on-accent)}
+.read-btn .eye-off{display:none}
+.read-btn[aria-pressed="true"] .eye{display:none}
+.read-btn[aria-pressed="true"] .eye-off{display:block}
+
+.show-all{font:inherit;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--accent);
+  cursor:pointer;padding:12px 2px;min-height:36px}
+.empty{color:var(--dim);font-size:15px;padding:28px 0}
+[hidden]{display:none!important}
+
+/* Sources */
+.source-group{margin-top:22px}
+.source-group h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 8px;
+  display:flex;align-items:center;gap:8px}
+.source-group ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+@media(max-width:560px){.source-group ul{columns:1}}
+.source-group li{padding:5px 0;border-bottom:1px solid var(--border);font-size:14.5px;break-inside:avoid}
+
+footer{margin-top:44px;padding:20px 0 44px;border-top:1px solid var(--border);color:var(--dim);font-size:13px}
+footer p{margin:5px 0}
+</style></head><body>
+<header><div class="wrap header-in">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Daily Tech Briefing</span></div>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button type="button" class="tab" data-view="briefing" role="tab" aria-selected="true">Briefing</button>
+<button type="button" class="tab" data-view="saved" role="tab" aria-selected="false">Saved <span id="saved-count">(0)</span></button>
+<button type="button" class="tab" data-view="sources" role="tab" aria-selected="false">Sources</button>
+</nav>
+<span class="header-note">New briefing daily approx 7:30 AM</span>
+</div></header>
+<main class="wrap">
+<div id="view-briefing">
+<div class="exec">
+<div class="meta-line">Saturday, December 26, 2026 · 11 stories · <span id="unread-count">11 unread</span></div>
+<h1>Vulnerable images, credential theft, and unsandboxed agents demand stronger controls as data platforms consolidate</h1>
+<ul><li>Adminer 6.3.4 fixes a 9.8 pre-auth RCE, yet its official Docker image remains vulnerable: pin, scan, and rebuild images independently of upstream release announcements.</li><li>Lazarus&#x27;s rewritten BLINDINGCAN decrypts Chrome and Edge passwords, while an abused OPNsense firewall scanned 351,000 WordPress sites: minimize stored browser credentials and segment edge devices.</li><li>Pi Roam adds shared roles but ships public alpha without sandboxing; another agent debugged the wrong Ruby program: require isolation, scoped permissions, and verification before trusting agents.</li><li>AWS Database Cluster Groups coordinate Aurora upgrades, backups, and telemetry, while Hardwood 1.1 adds parallel Parquet writes to S3 with breaking changes: standardize fleet operations, budget migrations.</li><li>Coinbase patched a deposit bug after corporate-cash theft, and INTERPOL seized $142 million in fraud assets: quantify debt and control fixes in dollars, as Joy Ebertz advises.</li></ul>
+<div class="exec-foot"><span class="updated" id="updated-at" data-iso="2026-12-26T05:13:19.365Z">Updated Dec 26, 2026, 05:13 UTC</span><button type="button" class="mark-all" id="mark-all-read">Mark all read</button></div>
+</div>
+<div class="controls">
+<input id="q" class="search" type="search" placeholder="Search titles, summaries, sources, tags…" aria-label="Search stories">
+<div class="chips"><button type="button" class="chip chip-all" data-cat="all" aria-pressed="true">All <span class="count">11</span></button><button type="button" class="chip" data-cat="cloud" aria-pressed="false" style="background:#2563eb">Cloud <span class="count">0</span></button><button type="button" class="chip" data-cat="ai" aria-pressed="false" style="background:#7c3aed">AI <span class="count">1</span></button><button type="button" class="chip" data-cat="cyber" aria-pressed="false" style="background:#dc2626">Cybersecurity <span class="count">5</span></button><button type="button" class="chip" data-cat="software" aria-pressed="false" style="background:#0f766e">Software <span class="count">1</span></button><button type="button" class="chip" data-cat="agentic-sdlc" aria-pressed="false" style="background:#16a34a">Agentic SDLC <span class="count">2</span></button><button type="button" class="chip" data-cat="search" aria-pressed="false" style="background:#ea580c">Search Engines <span class="count">0</span></button><button type="button" class="chip" data-cat="data" aria-pressed="false" style="background:#4f46e5">Data Engineering <span class="count">2</span></button><button type="button" class="chip chip-hide" id="hide-read" aria-pressed="false">Hide read</button></div>
+</div>
+<div class="top-signals" id="top-signals"><h2>Top signals</h2><div class="signal"><span class="rank" style="color:#dc2626">1</span><article class="story" id="story-fc6ff7dff2384f34-top" data-url="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T15:53:47.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener noreferrer">Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</a></h3>
+<p class="summary">Adminer 6.3.4 fixes a maintainer-rated 9.8 critical pre-auth RCE via the login page and PostgreSQL connection code, but the official Docker image still ships the vulnerable version.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical pre-auth RCE plus vulnerable official image creates urgent exposure for Adminer deployments.</p>
+<p class="tags">#Adminer #RCE #Docker #PostgreSQL</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAdminer%20Fixes%20Critical%20Pre-Auth%20RCE%20Flaw%2C%20But%20Official%20Docker%20Image%20Still%20Ships%20Vulnerable%20Version%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AAdminer%206.3.4%20fixes%20a%20maintainer-rated%209.8%20critical%20pre-auth%20RCE%20via%20the%20login%20page%20and%20PostgreSQL%20connection%20code%2C%20but%20the%20official%20Docker%20image%20still%20ships%20the%20vulnerable%20version.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-fc6ff7dff2384f34" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#4f46e5">2</span><article class="story" id="story-64abfc40cf6949c2-top" data-url="https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-25T07:09:00.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/" target="_blank" rel="noopener noreferrer">AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL</a></h3>
+<p class="summary">AWS introduced Database Cluster Groups in preview for Aurora MySQL and PostgreSQL, allowing multiple independent clusters to be managed as a single group coordinating upgrades, maintenance, telemetry, and backups, including point-in-time recovery.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Group coordination could simplify multi-cluster Aurora operations, upgrades, maintenance, and recovery architecture.</p>
+<p class="tags">#AWS #Aurora #MySQL #PostgreSQL</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AAWS%20Previews%20Database%20Cluster%20Groups%20for%20Aurora%20MySQL%20and%20PostgreSQL%2A%0AInfoQ%20%C2%B7%202026-12-25%0AAWS%20introduced%20Database%20Cluster%20Groups%20in%20preview%20for%20Aurora%20MySQL%20and%20PostgreSQL%2C%20allowing%20multiple%20independent%20clusters%20to%20be%20managed%20as%20a%20single%20group%20coordinating%20upgrades%2C%20maintenance%2C%20telemetry%2C%20and%20backups%2C%20including%20point-in-time%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-64abfc40cf6949c2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">3</span><article class="story" id="story-70becc374a9f54e9-top" data-url="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T17:19:21.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a></h3>
+<p class="summary">Attackers exploited a Coinbase deposit-processing bug to steal a small amount of corporate cash; Coinbase said the bug was patched, customer funds were unaffected, and there was no access to its systems or accounts.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Financial processing logic flaws can cause direct loss without broader system compromise.</p>
+<p class="tags">#Coinbase #bug-exploit #crypto</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AHackers%20Exploit%20Coinbase%20Deposit%20Processing%20Bug%20to%20Steal%20Corporate%20Funds%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AAttackers%20exploited%20a%20Coinbase%20deposit-processing%20bug%20to%20steal%20a%20small%20amount%20of%20corporate%20cash%3B%20Coinbase%20said%20the%20bug%20was%20patched%2C%20customer%20funds%20were%20unaffected%2C%20and%20there%20was%20no%20access%20to%20its%20systems%20or%20accounts.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-70becc374a9f54e9" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">4</span><article class="story" id="story-5f946663cda4c212-top" data-url="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T10:01:01.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener noreferrer">Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords</a></h3>
+<p class="summary">The North Korea-linked Lazarus Group used a rewritten BLINDINGCAN backdoor against a machine in Japan in November 2026, retaining earlier command and response formats while adding X25519 key agreement, ChaCha20 encryption, and tools to decrypt Chrome and Edge passwords.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Rewritten Lazarus backdoor with browser-password theft signals evolving credential-compromise risk.</p>
+<p class="tags">#Lazarus #BLINDINGCAN #malware #credential-theft</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ALazarus%20Deploys%20Rewritten%20BLINDINGCAN%20With%20Tools%20to%20Decrypt%20Chrome%20and%20Edge%20Passwords%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AThe%20North%20Korea-linked%20Lazarus%20Group%20used%20a%20rewritten%20BLINDINGCAN%20backdoor%20against%20a%20machine%20in%20Japan%20in%20November%202026%2C%20retaining%20earlier%20command%20and%20response%20formats%20while%20adding%20X25519%20key%20agreement%2C%20ChaCha20%20encryption%2C%20and%20tools%20to%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-5f946663cda4c212" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#16a34a">5</span><article class="story" id="story-42c68621ddc8eb68-top" data-url="https://thenewstack.io/ruby-ai-agent-debugger/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-25T20:09:27.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://thenewstack.io/ruby-ai-agent-debugger/" target="_blank" rel="noopener noreferrer">An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</a></h3>
+<p class="summary">An AI coding agent asked to debug a failing Ruby test debugged the wrong program instead, illustrating a peculiar problem agents can encounter when debugging Ruby applications.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Agent tooling failure modes can misdirect debugging, undermining trust and delivery efficiency.</p>
+<p class="tags">#coding-agents #Ruby #debugging</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AAn%20AI%20coding%20agent%20was%20asked%20to%20debug%20a%20failing%20Ruby%20test%20%E2%80%94%20it%20debugged%20the%20wrong%20program%20instead%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-25%0AAn%20AI%20coding%20agent%20asked%20to%20debug%20a%20failing%20Ruby%20test%20debugged%20the%20wrong%20program%20instead%2C%20illustrating%20a%20peculiar%20problem%20agents%20can%20encounter%20when%20debugging%20Ruby%20applications.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-42c68621ddc8eb68" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div></div>
+<section class="cat" data-section="ai" style="--cat:#7c3aed"><h2>AI <span class="count">1 stories</span></h2><article class="story" id="story-b2767ecaebbf0473" data-url="https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-25T12:00:00.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth" target="_blank" rel="noopener noreferrer">Jensen Huang and the dark side of the founder myth</a></h3>
+<p class="summary">The article criticizes putting Jensen Huang back in charge of Nvidia, noting Huang wanted to return and had signaled regret at resigning.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Leadership narrative with minimal direct impact on architecture, platforms, or technology decisions.</p>
+<p class="tags">#Nvidia #Jensen-Huang #leadership</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AJensen%20Huang%20and%20the%20dark%20side%20of%20the%20founder%20myth%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-25%0AThe%20article%20criticizes%20putting%20Jensen%20Huang%20back%20in%20charge%20of%20Nvidia%2C%20noting%20Huang%20wanted%20to%20return%20and%20had%20signaled%20regret%20at%20resigning.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-b2767ecaebbf0473" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Jensen Huang and the dark side of the founder myth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Jensen Huang and the dark side of the founder myth" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Jensen Huang and the dark side of the founder myth" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="cyber" style="--cat:#dc2626"><h2>Cybersecurity <span class="count">5 stories</span></h2><article class="story" id="story-fc6ff7dff2384f34" data-url="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T15:53:47.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener noreferrer">Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</a></h3>
+<p class="summary">Adminer 6.3.4 fixes a maintainer-rated 9.8 critical pre-auth RCE via the login page and PostgreSQL connection code, but the official Docker image still ships the vulnerable version.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical pre-auth RCE plus vulnerable official image creates urgent exposure for Adminer deployments.</p>
+<p class="tags">#Adminer #RCE #Docker #PostgreSQL</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAdminer%20Fixes%20Critical%20Pre-Auth%20RCE%20Flaw%2C%20But%20Official%20Docker%20Image%20Still%20Ships%20Vulnerable%20Version%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AAdminer%206.3.4%20fixes%20a%20maintainer-rated%209.8%20critical%20pre-auth%20RCE%20via%20the%20login%20page%20and%20PostgreSQL%20connection%20code%2C%20but%20the%20official%20Docker%20image%20still%20ships%20the%20vulnerable%20version.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-fc6ff7dff2384f34" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-70becc374a9f54e9" data-url="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T17:19:21.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a></h3>
+<p class="summary">Attackers exploited a Coinbase deposit-processing bug to steal a small amount of corporate cash; Coinbase said the bug was patched, customer funds were unaffected, and there was no access to its systems or accounts.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Financial processing logic flaws can cause direct loss without broader system compromise.</p>
+<p class="tags">#Coinbase #bug-exploit #crypto</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AHackers%20Exploit%20Coinbase%20Deposit%20Processing%20Bug%20to%20Steal%20Corporate%20Funds%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AAttackers%20exploited%20a%20Coinbase%20deposit-processing%20bug%20to%20steal%20a%20small%20amount%20of%20corporate%20cash%3B%20Coinbase%20said%20the%20bug%20was%20patched%2C%20customer%20funds%20were%20unaffected%2C%20and%20there%20was%20no%20access%20to%20its%20systems%20or%20accounts.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-70becc374a9f54e9" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-5f946663cda4c212" data-url="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T10:01:01.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener noreferrer">Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords</a></h3>
+<p class="summary">The North Korea-linked Lazarus Group used a rewritten BLINDINGCAN backdoor against a machine in Japan in November 2026, retaining earlier command and response formats while adding X25519 key agreement, ChaCha20 encryption, and tools to decrypt Chrome and Edge passwords.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Rewritten Lazarus backdoor with browser-password theft signals evolving credential-compromise risk.</p>
+<p class="tags">#Lazarus #BLINDINGCAN #malware #credential-theft</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ALazarus%20Deploys%20Rewritten%20BLINDINGCAN%20With%20Tools%20to%20Decrypt%20Chrome%20and%20Edge%20Passwords%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AThe%20North%20Korea-linked%20Lazarus%20Group%20used%20a%20rewritten%20BLINDINGCAN%20backdoor%20against%20a%20machine%20in%20Japan%20in%20November%202026%2C%20retaining%20earlier%20command%20and%20response%20formats%20while%20adding%20X25519%20key%20agreement%2C%20ChaCha20%20encryption%2C%20and%20tools%20to%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-5f946663cda4c212" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-07f429a7ec501d92" data-url="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T18:28:52.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" target="_blank" rel="noopener noreferrer">Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites</a></h3>
+<p class="summary">A threat actor used an Indonesian university&#x27;s FreeBSD-based OPNsense firewall as attack infrastructure in a campaign targeting WordPress websites that scanned over 351,000 sites.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Trusted infrastructure can be repurposed for mass scanning, reinforcing patching and egress monitoring.</p>
+<p class="tags">#WordPress #OPNsense #scanning</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAttacker%20Abuses%20University%E2%80%99s%20Firewall%20in%20WordPress%20Campaign%20That%20Scanned%20Over%20351%2C000%20Sites%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AA%20threat%20actor%20used%20an%20Indonesian%20university%27s%20FreeBSD-based%20OPNsense%20firewall%20as%20attack%20infrastructure%20in%20a%20campaign%20targeting%20WordPress%20websites%20that%20scanned%20over%20351%2C000%20sites.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-07f429a7ec501d92" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-f07a14a41a554f4e" data-url="https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-25T22:10:54.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html" target="_blank" rel="noopener noreferrer">INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects</a></h3>
+<p class="summary">INTERPOL-led Operation HAECHI-VII, running July to November 2026, identified 5,760 suspects and seized about $142 million in assets tied to cyber-enabled financial fraud, including voice phishing.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Shows scale of cyber-enabled financial fraud relevant to threat models, controls, and fraud prevention.</p>
+<p class="tags">#INTERPOL #fraud #law-enforcement</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AINTERPOL-Led%20Cyber%20Fraud%20Operation%20Seizes%20%24142%20Million%2C%20Identifies%205%2C760%20Suspects%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-25%0AINTERPOL-led%20Operation%20HAECHI-VII%2C%20running%20July%20to%20November%202026%2C%20identified%205%2C760%20suspects%20and%20seized%20about%20%24142%20million%20in%20assets%20tied%20to%20cyber-enabled%20financial%20fraud%2C%20including%20voice%20phishing.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-f07a14a41a554f4e" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><button type="button" class="show-all" data-section="cyber" aria-expanded="false">Show all 5 Cybersecurity stories</button></section><section class="cat" data-section="software" style="--cat:#0f766e"><h2>Software <span class="count">1 stories</span></h2><article class="story" id="story-e3805f79b63038d5" data-url="https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-25T11:00:00.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/" target="_blank" rel="noopener noreferrer">Presentation: All Tech Debt is NOT Created Equal</a></h3>
+<p class="summary">Joy Ebertz explains how senior engineers and architects can prioritize technical debt using six evaluation questions and translate trade-offs into dollar-based business cases for leadership.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Debt prioritization framework helps architects justify remediation investment in business terms.</p>
+<p class="tags">#technical-debt #architecture #prioritization</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2APresentation%3A%20All%20Tech%20Debt%20is%20NOT%20Created%20Equal%2A%0AInfoQ%20%C2%B7%202026-12-25%0AJoy%20Ebertz%20explains%20how%20senior%20engineers%20and%20architects%20can%20prioritize%20technical%20debt%20using%20six%20evaluation%20questions%20and%20translate%20trade-offs%20into%20dollar-based%20business%20cases%20for%20leadership.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-e3805f79b63038d5" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Presentation: All Tech Debt is NOT Created Equal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Presentation: All Tech Debt is NOT Created Equal" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Presentation: All Tech Debt is NOT Created Equal" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="agentic-sdlc" style="--cat:#16a34a"><h2>Agentic SDLC <span class="count">2 stories</span></h2><article class="story" id="story-42c68621ddc8eb68" data-url="https://thenewstack.io/ruby-ai-agent-debugger/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-25T20:09:27.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://thenewstack.io/ruby-ai-agent-debugger/" target="_blank" rel="noopener noreferrer">An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead</a></h3>
+<p class="summary">An AI coding agent asked to debug a failing Ruby test debugged the wrong program instead, illustrating a peculiar problem agents can encounter when debugging Ruby applications.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Agent tooling failure modes can misdirect debugging, undermining trust and delivery efficiency.</p>
+<p class="tags">#coding-agents #Ruby #debugging</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AAn%20AI%20coding%20agent%20was%20asked%20to%20debug%20a%20failing%20Ruby%20test%20%E2%80%94%20it%20debugged%20the%20wrong%20program%20instead%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-25%0AAn%20AI%20coding%20agent%20asked%20to%20debug%20a%20failing%20Ruby%20test%20debugged%20the%20wrong%20program%20instead%2C%20illustrating%20a%20peculiar%20problem%20agents%20can%20encounter%20when%20debugging%20Ruby%20applications.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-42c68621ddc8eb68" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-8c9d1cab90799aa3" data-url="https://thenewstack.io/pi-roam-agent-multiplayer/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-25T16:16:42.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://thenewstack.io/pi-roam-agent-multiplayer/" target="_blank" rel="noopener noreferrer">Earendil, the team behind Pi, thinks coding agents are too lonely</a></h3>
+<p class="summary">Earendil&#x27;s Pi Roam moves the Pi coding agent into a shared workspace with roles for each person, but its public alpha ships without sandboxing.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Collaborative agent workspaces raise access-control and sandboxing requirements for enterprise adoption.</p>
+<p class="tags">#Pi #coding-agents #collaboration #sandboxing</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AEarendil%2C%20the%20team%20behind%20Pi%2C%20thinks%20coding%20agents%20are%20too%20lonely%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-25%0AEarendil%27s%20Pi%20Roam%20moves%20the%20Pi%20coding%20agent%20into%20a%20shared%20workspace%20with%20roles%20for%20each%20person%2C%20but%20its%20public%20alpha%20ships%20without%20sandboxing.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-8c9d1cab90799aa3" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Earendil, the team behind Pi, thinks coding agents are too lonely"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Earendil, the team behind Pi, thinks coding agents are too lonely" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Earendil, the team behind Pi, thinks coding agents are too lonely" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="data" style="--cat:#4f46e5"><h2>Data Engineering <span class="count">2 stories</span></h2><article class="story" id="story-64abfc40cf6949c2" data-url="https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-25T07:09:00.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/" target="_blank" rel="noopener noreferrer">AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL</a></h3>
+<p class="summary">AWS introduced Database Cluster Groups in preview for Aurora MySQL and PostgreSQL, allowing multiple independent clusters to be managed as a single group coordinating upgrades, maintenance, telemetry, and backups, including point-in-time recovery.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Group coordination could simplify multi-cluster Aurora operations, upgrades, maintenance, and recovery architecture.</p>
+<p class="tags">#AWS #Aurora #MySQL #PostgreSQL</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AAWS%20Previews%20Database%20Cluster%20Groups%20for%20Aurora%20MySQL%20and%20PostgreSQL%2A%0AInfoQ%20%C2%B7%202026-12-25%0AAWS%20introduced%20Database%20Cluster%20Groups%20in%20preview%20for%20Aurora%20MySQL%20and%20PostgreSQL%2C%20allowing%20multiple%20independent%20clusters%20to%20be%20managed%20as%20a%20single%20group%20coordinating%20upgrades%2C%20maintenance%2C%20telemetry%2C%20and%20backups%2C%20including%20point-in-time%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-64abfc40cf6949c2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-680d5c7e64457a85" data-url="https://www.infoq.com/news/2026/12/java-parquet-writer/" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-25T06:06:00.000Z">Dec 25, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/java-parquet-writer/" target="_blank" rel="noopener noreferrer">Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage</a></h3>
+<p class="summary">Hardwood 1.1, a JVM library for Apache Parquet, adds multi-threaded writing to local storage and S3 alongside its reader, with faster reads, ALP encoding, and breaking changes requiring handling when upgrading.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Parallel Parquet writing may affect JVM data pipeline performance and upgrade planning.</p>
+<p class="tags">#Parquet #JVM #S3 #Hardwood</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AHardwood%201.1%20Evolves%20the%20AI-Native%20Parquet%20Reader%20Into%20a%20Parallel%20Writer%20for%20Local%20and%20S3%20Storage%2A%0AInfoQ%20%C2%B7%202026-12-25%0AHardwood%201.1%2C%20a%20JVM%20library%20for%20Apache%20Parquet%2C%20adds%20multi-threaded%20writing%20to%20local%20storage%20and%20S3%20alongside%20its%20reader%2C%20with%20faster%20reads%2C%20ALP%20encoding%2C%20and%20breaking%20changes%20requiring%20handling%20when%20upgrading.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-26.html%23story-680d5c7e64457a85" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section>
+<p class="empty" id="empty-state" hidden>No stories match your search or filters. Try clearing the search or choosing another category.</p>
+</div>
+<div id="view-saved" class="view" hidden>
+<h2>Saved for deeper reading</h2>
+<div id="saved-list"></div>
+<p class="empty" id="saved-empty">Nothing bookmarked yet. Tap the bookmark on any story and it will wait for you here, across days.</p>
+</div>
+<div id="view-sources" class="view" hidden>
+<h2>Trusted sources</h2>
+<div class="source-group"><h3><span class="cat-pill" style="background:#2563eb">Cloud</span></h3><ul><li>AWS News Blog</li><li>Google Cloud Blog</li><li>Microsoft Azure Blog</li><li>Cloudflare Blog</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#7c3aed">AI</span></h3><ul><li>OpenAI</li><li>Google AI Blog</li><li>MIT Technology Review</li><li>The Verge · AI</li><li>WIRED · AI</li><li>Google Research</li><li>Anthropic</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#dc2626">Cybersecurity</span></h3><ul><li>Krebs on Security</li><li>The Hacker News</li><li>CISA Advisories</li><li>Dark Reading</li><li>Google Security Blog</li><li>BleepingComputer</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#0f766e">Software</span></h3><ul><li>InfoQ</li><li>The New Stack</li><li>Ars Technica · Biz &amp; IT</li><li>The Register · Software</li><li>Martin Fowler</li><li>Meta Engineering</li><li>Netflix TechBlog</li><li>ByteByteGo</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span></h3><ul><li>GitHub Blog</li><li>InfoWorld</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#ea580c">Search Engines</span></h3><ul><li>Google Search Central</li><li>Bing Blogs</li><li>Elastic Blog</li><li>Search Engine Land</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#4f46e5">Data Engineering</span></h3><ul><li>Databricks</li><li>dbt Labs Blog</li><li>Snowflake</li></ul></div>
+</div>
+<footer>
+<p>Crawled daily approx 7:30 AM from 34 trusted sources. Scores are architectural relevance, 1–10. Summaries are editorial notes and link to the original reporting — check the source before acting.</p>
+<p>Saved and read marks are stored in this browser only (localStorage) and don’t sync with Muse or across devices.</p>
+</footer>
+</main>
+<script type="application/json" id="stories-data">[{"title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version", "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html", "source": "The Hacker News", "category": "cyber", "summary": "Adminer 6.3.4 fixes a maintainer-rated 9.8 critical pre-auth RCE via the login page and PostgreSQL connection code, but the official Docker image still ships the vulnerable version.", "why": "Critical pre-auth RCE plus vulnerable official image creates urgent exposure for Adminer deployments.", "tags": ["Adminer", "RCE", "Docker", "PostgreSQL"], "score": 9, "publishedAt": "2026-12-25T15:53:47.000Z", "editionDate": "2026-12-26"}, {"title": "AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL", "url": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/", "source": "InfoQ", "category": "data", "summary": "AWS introduced Database Cluster Groups in preview for Aurora MySQL and PostgreSQL, allowing multiple independent clusters to be managed as a single group coordinating upgrades, maintenance, telemetry, and backups, including point-in-time recovery.", "why": "Group coordination could simplify multi-cluster Aurora operations, upgrades, maintenance, and recovery architecture.", "tags": ["AWS", "Aurora", "MySQL", "PostgreSQL"], "score": 7, "publishedAt": "2026-12-25T07:09:00.000Z", "editionDate": "2026-12-26"}, {"title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds", "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html", "source": "The Hacker News", "category": "cyber", "summary": "Attackers exploited a Coinbase deposit-processing bug to steal a small amount of corporate cash; Coinbase said the bug was patched, customer funds were unaffected, and there was no access to its systems or accounts.", "why": "Financial processing logic flaws can cause direct loss without broader system compromise.", "tags": ["Coinbase", "bug-exploit", "crypto"], "score": 7, "publishedAt": "2026-12-25T17:19:21.000Z", "editionDate": "2026-12-26"}, {"title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords", "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html", "source": "The Hacker News", "category": "cyber", "summary": "The North Korea-linked Lazarus Group used a rewritten BLINDINGCAN backdoor against a machine in Japan in November 2026, retaining earlier command and response formats while adding X25519 key agreement, ChaCha20 encryption, and tools to decrypt Chrome and Edge passwords.", "why": "Rewritten Lazarus backdoor with browser-password theft signals evolving credential-compromise risk.", "tags": ["Lazarus", "BLINDINGCAN", "malware", "credential-theft"], "score": 7, "publishedAt": "2026-12-25T10:01:01.000Z", "editionDate": "2026-12-26"}, {"title": "An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead", "url": "https://thenewstack.io/ruby-ai-agent-debugger/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "An AI coding agent asked to debug a failing Ruby test debugged the wrong program instead, illustrating a peculiar problem agents can encounter when debugging Ruby applications.", "why": "Agent tooling failure modes can misdirect debugging, undermining trust and delivery efficiency.", "tags": ["coding-agents", "Ruby", "debugging"], "score": 6, "publishedAt": "2026-12-25T20:09:27.000Z", "editionDate": "2026-12-26"}, {"title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites", "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html", "source": "The Hacker News", "category": "cyber", "summary": "A threat actor used an Indonesian university's FreeBSD-based OPNsense firewall as attack infrastructure in a campaign targeting WordPress websites that scanned over 351,000 sites.", "why": "Trusted infrastructure can be repurposed for mass scanning, reinforcing patching and egress monitoring.", "tags": ["WordPress", "OPNsense", "scanning"], "score": 6, "publishedAt": "2026-12-25T18:28:52.000Z", "editionDate": "2026-12-26"}, {"title": "Earendil, the team behind Pi, thinks coding agents are too lonely", "url": "https://thenewstack.io/pi-roam-agent-multiplayer/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "Earendil's Pi Roam moves the Pi coding agent into a shared workspace with roles for each person, but its public alpha ships without sandboxing.", "why": "Collaborative agent workspaces raise access-control and sandboxing requirements for enterprise adoption.", "tags": ["Pi", "coding-agents", "collaboration", "sandboxing"], "score": 6, "publishedAt": "2026-12-25T16:16:42.000Z", "editionDate": "2026-12-26"}, {"title": "Presentation: All Tech Debt is NOT Created Equal", "url": "https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/", "source": "InfoQ", "category": "software", "summary": "Joy Ebertz explains how senior engineers and architects can prioritize technical debt using six evaluation questions and translate trade-offs into dollar-based business cases for leadership.", "why": "Debt prioritization framework helps architects justify remediation investment in business terms.", "tags": ["technical-debt", "architecture", "prioritization"], "score": 6, "publishedAt": "2026-12-25T11:00:00.000Z", "editionDate": "2026-12-26"}, {"title": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage", "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/", "source": "InfoQ", "category": "data", "summary": "Hardwood 1.1, a JVM library for Apache Parquet, adds multi-threaded writing to local storage and S3 alongside its reader, with faster reads, ALP encoding, and breaking changes requiring handling when upgrading.", "why": "Parallel Parquet writing may affect JVM data pipeline performance and upgrade planning.", "tags": ["Parquet", "JVM", "S3", "Hardwood"], "score": 5, "publishedAt": "2026-12-25T06:06:00.000Z", "editionDate": "2026-12-26"}, {"title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects", "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html", "source": "The Hacker News", "category": "cyber", "summary": "INTERPOL-led Operation HAECHI-VII, running July to November 2026, identified 5,760 suspects and seized about $142 million in assets tied to cyber-enabled financial fraud, including voice phishing.", "why": "Shows scale of cyber-enabled financial fraud relevant to threat models, controls, and fraud prevention.", "tags": ["INTERPOL", "fraud", "law-enforcement"], "score": 5, "publishedAt": "2026-12-25T22:10:54.000Z", "editionDate": "2026-12-26"}, {"title": "Jensen Huang and the dark side of the founder myth", "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth", "source": "The Verge · AI", "category": "ai", "summary": "The article criticizes putting Jensen Huang back in charge of Nvidia, noting Huang wanted to return and had signaled regret at resigning.", "why": "Leadership narrative with minimal direct impact on architecture, platforms, or technology decisions.", "tags": ["Nvidia", "Jensen Huang", "leadership"], "score": 2, "publishedAt": "2026-12-25T12:00:00.000Z", "editionDate": "2026-12-26"}]</script>
+<script>
+(function(){
+"use strict";
+var KEY="tech-track-state-v1";
+var BASE_URL="https://kutib.github.io/tech-track/";
+var PAGE_DATE="2026-12-26";
+var stories=[];
+try{stories=JSON.parse(document.getElementById("stories-data").textContent)||[];}catch(e){stories=[];}
+var byUrl={};
+stories.forEach(function(s){byUrl[s.url]=s;});
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return{saved:p.saved||{},read:p.read||{}};}
+  }catch(e){}
+  return{saved:{},read:{}};
+}
+var state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(v){
+  return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+    return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?String(u):"#";}
+var CAT_LABEL={cloud:"Cloud",ai:"AI",cyber:"Cybersecurity",software:"Software",
+  "agentic-sdlc":"Agentic SDLC",search:"Search Engines",data:"Data Engineering"};
+var CAT_COLOR={cloud:"#2563eb",ai:"#7c3aed",cyber:"#dc2626",software:"#0f766e",
+  "agentic-sdlc":"#16a34a",search:"#ea580c",data:"#4f46e5"};
+
+var BM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'+
+  '<path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg>';
+var EYE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'+
+  '<circle cx="12" cy="12" r="3"/></g>'+
+  '<g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/>'+
+  '<path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg>';
+
+var WA_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+function storyId(url){
+  var h=0xcbf29ce484222325n;
+  var bytes=new TextEncoder().encode(String(url||""));
+  for(var i=0;i<bytes.length;i++){h^=BigInt(bytes[i]);h=(h*0x100000001b3n)&0xffffffffffffffffn;}
+  return h.toString(16).padStart(16,"0");
+}
+function shareSummary(text){
+  var clean=String(text||"").replace(/\s+/g," ").trim();
+  var sentences=clean.split(/(?<=[.!?])\s+/);
+  var s=sentences[0]||clean;
+  if(s.length<90&&sentences.length>1)s=s+" "+sentences[1];
+  if(s.length>240)s=s.slice(0,240).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…";
+  return s;
+}
+function shareUrl(s){
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var edition=s.editionDate||(byUrl[s.url]?PAGE_DATE:null);
+  var deep=edition
+    ?BASE_URL+"archive/"+edition+".html#story-"+storyId(s.url)
+    :BASE_URL+"#story-"+storyId(s.url);
+  var date=String(s.publishedAt||"").slice(0,10)||edition||PAGE_DATE;
+  var text="Tech Track — "+label+"\n*"+(s.title||"")+"*\n"+
+    (s.source||"")+" · "+date+"\n"+shareSummary(s.summary)+"\n"+deep;
+  return "https://wa.me/?text="+encodeURIComponent(text);
+}
+function fmtScore(s){
+  var n=Number(s);return isFinite(n)?n.toFixed(1):String(s==null?"":s);
+}
+function relDate(iso){
+  if(!iso)return"date n/a";
+  var d=new Date(iso);if(isNaN(d))return"date n/a";
+  var now=new Date();
+  var days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-
+    new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+  if(days<=0)return"today";
+  if(days===1)return"yesterday";
+  if(days<30)return days+"d ago";
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+}
+function storyRow(s){
+  var color=CAT_COLOR[s.category]||"#5b6472";
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var tags=(s.tags||[]).map(function(t){return"#"+String(t).replace(/\s+/g,"-");}).join(" ");
+  return '<article class="story" id="story-'+storyId(s.url)+'-saved" data-url="'+esc(s.url)+'" data-cat="'+esc(s.category)+'">'+
+    '<div class="story-main">'+
+    '<div class="meta"><span class="cat-pill" style="background:'+color+'">'+esc(label)+'</span>'+
+    '<span class="src">'+esc(s.source)+'</span><span aria-hidden="true">·</span>'+
+    '<time datetime="'+esc(s.publishedAt||"")+'">'+esc(relDate(s.publishedAt))+'</time>'+
+    '<span class="score" title="Architectural relevance">'+esc(fmtScore(s.score))+'</span></div>'+
+    '<h3><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h3>'+
+    '<p class="summary">'+esc(s.summary)+'</p>'+
+    (s.why?'<p class="why"><span class="why-label" style="color:'+color+'">Architect lens:</span> '+esc(s.why)+'</p>':"")+
+    (tags?'<p class="tags">'+esc(tags)+'</p>':"")+
+    '<a class="share" href="'+esc(shareUrl(s))+'" target="_blank" rel="noopener noreferrer" '+
+    'aria-label="Share on WhatsApp: '+esc(s.title)+'">'+WA_SVG+'Share on WhatsApp</a>'+
+    '</div>'+
+    '<div class="story-actions">'+
+    '<button type="button" class="icon-btn bookmark" aria-pressed="false">'+BM_SVG+'</button>'+
+    '<button type="button" class="icon-btn read-btn" aria-pressed="false">'+EYE_SVG+'</button>'+
+    '</div></article>';
+}
+
+/* --- state application --- */
+var savedCountEl=document.getElementById("saved-count");
+var unreadEl=document.getElementById("unread-count");
+var markAllBtn=document.getElementById("mark-all-read");
+
+function applyState(){
+  document.querySelectorAll("article.story").forEach(function(a){
+    var url=a.getAttribute("data-url");
+    var meta=byUrl[url]||state.saved[url]||{};
+    var title=meta.title||"";
+    var isSaved=!!state.saved[url];
+    var isRead=!!state.read[url];
+    a.classList.toggle("is-read",isRead);
+    var bm=a.querySelector(".bookmark");
+    if(bm){
+      bm.setAttribute("aria-pressed",isSaved?"true":"false");
+      bm.setAttribute("aria-label",(isSaved?"Remove from saved: ":"Save for later: ")+title);
+      bm.title=isSaved?"Saved — tap to remove":"Keep / save for later";
+    }
+    var rb=a.querySelector(".read-btn");
+    if(rb){
+      rb.setAttribute("aria-pressed",isRead?"true":"false");
+      rb.setAttribute("aria-label",(isRead?"Mark as unread: ":"Mark as read: ")+title);
+      rb.title=isRead?"Read — tap to mark unread":"Mark as read";
+    }
+  });
+  var savedN=Object.keys(state.saved).length;
+  if(savedCountEl)savedCountEl.textContent="("+savedN+")";
+  var unread=stories.filter(function(s){return!state.read[s.url];}).length;
+  if(unreadEl)unreadEl.textContent=unread+" unread";
+  if(markAllBtn)markAllBtn.hidden=unread===0;
+}
+
+/* --- filtering --- */
+var filter={cat:"all",q:"",hideRead:false};
+var expanded={};
+var topSignals=document.getElementById("top-signals");
+var emptyState=document.getElementById("empty-state");
+
+function isFiltering(){return filter.cat!=="all"||filter.q!==""||filter.hideRead;}
+function matches(a){
+  if(filter.cat!=="all"&&a.getAttribute("data-cat")!==filter.cat)return false;
+  if(filter.hideRead&&state.read[a.getAttribute("data-url")])return false;
+  if(filter.q){
+    var s=byUrl[a.getAttribute("data-url")]||{};
+    var hay=[s.title,s.summary,s.source,CAT_LABEL[s.category]||s.category,
+      (s.tags||[]).join(" ")].join(" ").toLowerCase();
+    var words=filter.q.split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])===-1)return false;}
+  }
+  return true;
+}
+function applyFilter(){
+  var filtering=isFiltering();
+  if(topSignals)topSignals.hidden=filtering;
+  var anyVisible=false;
+  document.querySelectorAll("section.cat").forEach(function(sec){
+    var key=sec.getAttribute("data-section");
+    var rows=[].slice.call(sec.querySelectorAll("article.story"));
+    var visible=0;
+    rows.forEach(function(a,i){
+      var show=matches(a)&&(filtering||expanded[key]||i<4);
+      a.hidden=!show;
+      if(show&&matches(a))visible++;
+    });
+    sec.hidden=visible===0;
+    if(visible>0)anyVisible=true;
+    var btn=sec.querySelector(".show-all");
+    if(btn){
+      btn.hidden=filtering||rows.length<=4;
+      btn.setAttribute("aria-expanded",expanded[key]?"true":"false");
+      btn.textContent=expanded[key]
+        ?"Show fewer"
+        :"Show all "+rows.length+" "+(CAT_LABEL[key]||key)+" stories";
+    }
+  });
+  if(emptyState)emptyState.hidden=anyVisible;
+  document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+    var active=chip.getAttribute("data-cat")===filter.cat;
+    chip.setAttribute("aria-pressed",active?"true":"false");
+    chip.classList.toggle("dimmed",filter.cat!=="all"&&!active);
+  });
+  var hideBtn=document.getElementById("hide-read");
+  if(hideBtn)hideBtn.setAttribute("aria-pressed",filter.hideRead?"true":"false");
+}
+
+document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var cat=chip.getAttribute("data-cat");
+    filter.cat=(cat===filter.cat&&cat!=="all")?"all":cat;
+    applyFilter();
+  });
+});
+var searchInput=document.getElementById("q");
+if(searchInput)searchInput.addEventListener("input",function(){
+  filter.q=searchInput.value.trim().toLowerCase();applyFilter();
+});
+var hideBtn=document.getElementById("hide-read");
+if(hideBtn)hideBtn.addEventListener("click",function(){
+  filter.hideRead=!filter.hideRead;applyFilter();
+});
+document.querySelectorAll(".show-all").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-section");
+    expanded[key]=!expanded[key];applyFilter();
+  });
+});
+if(markAllBtn)markAllBtn.addEventListener("click",function(){
+  stories.forEach(function(s){state.read[s.url]=true;});
+  persist();applyState();applyFilter();
+});
+
+/* --- keep / watch toggles (event delegation, covers saved view) --- */
+document.addEventListener("click",function(ev){
+  var bm=ev.target.closest(".bookmark");
+  var rb=ev.target.closest(".read-btn");
+  var btn=bm||rb;
+  if(!btn)return;
+  var article=btn.closest("article.story");
+  if(!article)return;
+  var url=article.getAttribute("data-url");
+  if(bm){
+    if(state.saved[url]){delete state.saved[url];}
+    else{
+      var s=byUrl[url];
+      if(s){
+        state.saved[url]={title:s.title,url:s.url,source:s.source,category:s.category,
+          summary:s.summary,why:s.why,tags:s.tags||[],score:s.score,
+          publishedAt:s.publishedAt||null,editionDate:s.editionDate||PAGE_DATE,
+          savedAt:new Date().toISOString()};
+      }
+    }
+  }else{
+    if(state.read[url]){delete state.read[url];}else{state.read[url]=true;}
+  }
+  persist();
+  if(!document.getElementById("view-saved").hidden)renderSaved();
+  applyState();applyFilter();
+});
+
+/* --- saved view --- */
+function renderSaved(){
+  var list=document.getElementById("saved-list");
+  var empty=document.getElementById("saved-empty");
+  var items=Object.keys(state.saved).map(function(u){return state.saved[u];});
+  items.sort(function(a,b){return String(b.savedAt||"").localeCompare(String(a.savedAt||""));});
+  list.innerHTML=items.map(storyRow).join("");
+  empty.hidden=items.length>0;
+  list.hidden=items.length===0;
+}
+
+/* --- tabs --- */
+var views={briefing:"view-briefing",saved:"view-saved",sources:"view-sources"};
+function showView(view){
+  document.querySelectorAll(".tab[data-view]").forEach(function(t){
+    t.setAttribute("aria-selected",t.getAttribute("data-view")===view?"true":"false");
+  });
+  Object.keys(views).forEach(function(k){
+    document.getElementById(views[k]).hidden=k!==view;
+  });
+  if(view==="saved"){renderSaved();applyState();}
+}
+document.querySelectorAll(".tab[data-view]").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    showView(tab.getAttribute("data-view"));
+    window.scrollTo({top:0});
+  });
+});
+
+/* --- WhatsApp deep link: #story-<stable-id> --- */
+function applyHash(){
+  var m=/^#story-([0-9a-f]{16})$/.exec(window.location.hash||"");
+  if(!m)return;
+  var id="story-"+m[1];
+  document.querySelectorAll("article.story.highlight").forEach(function(a){
+    a.classList.remove("highlight");
+  });
+  var el=document.getElementById(id);
+  if(el){
+    showView("briefing");
+    filter.cat="all";filter.q="";filter.hideRead=false;
+    if(searchInput)searchInput.value="";
+    var sec=el.closest("section.cat");
+    if(sec)expanded[sec.getAttribute("data-section")]=true;
+    applyState();applyFilter();
+  }else{
+    var inSaved=Object.keys(state.saved).some(function(u){return storyId(u)===m[1];});
+    if(!inSaved)return;
+    showView("saved");
+    applyState();
+    el=document.getElementById(id+"-saved");
+    if(!el)return;
+  }
+  el.classList.add("highlight");
+  try{el.scrollIntoView({block:"start"});}catch(e){}
+}
+window.addEventListener("hashchange",applyHash);
+
+/* --- localised dates --- */
+document.querySelectorAll("time[datetime]").forEach(function(t){
+  var iso=t.getAttribute("datetime");
+  if(iso)t.textContent=relDate(iso);
+});
+var upd=document.getElementById("updated-at");
+if(upd&&upd.getAttribute("data-iso")){
+  var d=new Date(upd.getAttribute("data-iso"));
+  if(!isNaN(d))upd.textContent="Updated "+d.toLocaleString(undefined,
+    {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+
+applyState();
+applyFilter();
+applyHash();
+})();
+</script>
+</body></html>
