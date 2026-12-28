@@ -1,196 +1,196 @@
 {
   "briefing": {
     "bullets": [
-      "Netflix consolidated 300+ models at ~1M requests/second using Lightbulb and Kubernetes; Cloudflare's Rust Infire targets Workers AI GPU utilization—standardize inference, but check latest-architecture support.",
-      "Bots: ~60% of Cloudflare HTML requests; automated traffic rose 94% January–November, Claude led agentic requests, PQ covered 73% of human HTTPS—design for nonhuman clients and PQ-TLS.",
-      "Nexi exposed card data from ~42,000 transactions, including some CVVs; Supré's checkout skimmer may have hit 32,000+ customers November 10–December 24—minimize card-data exposure and monitor checkout integrity.",
-      "AI-accelerated flaw discovery may require more frequent Apple/Google updates; AWS EBS Adaptive gp3a/io2a charge actual storage, Multi-AZ replicates synchronously—automate patching; reassess storage provisioning and AZ resilience.",
-      "Perplexity runs morning agent code audits and reports 37% faster session switching; Evil Martians found static types may not improve agent pass rates—validate agent workflows empirically."
+      "Patch reachable code paths first: Apache ActiveMQ Classic WebSockets and HaloPSA face unauthenticated RCE; Vim 9.2.1608 fixes file-open command execution.",
+      "Isolate AI workspaces holding code: Mistral Vibe sandbox intrusion may expose GitHub source; Claude Desktop Cowork installed a 19GB Ubuntu VM locally.",
+      "Design for vendor kill switches: Halo took hosted HaloPSA offline after public no-login exploit; MSP workflows need export, fallback, and degraded modes.",
+      "Govern agent tooling expansion: Google's Android CLI and skills now span UI, testing, security, Play compliance; audit permissions before standardizing workflows.",
+      "Track Bend 2 for proof-bearing parallelism: Python-like language targets native CPU and GPU code without threads, locks, or mutexes."
     ],
-    "dateKey": "2026-12-27",
-    "generatedAt": "2026-12-27T05:14:36.574Z",
-    "headline": "Agents are reshaping traffic, development, and inference, while card breaches expose persistent payment-security gaps.",
+    "dateKey": "2026-12-28",
+    "generatedAt": "2026-12-28T05:13:38.259Z",
+    "headline": "Unauthenticated exploits and opaque AI workspaces make trust boundaries today's main architectural risk.",
     "storyCount": 10
   },
   "stories": [
     {
-      "briefingDate": "2026-12-27",
-      "category": "ai",
-      "id": 290,
-      "publishedAt": "2026-12-26T20:19:00.000Z",
-      "score": 8,
-      "source": "InfoQ",
-      "summary": "Netflix described five years consolidating ML inference onto one platform serving about one million requests per second across more than 300 models. The work included moving inference out of the JVM, replacing the Switchboard router with Lightbulb, and adding a Kubernetes backend.",
+      "briefingDate": "2026-12-28",
+      "category": "cyber",
+      "id": 299,
+      "publishedAt": "2026-12-28T04:16:20.000Z",
+      "score": 9,
+      "source": "The Hacker News",
+      "summary": "A critical flaw in Apache ActiveMQ Classic allows unauthenticated remote code execution on installations with a WebSocket connector enabled and reachable. Fixed releases 5.19.13 and 6.4.1 were already available when Apache disclosed it, alongside 11 advisories for Apache Airflow provider packages.",
       "tags": [
-        "Netflix",
-        "ML inference",
-        "Kubernetes",
-        "JVM"
+        "activemq",
+        "rce",
+        "websocket",
+        "patching"
       ],
-      "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
-      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/",
-      "why": "Reference architecture for consolidating high-scale model serving, runtime choices, routing, and Kubernetes backends."
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "why": "Unauthenticated RCE on reachable brokers demands immediate patching and exposure review across messaging estates."
     },
     {
-      "briefingDate": "2026-12-27",
+      "briefingDate": "2026-12-28",
       "category": "cyber",
-      "id": 285,
-      "publishedAt": "2026-12-26T08:47:44.000Z",
+      "id": 295,
+      "publishedAt": "2026-12-28T04:34:56.000Z",
       "score": 8,
       "source": "The Hacker News",
-      "summary": "Italian payments group Nexi detected unauthorized access on December 10, 2026, exposing card data from about 42,000 transactions, including some CVVs. Nexi described the affected customers as a limited number.",
+      "summary": "An unidentified intruder accessed a limited number of Mistral AI Vibe sandboxes in early November, which may have held customer source code from GitHub repositories and uploaded files. The sandboxes are temporary cloud workspaces where the Vibe assistant runs coding and office tasks.",
       "tags": [
-        "Nexi",
-        "payment breach",
-        "card data",
-        "CVV"
+        "mistral-ai",
+        "sandbox-breach",
+        "source-code",
+        "secrets"
       ],
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-      "why": "Payment-data breaches create regulatory, fraud, and trust risk and test segmentation, detection, and card-data handling controls."
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "why": "Agent sandboxes holding source code and secrets create material supply-chain and data-exposure risk for AI adoption."
     },
     {
-      "briefingDate": "2026-12-27",
-      "category": "cloud",
-      "id": 292,
-      "publishedAt": "2026-12-26T07:07:00.000Z",
-      "score": 8,
-      "source": "InfoQ",
-      "summary": "Cloudflare's 2026 Radar reports bots made up about 60% of HTML requests, automated requests rose 94% from January to November versus 27% for human requests, and post-quantum encryption covered 73% of human HTTPS connections. Claude topped agentic requests.",
-      "tags": [
-        "Cloudflare Radar",
-        "bots",
-        "post-quantum TLS",
-        "agentic traffic"
-      ],
-      "title": "Cloudflare Radar 2026: Bots Outnumber Humans, Claude Tops Agentic Requests, and PQ-TLS Reaches 73%",
-      "url": "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
-      "why": "Bot-dominated traffic and post-quantum TLS adoption affect capacity, abuse controls, and cryptographic migration planning."
-    },
-    {
-      "briefingDate": "2026-12-27",
-      "category": "cloud",
-      "id": 293,
-      "publishedAt": "2026-12-26T05:09:00.000Z",
-      "score": 8,
-      "source": "InfoQ",
-      "summary": "AWS introduced EBS Adaptive Volumes (gp3a and io2a), charging for actual data stored rather than provisioned capacity to reduce costs for underutilized volumes. Its Multi-AZ volumes synchronously replicate data across two Availability Zones.",
-      "tags": [
-        "AWS",
-        "EBS",
-        "usage-based pricing",
-        "Multi-AZ"
-      ],
-      "title": "AWS Introduces Usage-Based EBS Storage and Multi-AZ Volumes",
-      "url": "https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/",
-      "why": "Usage-based storage pricing and synchronous Multi-AZ replication affect cost models and resilience architecture."
-    },
-    {
-      "briefingDate": "2026-12-27",
-      "category": "agentic-sdlc",
-      "id": 287,
-      "publishedAt": "2026-12-26T15:00:00.000Z",
-      "score": 7,
-      "source": "The New Stack",
-      "summary": "Perplexity's AI agents audit its code every morning, and session switching is now 37% faster. A coding agent was involved while investigating why its web app ran slower in Safari.",
-      "tags": [
-        "Perplexity",
-        "coding agents",
-        "code audit",
-        "performance"
-      ],
-      "title": "Perplexity’s AI agents audit its code every morning — session switching is now 37% faster",
-      "url": "https://thenewstack.io/perplexity-agents-faster-sessions/",
-      "why": "Shows agent-driven code auditing can surface user-visible performance gains, a pattern relevant to delivery pipelines."
-    },
-    {
-      "briefingDate": "2026-12-27",
+      "briefingDate": "2026-12-28",
       "category": "cyber",
-      "id": 288,
-      "publishedAt": "2026-12-26T10:00:00.000Z",
-      "score": 7,
-      "source": "WIRED · AI",
-      "summary": "AI tools are accelerating discovery of software flaws, prompting Apple, Google, and other mobile OS makers to change the nature of their updates. Users may need to update phones more often.",
-      "tags": [
-        "mobile updates",
-        "vulnerability discovery",
-        "Apple",
-        "Google"
-      ],
-      "title": "You’ll Need to Update Your Phone More Often Now",
-      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
-      "why": "Faster flaw discovery compresses patch windows and increases update-management burden across device fleets."
-    },
-    {
-      "briefingDate": "2026-12-27",
-      "category": "ai",
-      "id": 291,
-      "publishedAt": "2026-12-26T10:00:00.000Z",
-      "score": 7,
-      "source": "InfoQ",
-      "summary": "Cloudflare open-sourced Infire, a Rust-based LLM inference engine built for Workers AI to improve GPU utilization, reduce inference costs, and increase throughput without compromising latency. Infire does not support the latest LLM architectures.",
-      "tags": [
-        "Cloudflare",
-        "Infire",
-        "Rust",
-        "LLM inference"
-      ],
-      "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
-      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
-      "why": "Inference efficiency directly affects GPU cost, latency, and capacity planning for LLM platforms."
-    },
-    {
-      "briefingDate": "2026-12-27",
-      "category": "cyber",
-      "id": 289,
-      "publishedAt": "2026-12-26T06:46:11.000Z",
-      "score": 7,
+      "id": 301,
+      "publishedAt": "2026-12-28T03:49:24.000Z",
+      "score": 8,
       "source": "The Hacker News",
-      "summary": "Australian retailer Supré disclosed more than 32,000 customers may have had credit card information stolen in a checkout-page skimming attack. The skimmer was present from November 10 until December 24, 2026.",
+      "summary": "Attackers can run code on HaloPSA servers without signing in using a published exploit chain with working proof-of-concept code, and Halo took its entire hosted PSA platform offline. HaloPSA is used by managed service providers and IT teams to manage support tickets, billing, and client work.",
       "tags": [
-        "skimmer",
-        "e-commerce",
-        "credit cards",
-        "Supré"
+        "halopsa",
+        "rce",
+        "exploit",
+        "msp"
       ],
-      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-      "why": "Checkout skimmers highlight third-party script, payment-page integrity, and monitoring risks for commerce platforms."
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "why": "A public unauthenticated exploit forcing a hosted platform offline highlights vendor concentration and incident-response risk."
     },
     {
-      "briefingDate": "2026-12-27",
+      "briefingDate": "2026-12-28",
+      "category": "cyber",
+      "id": 303,
+      "publishedAt": "2026-12-28T03:04:29.000Z",
+      "score": 8,
+      "source": "The Hacker News",
+      "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the opener's privileges, despite strict modeline checks. Patch 9.2.1608 fixes CVE-2026-160591, rated 8.5 (High).",
+      "tags": [
+        "vim",
+        "cve-2026-160591",
+        "modeline",
+        "patching"
+      ],
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "why": "Compromise through opening files in a ubiquitous developer editor threatens workstations and source-code environments."
+    },
+    {
+      "briefingDate": "2026-12-28",
       "category": "agentic-sdlc",
-      "id": 286,
-      "publishedAt": "2026-12-27T00:40:00.000Z",
+      "id": 296,
+      "publishedAt": "2026-12-27T19:00:00.000Z",
+      "score": 7,
+      "source": "InfoQ",
+      "summary": "Google expanded the Android CLI and Android skills repository to enhance AI-assisted Android development across the development lifecycle. Coverage spans UI implementation, testing, debugging, performance analysis, security, and Google Play compliance.",
+      "tags": [
+        "android",
+        "cli",
+        "coding-agents",
+        "skills"
+      ],
+      "title": "Google Enhances AI-Assisted Android Development with Android CLI and Skills Updates",
+      "url": "https://www.infoq.com/news/2026/12/android-cli-skills-updates/",
+      "why": "CLI and skills interfaces will shape how coding agents build, test, secure, and ship Android applications."
+    },
+    {
+      "briefingDate": "2026-12-28",
+      "category": "software",
+      "id": 300,
+      "publishedAt": "2026-12-27T11:18:00.000Z",
       "score": 6,
       "source": "InfoQ",
-      "summary": "An Evil Martians empirical study concluded static types may not alter coding agents' pass rate for solving coding problems. The conclusion may or may not extend beyond the studied samples.",
+      "summary": "Victor Taelin presented Bend 2, a Python-like language with Lean-like proofs and automatic parallelism, at the SF Lean Meetup. It compiles directly to native machine code or GPU kernels with minimal engineering effort and no threads, locks, or mutexes.",
       "tags": [
-        "static types",
-        "coding agents",
-        "empirical study"
+        "bend-2",
+        "programming-language",
+        "gpu",
+        "parallelism"
       ],
-      "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
-      "url": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/",
-      "why": "Challenges assumptions that typing choices materially improve agent coding outcomes, informing language and tooling decisions."
+      "title": "Bend 2: A New Fast Language for LLMs With Lean-Like Proofs That Compiles Seamlessly to CPUs and GPUs",
+      "url": "https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/",
+      "why": "Automatic parallelism with CPU and GPU compilation could simplify performance-critical software if the language matures and gains adoption."
     },
     {
-      "briefingDate": "2026-12-27",
+      "briefingDate": "2026-12-28",
+      "category": "agentic-sdlc",
+      "id": 302,
+      "publishedAt": "2026-12-27T06:06:00.000Z",
+      "score": 6,
+      "source": "InfoQ",
+      "summary": "Giorgio Natili's audit of Claude Desktop on macOS found 23.6 GB of local data, including a 19 GB Ubuntu virtual machine used by Cowork mode, while only about 318 MB was user work. Deleting the VM's root image only triggers a rebuild, so Natili recommends extracting session outputs and configurations before removal.",
+      "tags": [
+        "claude-desktop",
+        "cowork",
+        "macos",
+        "endpoint-governance"
+      ],
+      "title": "Do You Know What Claude Installs on Your Local Machine While You’re Not Looking?",
+      "url": "https://www.infoq.com/news/2026/12/claude-local-machine/",
+      "why": "Agent desktop tools can consume substantial endpoint resources and complicate governance, cleanup, and data-retention controls."
+    },
+    {
+      "briefingDate": "2026-12-28",
       "category": "ai",
-      "id": 284,
-      "publishedAt": "2026-12-26T10:30:00.000Z",
+      "id": 298,
+      "publishedAt": "2026-12-27T10:30:00.000Z",
       "score": 3,
       "source": "WIRED · AI",
-      "summary": "Google Gemini AI Gems are becoming Skills and are free for everyone to use, including users not on a paid Gemini plan.",
+      "summary": "After using Anthropic's Claude to generate multiple personalized widgets, the author says their smartphone feels less like a collection of apps and more like their own space.",
       "tags": [
-        "Gemini",
-        "Gems",
-        "Skills",
-        "free tier"
+        "claude",
+        "widgets",
+        "personalized-ui",
+        "mobile"
       ],
-      "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
-      "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
-      "why": "Signals reusable AI skill patterns spreading beyond paid tiers, with possible implications for internal assistant design."
+      "title": "It’s Official. I’m a Widget Guy Now",
+      "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
+      "why": "Generated personalized widgets hint at post-app interfaces, though the evidence presented is personal and anecdotal."
+    },
+    {
+      "briefingDate": "2026-12-28",
+      "category": "software",
+      "id": 297,
+      "publishedAt": "2026-12-27T14:28:00.000Z",
+      "score": 2,
+      "source": "The Register · Software",
+      "summary": "Former Microsoft tester Alan Morris recalls overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong with Windows printing.",
+      "tags": [
+        "windows",
+        "printing",
+        "testing",
+        "microsoft"
+      ],
+      "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
+      "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
+      "why": "Historical testing anecdote with little current implication for platform, architecture, or engineering strategy."
+    },
+    {
+      "briefingDate": "2026-12-28",
+      "category": "ai",
+      "id": 294,
+      "publishedAt": "2026-12-27T11:00:00.000Z",
+      "score": 2,
+      "source": "WIRED · AI",
+      "summary": "Using AI chatbots and 3D printers, a new movement spent this year making toys, props, and housewares at home.",
+      "tags": [
+        "ai-chatbots",
+        "3d-printing",
+        "manufacturing"
+      ],
+      "title": "Vibe Printing Is the Future of Manufacturing",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+      "why": "Signals consumer AI-enabled manufacturing, but offers limited direct implication for enterprise software platforms or architecture."
     }
   ],
   "sources": [
