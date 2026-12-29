@@ -1,196 +1,496 @@
 {
   "briefing": {
     "bullets": [
-      "Patch reachable code paths first: Apache ActiveMQ Classic WebSockets and HaloPSA face unauthenticated RCE; Vim 9.2.1608 fixes file-open command execution.",
-      "Isolate AI workspaces holding code: Mistral Vibe sandbox intrusion may expose GitHub source; Claude Desktop Cowork installed a 19GB Ubuntu VM locally.",
-      "Design for vendor kill switches: Halo took hosted HaloPSA offline after public no-login exploit; MSP workflows need export, fallback, and degraded modes.",
-      "Govern agent tooling expansion: Google's Android CLI and skills now span UI, testing, security, Play compliance; audit permissions before standardizing workflows.",
-      "Track Bend 2 for proof-bearing parallelism: Python-like language targets native CPU and GPU code without threads, locks, or mutexes."
+      "HaloPSA Halo2Shell, PaperCut NG/MF exploit chaining, and CISA's three KEV additions require patching or isolating internet-facing self-hosted systems, or using vendor-patched hosted options.",
+      "Citrix Endpoint Management breach and Lantern VPN's exposed signing keys make credential rotation and signing-key revocation architectural requirements, not incident-response afterthoughts.",
+      "Attackers use goal-directed AI while defenders use single-task agents; Claude Code reached 40% overnight bug prevention via CI checks, signaling automated review over human reading.",
+      "Uber's live-traffic failover testing, Grab's Merchant Data Service isolation, and Netflix cutting catalog ML from nine hours to one favor continuous resilience and waiting-time removal.",
+      "Trump letting tougher AI chip export controls become law without signing signals planning for constrained advanced-chip access, especially in China-linked deployments."
     ],
-    "dateKey": "2026-12-28",
-    "generatedAt": "2026-12-28T05:13:38.259Z",
-    "headline": "Unauthenticated exploits and opaque AI workspaces make trust boundaries today's main architectural risk.",
-    "storyCount": 10
+    "dateKey": "2026-12-29",
+    "generatedAt": "2026-12-29T05:13:36.621Z",
+    "headline": "Actively exploited control planes, goal-directed AI agents, and continuous resilience testing dominate today's architecture agenda",
+    "storyCount": 27
   },
   "stories": [
     {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
       "category": "cyber",
-      "id": 299,
-      "publishedAt": "2026-12-28T04:16:20.000Z",
+      "id": 308,
+      "publishedAt": "2026-12-29T04:18:04.000Z",
       "score": 9,
       "source": "The Hacker News",
-      "summary": "A critical flaw in Apache ActiveMQ Classic allows unauthenticated remote code execution on installations with a WebSocket connector enabled and reachable. Fixed releases 5.19.13 and 6.4.1 were already available when Apache disclosed it, alongside 11 advisories for Apache Airflow provider packages.",
+      "summary": "Halo confirmed limited exploitation of the newly disclosed critical Halo2Shell zero-day in some unpatched self-hosted HaloPSA instances. Hosted instances are all patched.",
       "tags": [
-        "activemq",
+        "HaloPSA",
+        "Halo2Shell",
+        "zero-day",
+        "exploitation"
+      ],
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "why": "Actively exploited critical flaw requires urgent patching and exposure review for self-hosted PSA systems."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 322,
+      "publishedAt": "2026-12-29T03:48:40.000Z",
+      "score": 9,
+      "source": "The Hacker News",
+      "summary": "An attacker broke into Citrix Endpoint Management, a cloud service companies use to manage employee devices, and copied customer data last Thursday. Citrix advises all customers to rotate every credential configured through the service, even organizations it has not contacted.",
+      "tags": [
+        "citrix",
+        "breach",
+        "credential-rotation",
+        "endpoint-management"
+      ],
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "why": "Compromise of a device-management cloud service can expose stored secrets across many customer environments."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 326,
+      "publishedAt": "2026-12-29T03:36:54.000Z",
+      "score": 8,
+      "source": "The Hacker News",
+      "summary": "PaperCut released NG and MF updates, versions 26.0.8 and 25.0.15, addressing seven vulnerabilities, two rated critical. Attackers chained up to four flaws to run code remotely on internet-facing servers, and the company is aware of a small number of targeted attacks.",
+      "tags": [
+        "papercut",
         "rce",
-        "websocket",
-        "patching"
+        "patching",
+        "vulnerability-chaining"
       ],
-      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-      "why": "Unauthenticated RCE on reachable brokers demands immediate patching and exposure review across messaging estates."
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "why": "Actively chained remote-code flaws on internet-facing servers demand urgent patching and exposure reduction."
     },
     {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
       "category": "cyber",
-      "id": 295,
-      "publishedAt": "2026-12-28T04:34:56.000Z",
+      "id": 329,
+      "publishedAt": "2026-12-29T03:18:00.000Z",
       "score": 8,
       "source": "The Hacker News",
-      "summary": "An unidentified intruder accessed a limited number of Mistral AI Vibe sandboxes in early November, which may have held customer source code from GitHub repositories and uploaded files. The sandboxes are temporary cloud workspaces where the Vibe assistant runs coding and office tasks.",
+      "summary": "The excerpt describes an attacker pointing AI at a target, where it finds an exposed VPN gateway, rewrites a failed exploit, and gets inside within twenty minutes without keyboard input. Defenders mostly use AI agents for single tasks such as summarizing advisories, writing detections, and hunting hashes.",
       "tags": [
-        "mistral-ai",
-        "sandbox-breach",
-        "source-code",
-        "secrets"
+        "autonomous-agents",
+        "offensive-ai",
+        "soc",
+        "defense"
       ],
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-      "why": "Agent sandboxes holding source code and secrets create material supply-chain and data-exposure risk for AI adoption."
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "why": "Autonomous offensive agents outpace task-bound defensive automation, requiring goal-driven detection and response architecture."
     },
     {
-      "briefingDate": "2026-12-28",
-      "category": "cyber",
-      "id": 301,
-      "publishedAt": "2026-12-28T03:49:24.000Z",
-      "score": 8,
-      "source": "The Hacker News",
-      "summary": "Attackers can run code on HaloPSA servers without signing in using a published exploit chain with working proof-of-concept code, and Halo took its entire hosted PSA platform offline. HaloPSA is used by managed service providers and IT teams to manage support tickets, billing, and client work.",
-      "tags": [
-        "halopsa",
-        "rce",
-        "exploit",
-        "msp"
-      ],
-      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "why": "A public unauthenticated exploit forcing a hosted platform offline highlights vendor concentration and incident-response risk."
-    },
-    {
-      "briefingDate": "2026-12-28",
-      "category": "cyber",
-      "id": 303,
-      "publishedAt": "2026-12-28T03:04:29.000Z",
-      "score": 8,
-      "source": "The Hacker News",
-      "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the opener's privileges, despite strict modeline checks. Patch 9.2.1608 fixes CVE-2026-160591, rated 8.5 (High).",
-      "tags": [
-        "vim",
-        "cve-2026-160591",
-        "modeline",
-        "patching"
-      ],
-      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "why": "Compromise through opening files in a ubiquitous developer editor threatens workstations and source-code environments."
-    },
-    {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
       "category": "agentic-sdlc",
-      "id": 296,
-      "publishedAt": "2026-12-27T19:00:00.000Z",
+      "id": 324,
+      "publishedAt": "2026-12-28T16:01:00.000Z",
+      "score": 8,
+      "source": "The New Stack",
+      "summary": "AI agents now write code faster than people can read it. Engineering leaders expect automated checks to take over code review, leaving humans to decide what is worth building.",
+      "tags": [
+        "code-review",
+        "ai-agents",
+        "automation"
+      ],
+      "title": "Human code review may not survive 2027",
+      "url": "https://thenewstack.io/human-code-review-2027/",
+      "why": "Agent code volume makes human review a bottleneck, forcing new automated quality gates and accountability models."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "ai",
+      "id": 306,
+      "publishedAt": "2026-12-28T15:13:10.000Z",
+      "score": 8,
+      "source": "The Verge · AI",
+      "summary": "President Donald Trump said he will not sign, but will allow to become law, an export-control bill limiting China's access to advanced AI chips. He called the legislation \"misguided\" and said it would seriously damage relations with China.",
+      "tags": [
+        "AI chips",
+        "export controls",
+        "China",
+        "policy"
+      ],
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "why": "AI chip export controls can affect supply, costs, and where advanced compute can be deployed."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 309,
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "score": 8,
+      "source": "CISA Advisories",
+      "summary": "CISA added three vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation, including CVE-2026-139968.",
+      "tags": [
+        "CISA",
+        "KEV",
+        "CVE-2026-139968",
+        "exploitation"
+      ],
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "why": "KEV additions signal actively exploited risks that should drive prioritized patching and exposure checks."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 323,
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "score": 8,
+      "source": "InfoQ",
+      "summary": "Uber developed a way to continuously test whether its production services can survive regional failovers using live traffic. This avoids relying solely on large-scale disaster recovery exercises or simulated workloads.",
+      "tags": [
+        "failover",
+        "resilience",
+        "disaster-recovery",
+        "production-testing"
+      ],
+      "title": "Uber Automates Production Failover Testing to Strengthen Service Resilience",
+      "url": "https://www.infoq.com/news/2026/12/uber-failover-testing/",
+      "why": "Continuous live-traffic failover testing gives stronger regional resilience evidence than periodic simulated disaster-recovery exercises."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 318,
+      "publishedAt": "2026-12-29T04:07:44.000Z",
+      "score": 7,
+      "source": "The Hacker News",
+      "summary": "Lantern kept signing its Android app on its own download channel with a key exposed in its December breach, and a test build released on Sunday still carried that signature. There is no public evidence anyone has used the key to push a fake update.",
+      "tags": [
+        "vpn",
+        "signing-key",
+        "supply-chain",
+        "android"
+      ],
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "why": "Signing-key compromise enables trusted fake updates; architects must design rotation, revocation, and distribution verification."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "agentic-sdlc",
+      "id": 311,
+      "publishedAt": "2026-12-28T22:18:29.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "Claude Code creator Boris Cherny prompted Claude to review a project's entire bug history and write CI checks. The effort reached 40% overnight toward his goal of preventing 90% of past bugs.",
+      "tags": [
+        "Claude Code",
+        "CI",
+        "bug prevention",
+        "coding agents"
+      ],
+      "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
+      "url": "https://thenewstack.io/claude-generated-ci-checks/",
+      "why": "Shows coding agents can mine defect history to generate preventive CI controls quickly."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "agentic-sdlc",
+      "id": 320,
+      "publishedAt": "2026-12-28T18:44:24.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "OpenSSH maintainers say they packed more than a year's worth of changes into 10 weeks with help from AI. The excerpt notes this occurred in the nearly three months since OpenSSH 10.6 came out.",
+      "tags": [
+        "openssh",
+        "ai-assisted-development",
+        "velocity"
+      ],
+      "title": "OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI",
+      "url": "https://thenewstack.io/openssh-ai-vulnerability-scanner/",
+      "why": "AI-accelerated change velocity in critical infrastructure challenges review capacity, assurance, and release governance."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 314,
+      "publishedAt": "2026-12-28T16:47:45.000Z",
+      "score": 7,
+      "source": "Netflix TechBlog",
+      "summary": "Netflix rebuilt the platform that runs machine learning over every title it receives, creating artwork, clips, and synopses and extracting tags and maturity ratings. It found most of the pipeline was waiting, in a rethink framed as going from nine hours to one.",
+      "tags": [
+        "Netflix",
+        "ML platform",
+        "pipeline",
+        "catalog"
+      ],
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+      "why": "Illustrates pipeline wait-time elimination as major lever for large-scale ML platform performance."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 328,
+      "publishedAt": "2026-12-28T14:32:00.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "Hydrolix Field CISO Matteo Rebeschini says success for cybersecurity teams building an agentic SOC in 2027 depends on what AI agents can access. He argues this matters more than how sophisticated their models are.",
+      "tags": [
+        "agentic-soc",
+        "security-data",
+        "access-control"
+      ],
+      "title": "The biggest barrier to agentic AI will be security data, not intelligence",
+      "url": "https://thenewstack.io/agentic-ai-security-data/",
+      "why": "Agent effectiveness hinges on governed security-data access architecture, not just model selection."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 319,
+      "publishedAt": "2026-12-28T14:08:00.000Z",
       "score": 7,
       "source": "InfoQ",
-      "summary": "Google expanded the Android CLI and Android skills repository to enhance AI-assisted Android development across the development lifecycle. Coverage spans UI implementation, testing, debugging, performance analysis, security, and Google Play compliance.",
+      "summary": "Grab redesigned its Merchant Data Service to contain cache failures using admission control, workload isolation, circuit breakers, traffic controls, and client-side caching. The changes protect critical reads and limit cascading failures.",
       "tags": [
-        "android",
-        "cli",
-        "coding-agents",
-        "skills"
+        "resilience",
+        "circuit-breaker",
+        "caching",
+        "workload-isolation"
       ],
-      "title": "Google Enhances AI-Assisted Android Development with Android CLI and Skills Updates",
-      "url": "https://www.infoq.com/news/2026/12/android-cli-skills-updates/",
-      "why": "CLI and skills interfaces will shape how coding agents build, test, secure, and ship Android applications."
+      "title": "Grab Redesigns Shared Merchant Data Service to Contain Cascading Failures",
+      "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/",
+      "why": "Reusable resilience patterns for shared services show how to stop cache failures becoming system-wide outages."
     },
     {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
       "category": "software",
-      "id": 300,
-      "publishedAt": "2026-12-27T11:18:00.000Z",
+      "id": 315,
+      "publishedAt": "2026-12-28T16:30:59.000Z",
       "score": 6,
-      "source": "InfoQ",
-      "summary": "Victor Taelin presented Bend 2, a Python-like language with Lean-like proofs and automatic parallelism, at the SF Lean Meetup. It compiles directly to native machine code or GPU kernels with minimal engineering effort and no threads, locks, or mutexes.",
+      "source": "ByteByteGo",
+      "summary": "ByteByteGo examines how Meta built Andromeda, a system that evaluates more than a billion ads per second.",
       "tags": [
-        "bend-2",
-        "programming-language",
-        "gpu",
-        "parallelism"
+        "Meta",
+        "Andromeda",
+        "ads",
+        "scale"
       ],
-      "title": "Bend 2: A New Fast Language for LLMs With Lean-Like Proofs That Compiles Seamlessly to CPUs and GPUs",
-      "url": "https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/",
-      "why": "Automatic parallelism with CPU and GPU compilation could simplify performance-critical software if the language matures and gains adoption."
+      "title": "How Meta’s Andromeda Evaluates More Than a Billion Ads per Second",
+      "url": "https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more",
+      "why": "Extreme-scale ads evaluation offers relevant patterns for throughput, latency, and distributed architecture."
     },
     {
-      "briefingDate": "2026-12-28",
-      "category": "agentic-sdlc",
-      "id": 302,
-      "publishedAt": "2026-12-27T06:06:00.000Z",
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 312,
+      "publishedAt": "2026-12-28T13:00:38.000Z",
       "score": 6,
-      "source": "InfoQ",
-      "summary": "Giorgio Natili's audit of Claude Desktop on macOS found 23.6 GB of local data, including a 19 GB Ubuntu virtual machine used by Cowork mode, while only about 318 MB was user work. Deleting the VM's root image only triggers a rebuild, so Natili recommends extracting session outputs and configurations before removal.",
+      "source": "Ars Technica · Biz & IT",
+      "summary": "Ars Technica reviews the good, the bad, and the hype of AI's role in today's security regimens, framing 2026 as the year AI changed security forever.",
       "tags": [
-        "claude-desktop",
-        "cowork",
-        "macos",
-        "endpoint-governance"
+        "AI security",
+        "2026",
+        "threats",
+        "defenses"
       ],
-      "title": "Do You Know What Claude Installs on Your Local Machine While You’re Not Looking?",
-      "url": "https://www.infoq.com/news/2026/12/claude-local-machine/",
-      "why": "Agent desktop tools can consume substantial endpoint resources and complicate governance, cleanup, and data-retention controls."
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "why": "AI's security impact affects threat models, defenses, and governance across enterprise platforms."
     },
     {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 330,
+      "publishedAt": "2026-12-28T11:00:00.000Z",
+      "score": 6,
+      "source": "InfoQ",
+      "summary": "The InfoQ Java Trends Report 2026 summarizes how its Java editorial team and several Java Champions see technology adoption and emerging trends in the Java and JVM space in 2026. It focuses on Java, related languages such as Kotlin and Scala, and the Java Virtual Machine.",
+      "tags": [
+        "java",
+        "jvm",
+        "kotlin",
+        "scala"
+      ],
+      "title": "Article: InfoQ Java Trends Report 2026",
+      "url": "https://www.infoq.com/articles/java-trends-report-2026/",
+      "why": "Java/JVM adoption trends inform language, runtime, and platform investment decisions for enterprise estates."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 313,
+      "publishedAt": "2026-12-28T17:00:17.000Z",
+      "score": 5,
+      "source": "Meta Engineering",
+      "summary": "Meta open-sourced Astryx in June 2026, a design system based on eight years of internal use and rebuilt for customization, open contribution, and interfaces created by both people and AI agents. Since going public, it has grown with new features and community involvement.",
+      "tags": [
+        "Astryx",
+        "design system",
+        "open source",
+        "AI agents"
+      ],
+      "title": "Astryx: Building a Design System With the Community",
+      "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "why": "Agent-ready design systems may shape UI consistency, governance, and frontend platform choices."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "software",
+      "id": 310,
+      "publishedAt": "2026-12-28T19:00:00.000Z",
+      "score": 4,
+      "source": "InfoQ",
+      "summary": "InfoQ's December 21, 2026 Java roundup covers the GA release of Apache TomEE 11, point releases of Hardwood and Multik, and maintenance releases of Micronaut and Keycloak. It also notes the first release candidate of Jakarta Agentic AI 1.0 and milestone releases of GlassFish 9.",
+      "tags": [
+        "Java",
+        "TomEE",
+        "Jakarta Agentic AI",
+        "GlassFish"
+      ],
+      "title": "Java News Roundup: TomEE 11, GlassFish, Hardwood, Multik, Jakarta Agentic AI, jHive, Jersey",
+      "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec21-2026/",
+      "why": "Tracks Java ecosystem releases that may affect upgrade planning, though mostly incremental updates."
+    },
+    {
+      "briefingDate": "2026-12-29",
       "category": "ai",
-      "id": 298,
-      "publishedAt": "2026-12-27T10:30:00.000Z",
+      "id": 327,
+      "publishedAt": "2026-12-28T11:39:00.000Z",
+      "score": 4,
+      "source": "InfoQ",
+      "summary": "Conversational AI is shifting design from capturing attention to fostering attachment. Teams can study how people adapt to emotionally responsive products and explore AI interactions that help people engage with their creativity and each other rather than the chatbot itself.",
+      "tags": [
+        "conversational-ai",
+        "ux-design",
+        "creativity"
+      ],
+      "title": "Designing AI Interaction to Foster Creativity and Help People Engage with Each Other",
+      "url": "https://www.infoq.com/news/2026/12/design-AI-interaction/",
+      "why": "AI experience design is shifting from engagement capture toward attachment, creativity, and human connection."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cyber",
+      "id": 317,
+      "publishedAt": "2026-12-28T10:00:00.000Z",
+      "score": 4,
+      "source": "WIRED · AI",
+      "summary": "WIRED profiles figures from AI leaders to Iranian hackers who made life online scarier and more out of control in 2026.",
+      "tags": [
+        "AI leaders",
+        "hackers",
+        "internet safety",
+        "2026"
+      ],
+      "title": "The Most Dangerous People on the Internet in 2026",
+      "url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
+      "why": "Highlights human actors behind AI and hacking risks shaping broader threat landscape."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "ai",
+      "id": 321,
+      "publishedAt": "2026-12-28T12:30:00.000Z",
+      "score": 3,
+      "source": "The Verge · AI",
+      "summary": "AI writing is appearing across fanfiction sites, newspaper opinion pages, literary journals, and magazines. Publishers are pulling books whose authors were credibly accused of using AI, while literary prizes have gone to stories likely generated or assisted by large language models.",
+      "tags": [
+        "ai-writing",
+        "provenance",
+        "publishing"
+      ],
+      "title": "The year AI broke our faith in the written world",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "why": "Provenance and trust problems in AI-generated content affect content platforms, verification, and disclosure design."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "ai",
+      "id": 325,
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "score": 3,
+      "source": "The Verge · AI",
+      "summary": "The article questions what the AI race is trying to achieve and whether progress is fast enough. It describes the race as an excuse for extraordinary compute spending, slop, relaxing safety standards, and accelerating development.",
+      "tags": [
+        "ai-strategy",
+        "compute",
+        "safety"
+      ],
+      "title": "The AI race to where?",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "why": "It frames governance pressure around AI spending, safety, and pace, though with little architectural detail."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "ai",
+      "id": 307,
+      "publishedAt": "2026-12-28T11:00:00.000Z",
       "score": 3,
       "source": "WIRED · AI",
-      "summary": "After using Anthropic's Claude to generate multiple personalized widgets, the author says their smartphone feels less like a collection of apps and more like their own space.",
+      "summary": "WIRED describes 2026 as a year when AI came for mathematicians, raising the question of whether anyone is safe.",
       "tags": [
-        "claude",
-        "widgets",
-        "personalized-ui",
-        "mobile"
+        "AI",
+        "mathematics",
+        "2026"
       ],
-      "title": "It’s Official. I’m a Widget Guy Now",
-      "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
-      "why": "Generated personalized widgets hint at post-app interfaces, though the evidence presented is personal and anecdotal."
+      "title": "Math Drama Is Officially the Sexiest Drama",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-has-made-math-spicy/",
+      "why": "Signals AI capability pressure on expert analytical work, but excerpt offers no technical specifics."
     },
     {
-      "briefingDate": "2026-12-28",
-      "category": "software",
-      "id": 297,
-      "publishedAt": "2026-12-27T14:28:00.000Z",
+      "briefingDate": "2026-12-29",
+      "category": "search",
+      "id": 305,
+      "publishedAt": "2026-12-28T16:00:00.000Z",
       "score": 2,
-      "source": "The Register · Software",
-      "summary": "Former Microsoft tester Alan Morris recalls overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong with Windows printing.",
+      "source": "Google AI Blog",
+      "summary": "Google outlines six ways to use Search for 2027 resolutions, citing AI Mode, Search Live, Personal Intelligence, and Google Flights.",
       "tags": [
-        "windows",
-        "printing",
-        "testing",
-        "microsoft"
+        "Search",
+        "AI Mode",
+        "Personal Intelligence",
+        "Google Flights"
       ],
-      "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
-      "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
-      "why": "Historical testing anecdote with little current implication for platform, architecture, or engineering strategy."
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "why": "Consumer Search feature promotion with little direct platform or architecture impact."
     },
     {
-      "briefingDate": "2026-12-28",
+      "briefingDate": "2026-12-29",
       "category": "ai",
-      "id": 294,
-      "publishedAt": "2026-12-27T11:00:00.000Z",
+      "id": 316,
+      "publishedAt": "2026-12-28T13:00:00.000Z",
       "score": 2,
-      "source": "WIRED · AI",
-      "summary": "Using AI chatbots and 3D printers, a new movement spent this year making toys, props, and housewares at home.",
+      "source": "The Verge · AI",
+      "summary": "The author describes inbox management as a chore rarely worth the effort, citing deleted emails returning and unsubscribes not sticking. They say the time is near to hand the inbox over to AI.",
       "tags": [
-        "ai-chatbots",
-        "3d-printing",
-        "manufacturing"
+        "AI",
+        "email",
+        "inbox",
+        "opinion"
       ],
-      "title": "Vibe Printing Is the Future of Manufacturing",
-      "url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
-      "why": "Signals consumer AI-enabled manufacturing, but offers limited direct implication for enterprise software platforms or architecture."
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "why": "Consumer opinion piece with limited enterprise architecture or platform implications."
+    },
+    {
+      "briefingDate": "2026-12-29",
+      "category": "cloud",
+      "id": 304,
+      "publishedAt": "2026-12-28T08:00:00.000Z",
+      "score": 2,
+      "source": "Google Cloud Blog",
+      "summary": "Google highlights enterprise customers and partners using Intelligent Endpoints to redefine modern work, security, and productivity, including safeguarding sensitive data in heavily regulated industries and mobilizing frontline workforces at scale.",
+      "tags": [
+        "Google",
+        "endpoints",
+        "enterprise",
+        "security"
+      ],
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
+      "why": "Vendor endpoint showcase; limited architectural signal beyond regulated-industry and frontline use cases."
     }
   ],
   "sources": [
