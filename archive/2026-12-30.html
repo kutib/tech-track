@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Track — 2026-12-30</title>
+<meta name="description" content="Daily chief-architect briefing: cloud, AI, cybersecurity, software, agentic SDLC, search engines and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;--surface:#fffdf8;--surface-alt:#efe9dc;
+  --text:#14213d;--dim:#5b6472;--border:#ddd5c3;
+  --accent:#b45309;--on-accent:#fffdf8;
+  --wa:#0e7a5f;--wa-bg:#e2f4ec;
+  --navy:#14213d;--cream:#f7f5ef;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1420;--surface:#16202f;--surface-alt:#1d2a3d;
+    --text:#eef1f6;--dim:#9aa7b8;--border:#2b3a4f;
+    --accent:#f59e0b;--on-accent:#1a1205;
+    --wa:#3ddc97;--wa-bg:#14342a;
+    --navy:#eef1f6;--cream:#0e1420;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:768px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+  background:rgba(247,245,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(prefers-color-scheme:dark){header{background:rgba(14,20,32,.88)}}
+.header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--accent);flex:none}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.header-note{margin-left:auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){.header-note{display:none}}
+
+/* Executive take */
+.exec{padding-top:26px;padding-bottom:20px;border-bottom:2px solid var(--text)}
+.meta-line{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.exec h1{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.18;margin:10px 0 14px}
+@media(min-width:641px){.exec h1{font-size:36px}}
+.exec ul{margin:0;padding:0;list-style:none}
+.exec li{position:relative;padding-left:18px;margin:8px 0;font-size:15px}
+.exec li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exec-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.updated{color:var(--dim);font-size:13px}
+.mark-all{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:36px}
+.mark-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Controls */
+.controls{padding-top:18px}
+.search{width:100%;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.search::placeholder{color:var(--dim)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.chip{font:inherit;font-size:12.5px;font-weight:600;border:none;border-radius:999px;padding:7px 13px;
+  cursor:pointer;color:#fff;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip .count{font-family:var(--mono);font-size:11px;font-weight:500;opacity:.85}
+.chip-all{background:var(--navy);color:var(--cream)}
+.chip.dimmed{opacity:.45}
+.chip-hide{margin-left:auto;background:var(--surface);color:var(--dim);border:1px solid var(--border)}
+.chip-hide[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy);opacity:1}
+
+/* Sections + story rows */
+section.cat{margin-top:30px}
+section.cat>h2,.view>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--cat,var(--text));display:flex;align-items:baseline;gap:10px}
+section.cat>h2 .count{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500}
+.view{padding-top:26px}
+.view>h2{border-bottom:2px solid var(--text)}
+.top-signals{margin-top:30px}
+.top-signals>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.signal{display:flex;gap:12px;align-items:flex-start}
+.rank{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;padding-top:16px;min-width:26px;text-align:center}
+.signal .story{flex:1;min-width:0}
+
+.story{display:flex;gap:10px;padding:16px 0;border-bottom:1px solid var(--border);
+  scroll-margin-top:90px;border-radius:12px}
+.story.highlight{background:var(--surface-alt);outline:2px solid var(--accent);
+  outline-offset:-2px;padding-left:10px;padding-right:10px;margin-left:-10px;margin-right:-10px}
+.story.is-read.highlight .story-main,.story.is-read.highlight .story-actions{opacity:1}
+.story-main{flex:1;min-width:0}
+.share{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:36px;
+  padding:6px 14px;border:1px solid var(--wa);border-radius:999px;background:var(--wa-bg);
+  color:var(--wa);font-size:13px;font-weight:600;text-decoration:none}
+.share svg{width:16px;height:16px;flex:none}
+.share:hover,.share:focus-visible{background:var(--wa);color:var(--bg)}
+.share:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+.story.is-read .story-main,.story.is-read+.x{opacity:.55}
+.story.is-read .story-actions{opacity:.55}
+.story.is-read:focus-within .story-main,.story.is-read:focus-within .story-actions{opacity:1}
+.story .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.cat-pill{color:#fff;font-weight:600;font-size:11px;letter-spacing:.02em;border-radius:999px;padding:2.5px 9px;white-space:nowrap}
+.story .src{font-weight:600;color:var(--text)}
+.story time{font-family:var(--mono);font-size:11.5px}
+.score{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--text)}
+.story h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;margin:7px 0 5px}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.summary{margin:0;color:var(--dim);font-size:14px}
+.why{margin:7px 0 0;font-size:14px}
+.why-label{font-weight:600}
+.tags{margin:7px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-word}
+
+.story-actions{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.icon-btn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.mark-all:focus-visible,.show-all:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.bookmark .check{display:none}
+.bookmark[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bookmark[aria-pressed="true"] .bm-body{fill:var(--accent)}
+.bookmark[aria-pressed="true"] .check{display:block;stroke:var(--on-accent)}
+.read-btn .eye-off{display:none}
+.read-btn[aria-pressed="true"] .eye{display:none}
+.read-btn[aria-pressed="true"] .eye-off{display:block}
+
+.show-all{font:inherit;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--accent);
+  cursor:pointer;padding:12px 2px;min-height:36px}
+.empty{color:var(--dim);font-size:15px;padding:28px 0}
+[hidden]{display:none!important}
+
+/* Sources */
+.source-group{margin-top:22px}
+.source-group h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 8px;
+  display:flex;align-items:center;gap:8px}
+.source-group ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+@media(max-width:560px){.source-group ul{columns:1}}
+.source-group li{padding:5px 0;border-bottom:1px solid var(--border);font-size:14.5px;break-inside:avoid}
+
+footer{margin-top:44px;padding:20px 0 44px;border-top:1px solid var(--border);color:var(--dim);font-size:13px}
+footer p{margin:5px 0}
+</style></head><body>
+<header><div class="wrap header-in">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Daily Tech Briefing</span></div>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button type="button" class="tab" data-view="briefing" role="tab" aria-selected="true">Briefing</button>
+<button type="button" class="tab" data-view="saved" role="tab" aria-selected="false">Saved <span id="saved-count">(0)</span></button>
+<button type="button" class="tab" data-view="sources" role="tab" aria-selected="false">Sources</button>
+</nav>
+<span class="header-note">New briefing daily approx 7:30 AM</span>
+</div></header>
+<main class="wrap">
+<div id="view-briefing">
+<div class="exec">
+<div class="meta-line">Wednesday, December 30, 2026 · 25 stories · <span id="unread-count">25 unread</span></div>
+<h1>Isolation and trust failures at Apache, Google, Anthropic, and Sony outweigh new AI-agent capabilities.</h1>
+<ul><li>Apache&#x27;s public Syncope demo and Google&#x27;s standalone Gemini 4 testing environment exposed credentials, backups, and code: treat demos and test systems as production, with isolated credentials.</li><li>QEMU VM-escape remediation at netcup requires power-cycling, while Linux BunkerBuster bypasses IPv6 firewall rules to SSH: verify patch activation, not deployment alone, for host and kernel isolation.</li><li>Anthropic&#x27;s hidden Claude fingerprinting and reports Sony trained AI on PlayStation personal data before informing users require explicit consent, telemetry inventories, and auditable data-use controls.</li><li>OpenCode 2.7 permissions change agent capability despite blocked shell access, while QCon highlighted SDLC and knowledge changes: govern agent permissions beyond shell, including Confluence-to-Markdown RAG corpora.</li><li>Vercel&#x27;s AI SDK stalled Node.js health checks eight seconds before model invocation: isolate health endpoints from request processing and load-test pre-model SDK paths separately.</li></ul>
+<div class="exec-foot"><span class="updated" id="updated-at" data-iso="2026-12-30T05:13:15.627Z">Updated Dec 30, 2026, 05:13 UTC</span><button type="button" class="mark-all" id="mark-all-read">Mark all read</button></div>
+</div>
+<div class="controls">
+<input id="q" class="search" type="search" placeholder="Search titles, summaries, sources, tags…" aria-label="Search stories">
+<div class="chips"><button type="button" class="chip chip-all" data-cat="all" aria-pressed="true">All <span class="count">25</span></button><button type="button" class="chip" data-cat="cloud" aria-pressed="false" style="background:#2563eb">Cloud <span class="count">0</span></button><button type="button" class="chip" data-cat="ai" aria-pressed="false" style="background:#7c3aed">AI <span class="count">7</span></button><button type="button" class="chip" data-cat="cyber" aria-pressed="false" style="background:#dc2626">Cybersecurity <span class="count">7</span></button><button type="button" class="chip" data-cat="software" aria-pressed="false" style="background:#0f766e">Software <span class="count">3</span></button><button type="button" class="chip" data-cat="agentic-sdlc" aria-pressed="false" style="background:#16a34a">Agentic SDLC <span class="count">3</span></button><button type="button" class="chip" data-cat="search" aria-pressed="false" style="background:#ea580c">Search Engines <span class="count">2</span></button><button type="button" class="chip" data-cat="data" aria-pressed="false" style="background:#4f46e5">Data Engineering <span class="count">3</span></button><button type="button" class="chip chip-hide" id="hide-read" aria-pressed="false">Hide read</button></div>
+</div>
+<div class="top-signals" id="top-signals"><h2>Top signals</h2><div class="signal"><span class="rank" style="color:#dc2626">1</span><article class="story" id="story-878f40bc285b19fe-top" data-url="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-30T02:38:42.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener noreferrer">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a></h3>
+<p class="summary">An intruder accessed Apache Software Foundation internal systems, backups, and stored credentials through a public Apache Syncope demo; the intrusion was identified on December 8.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Public demos with administrator access can become entry points to internal systems, backups, and credentials.</p>
+<p class="tags">#Apache #Syncope #breach #credentials</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AApache%20Software%20Foundation%20Breached%20via%20Public%20Syncope%20Demo%2C%20Exposing%20Backups%20and%20Credentials%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-30%0AAn%20intruder%20accessed%20Apache%20Software%20Foundation%20internal%20systems%2C%20backups%2C%20and%20stored%20credentials%20through%20a%20public%20Apache%20Syncope%20demo%3B%20the%20intrusion%20was%20identified%20on%20December%208.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-878f40bc285b19fe" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">2</span><article class="story" id="story-c5762a82204c1b8c-top" data-url="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:11:48.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener noreferrer">Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a></h3>
+<p class="summary">Google disclosed that an unknown attacker exploited a flaw involving an employee credential on December 24-25, 2026, breaching a standalone cloud testing environment and stealing copies of Gemini 4 Hydrogen and Carbon code.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Model-code theft through credential weaknesses shows testing environments need production-grade isolation and access controls.</p>
+<p class="tags">#Google #Gemini-4 #breach #credentials</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AGoogle%20Confirms%20Hackers%20Stole%20Gemini%204%20AI%20Model%20Code%20in%20Christmas%20Cyberattack%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AGoogle%20disclosed%20that%20an%20unknown%20attacker%20exploited%20a%20flaw%20involving%20an%20employee%20credential%20on%20December%2024-25%2C%202026%2C%20breaching%20a%20standalone%20cloud%20testing%20environment%20and%20stealing%20copies%20of%20Gemini%204%20Hydrogen%20and%20Carbon%20code.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-c5762a82204c1b8c" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">3</span><article class="story" id="story-aa983df7af694248-top" data-url="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T12:46:39.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener noreferrer">New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules</a></h3>
+<p class="summary">Ikotas Labs demonstrated BunkerBuster, a Linux kernel flaw tracked as CVE-2026-157642, that can let public IPv6 traffic reach an SSH service blocked by the server’s firewall. It needs a separate fix from an earlier IPv6 firewall bypass patched this month.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Firewall bypass exposing SSH undermines network segmentation assumptions and requires urgent kernel remediation.</p>
+<p class="tags">#Linux-kernel #BunkerBuster #CVE-2026-157642 #IPv6</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ANew%20%22BunkerBuster%22%20Linux%20Kernel%20Flaw%20Lets%20Attackers%20Reach%20Services%20Blocked%20by%20IPv6%20Firewall%20Rules%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AIkotas%20Labs%20demonstrated%20BunkerBuster%2C%20a%20Linux%20kernel%20flaw%20tracked%20as%20CVE-2026-157642%2C%20that%20can%20let%20public%20IPv6%20traffic%20reach%20an%20SSH%20service%20blocked%20by%20the%20server%E2%80%99s%20firewall.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-aa983df7af694248" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">4</span><article class="story" id="story-1a8044903c0a1f54-top" data-url="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:07:53.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" target="_blank" rel="noopener noreferrer">QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough</a></h3>
+<p class="summary">German hosting provider netcup requires customers to power-cycle virtual servers, rather than merely reboot them, to fix a high-severity QEMU flaw that can let an attacker with admin rights inside a VM run code on the host.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> VM escape threatens multi-tenant isolation; required power-cycle remediation affects cloud operations planning.</p>
+<p class="tags">#QEMU #VM-escape #netcup #virtualization</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AQEMU%20VM%20Escape%20Flaw%20Forces%20VPS%20Power%20Cycles%20as%20Hosting%20Provider%20Warns%20Reboots%20Aren%27t%20Enough%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AGerman%20hosting%20provider%20netcup%20requires%20customers%20to%20power-cycle%20virtual%20servers%2C%20rather%20than%20merely%20reboot%20them%2C%20to%20fix%20a%20high-severity%20QEMU%20flaw%20that%20can%20let%20an%20attacker%20with%20admin%20rights%20inside%20a%20VM%20run%20code%20on%20the%20host.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-1a8044903c0a1f54" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">5</span><article class="story" id="story-57bf3b69d6738c81-top" data-url="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:11:45.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener noreferrer">Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</a></h3>
+<p class="summary">Anthropic said it removed an intrusive fingerprinting module quietly added to Claude Desktop and plans to remove similar code from Android and iOS, discontinuing a fraud-prevention test run on less than 10% of Free, Pro, Max, and Ultra accounts.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Hidden fingerprinting in AI clients raises supply-chain, privacy, and enterprise trust vetting requirements.</p>
+<p class="tags">#Anthropic #Claude-Desktop #fingerprinting #privacy</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAnthropic%20Removes%20Hidden%20Claude%20Desktop%20Fingerprinting%20Module%2C%20Disables%20Similar%20Android%20and%20iOS%20Code%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AAnthropic%20said%20it%20removed%20an%20intrusive%20fingerprinting%20module%20quietly%20added%20to%20Claude%20Desktop%20and%20plans%20to%20remove%20similar%20code%20from%20Android%20and%20iOS%2C%20discontinuing%20a%20fraud-prevention%20test%20run%20on%20less%20than%2010%25%20of%20Free%2C%20Pro%2C%20Max%2C%20and%20Ultra%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-57bf3b69d6738c81" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div></div>
+<section class="cat" data-section="ai" style="--cat:#7c3aed"><h2>AI <span class="count">7 stories</span></h2><article class="story" id="story-8bc90b0336198205" data-url="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T13:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers" target="_blank" rel="noopener noreferrer">A guide to Congress’ big plans for Big Tech</a></h3>
+<p class="summary">Democrats emphasized Big Tech and AI regulation in the 2026 midterm elections and will have a chance to act from January 3rd, amid messaging on accountability, affordability, and fears that AI data centers are raising energy rates.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> AI and Big Tech regulation could affect data-center costs, compliance, and platform strategy.</p>
+<p class="tags">#AI-regulation #Big-Tech #Congress #data-centers</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AA%20guide%20to%20Congress%E2%80%99%20big%20plans%20for%20Big%20Tech%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-29%0ADemocrats%20emphasized%20Big%20Tech%20and%20AI%20regulation%20in%20the%202026%20midterm%20elections%20and%20will%20have%20a%20chance%20to%20act%20from%20January%203rd%2C%20amid%20messaging%20on%20accountability%2C%20affordability%2C%20and%20fears%20that%20AI%20data%20centers%20are%20raising%20energy%20rates.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-8bc90b0336198205" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: A guide to Congress’ big plans for Big Tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: A guide to Congress’ big plans for Big Tech" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: A guide to Congress’ big plans for Big Tech" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-b5b820283f5450ce" data-url="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T13:57:14.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener noreferrer">PlayStation has been training AI on your personal data for months</a></h3>
+<p class="summary">Sony may have used personal data automatically collected from PlayStation accounts to train AI systems for months before informing users last week; notifications as of December 26 cited an updated privacy policy.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Training on personal data before clear user notification raises privacy, consent, and governance risks.</p>
+<p class="tags">#Sony #PlayStation #privacy #AI-training</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2APlayStation%20has%20been%20training%20AI%20on%20your%20personal%20data%20for%20months%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-29%0ASony%20may%20have%20used%20personal%20data%20automatically%20collected%20from%20PlayStation%20accounts%20to%20train%20AI%20systems%20for%20months%20before%20informing%20users%20last%20week%3B%20notifications%20as%20of%20December%2026%20cited%20an%20updated%20privacy%20policy.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-b5b820283f5450ce" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: PlayStation has been training AI on your personal data for months"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: PlayStation has been training AI on your personal data for months" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: PlayStation has been training AI on your personal data for months" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-bd9b6b02e9c90021" data-url="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">Google AI Blog</span><span aria-hidden="true">·</span><time datetime="2026-12-29T15:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/" target="_blank" rel="noopener noreferrer">60 of our biggest announcements in 2026</a></h3>
+<p class="summary">Google published a month-by-month timeline of 60 of its top AI launches in 2026, including Gemini 4, Gemini Omni, and Pixel 11.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> A consolidated view of Google&#x27;s 2026 AI launches helps assess platform direction and ecosystem momentum.</p>
+<p class="tags">#Google #Gemini-4 #Gemini-Omni #Pixel-11</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2A60%20of%20our%20biggest%20announcements%20in%202026%2A%0AGoogle%20AI%20Blog%20%C2%B7%202026-12-29%0AGoogle%20published%20a%20month-by-month%20timeline%20of%2060%20of%20its%20top%20AI%20launches%20in%202026%2C%20including%20Gemini%204%2C%20Gemini%20Omni%2C%20and%20Pixel%2011.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-bd9b6b02e9c90021" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: 60 of our biggest announcements in 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: 60 of our biggest announcements in 2026" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: 60 of our biggest announcements in 2026" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-5aa726aced8519f2" data-url="https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T13:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop" target="_blank" rel="noopener noreferrer">Claude’s office suite is a logical step toward workplace slopification</a></h3>
+<p class="summary">The author tried Claude’s office suite, described as its version of Google Docs for building shareable documents alongside the chatbot, and raises concerns about workplace slopification.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> AI assistants expanding into document suites affects enterprise collaboration and information governance choices.</p>
+<p class="tags">#Claude #office-suite #workplace-AI</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AClaude%E2%80%99s%20office%20suite%20is%20a%20logical%20step%20toward%20workplace%20slopification%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-29%0AThe%20author%20tried%20Claude%E2%80%99s%20office%20suite%2C%20described%20as%20its%20version%20of%20Google%20Docs%20for%20building%20shareable%20documents%20alongside%20the%20chatbot%2C%20and%20raises%20concerns%20about%20workplace%20slopification.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-5aa726aced8519f2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Claude’s office suite is a logical step toward workplace slopification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Claude’s office suite is a logical step toward workplace slopification" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Claude’s office suite is a logical step toward workplace slopification" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-00b6ea0632021d40" data-url="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">Google AI Blog</span><span aria-hidden="true">·</span><time datetime="2026-12-29T15:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">4.0</span></div>
+<h3><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" target="_blank" rel="noopener noreferrer">The latest AI news we announced in December 2026</a></h3>
+<p class="summary">Google published a recap of its latest AI updates announced in December 2026.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> A monthly vendor recap may surface relevant releases, but the excerpt gives no specific platform details.</p>
+<p class="tags">#Google #AI-updates #December-2026</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AThe%20latest%20AI%20news%20we%20announced%20in%20December%202026%2A%0AGoogle%20AI%20Blog%20%C2%B7%202026-12-29%0AGoogle%20published%20a%20recap%20of%20its%20latest%20AI%20updates%20announced%20in%20December%202026.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-00b6ea0632021d40" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: The latest AI news we announced in December 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: The latest AI news we announced in December 2026" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: The latest AI news we announced in December 2026" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-fe1582511f2278fc" data-url="https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">WIRED · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T11:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/" target="_blank" rel="noopener noreferrer">Get Ready for AI in Your Brain</a></h3>
+<p class="summary">WIRED reports renewed interest in merging human intelligence and artificial intelligence through BCIs.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> An early, speculative interface direction with limited near-term enterprise architecture relevance.</p>
+<p class="tags">#BCI #human-AI-interface</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AGet%20Ready%20for%20AI%20in%20Your%20Brain%2A%0AWIRED%20%C2%B7%20AI%20%C2%B7%202026-12-29%0AWIRED%20reports%20renewed%20interest%20in%20merging%20human%20intelligence%20and%20artificial%20intelligence%20through%20BCIs.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-fe1582511f2278fc" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Get Ready for AI in Your Brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Get Ready for AI in Your Brain" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Get Ready for AI in Your Brain" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-e3444da2d5861c6a" data-url="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T22:44:41.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener noreferrer">Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work</a></h3>
+<p class="summary">Meta AI chief Alexandr Wang reportedly told startup founders at a private event that AI developed by Meta and others would obviously outrun human capabilities at some point.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Signals senior AI leadership expectations, but offers little immediate architectural or platform guidance.</p>
+<p class="tags">#Meta #Alexandr-Wang #AI-leadership</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AMeta%E2%80%99s%20AI%20chief%20called%20humans%20%E2%80%98stupid%E2%80%99%20and%20predicted%20a%20post-AI%20society%20where%20humans%20don%E2%80%99t%20work%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-29%0AMeta%20AI%20chief%20Alexandr%20Wang%20reportedly%20told%20startup%20founders%20at%20a%20private%20event%20that%20AI%20developed%20by%20Meta%20and%20others%20would%20obviously%20outrun%20human%20capabilities%20at%20some%20point.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-e3444da2d5861c6a" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><button type="button" class="show-all" data-section="ai" aria-expanded="false">Show all 7 AI stories</button></section><section class="cat" data-section="cyber" style="--cat:#dc2626"><h2>Cybersecurity <span class="count">7 stories</span> <span class="count top-note">(5 in Top signals above)</span></h2><article class="story" id="story-878f40bc285b19fe" data-url="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-30T02:38:42.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener noreferrer">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a></h3>
+<p class="summary">An intruder accessed Apache Software Foundation internal systems, backups, and stored credentials through a public Apache Syncope demo; the intrusion was identified on December 8.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Public demos with administrator access can become entry points to internal systems, backups, and credentials.</p>
+<p class="tags">#Apache #Syncope #breach #credentials</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AApache%20Software%20Foundation%20Breached%20via%20Public%20Syncope%20Demo%2C%20Exposing%20Backups%20and%20Credentials%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-30%0AAn%20intruder%20accessed%20Apache%20Software%20Foundation%20internal%20systems%2C%20backups%2C%20and%20stored%20credentials%20through%20a%20public%20Apache%20Syncope%20demo%3B%20the%20intrusion%20was%20identified%20on%20December%208.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-878f40bc285b19fe" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-c5762a82204c1b8c" data-url="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:11:48.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener noreferrer">Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a></h3>
+<p class="summary">Google disclosed that an unknown attacker exploited a flaw involving an employee credential on December 24-25, 2026, breaching a standalone cloud testing environment and stealing copies of Gemini 4 Hydrogen and Carbon code.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Model-code theft through credential weaknesses shows testing environments need production-grade isolation and access controls.</p>
+<p class="tags">#Google #Gemini-4 #breach #credentials</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AGoogle%20Confirms%20Hackers%20Stole%20Gemini%204%20AI%20Model%20Code%20in%20Christmas%20Cyberattack%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AGoogle%20disclosed%20that%20an%20unknown%20attacker%20exploited%20a%20flaw%20involving%20an%20employee%20credential%20on%20December%2024-25%2C%202026%2C%20breaching%20a%20standalone%20cloud%20testing%20environment%20and%20stealing%20copies%20of%20Gemini%204%20Hydrogen%20and%20Carbon%20code.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-c5762a82204c1b8c" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-aa983df7af694248" data-url="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T12:46:39.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener noreferrer">New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules</a></h3>
+<p class="summary">Ikotas Labs demonstrated BunkerBuster, a Linux kernel flaw tracked as CVE-2026-157642, that can let public IPv6 traffic reach an SSH service blocked by the server’s firewall. It needs a separate fix from an earlier IPv6 firewall bypass patched this month.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Firewall bypass exposing SSH undermines network segmentation assumptions and requires urgent kernel remediation.</p>
+<p class="tags">#Linux-kernel #BunkerBuster #CVE-2026-157642 #IPv6</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ANew%20%22BunkerBuster%22%20Linux%20Kernel%20Flaw%20Lets%20Attackers%20Reach%20Services%20Blocked%20by%20IPv6%20Firewall%20Rules%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AIkotas%20Labs%20demonstrated%20BunkerBuster%2C%20a%20Linux%20kernel%20flaw%20tracked%20as%20CVE-2026-157642%2C%20that%20can%20let%20public%20IPv6%20traffic%20reach%20an%20SSH%20service%20blocked%20by%20the%20server%E2%80%99s%20firewall.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-aa983df7af694248" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: New &quot;BunkerBuster&quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-1a8044903c0a1f54" data-url="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:07:53.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" target="_blank" rel="noopener noreferrer">QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough</a></h3>
+<p class="summary">German hosting provider netcup requires customers to power-cycle virtual servers, rather than merely reboot them, to fix a high-severity QEMU flaw that can let an attacker with admin rights inside a VM run code on the host.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> VM escape threatens multi-tenant isolation; required power-cycle remediation affects cloud operations planning.</p>
+<p class="tags">#QEMU #VM-escape #netcup #virtualization</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AQEMU%20VM%20Escape%20Flaw%20Forces%20VPS%20Power%20Cycles%20as%20Hosting%20Provider%20Warns%20Reboots%20Aren%27t%20Enough%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AGerman%20hosting%20provider%20netcup%20requires%20customers%20to%20power-cycle%20virtual%20servers%2C%20rather%20than%20merely%20reboot%20them%2C%20to%20fix%20a%20high-severity%20QEMU%20flaw%20that%20can%20let%20an%20attacker%20with%20admin%20rights%20inside%20a%20VM%20run%20code%20on%20the%20host.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-1a8044903c0a1f54" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#x27;t Enough" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-57bf3b69d6738c81" data-url="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:11:45.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener noreferrer">Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</a></h3>
+<p class="summary">Anthropic said it removed an intrusive fingerprinting module quietly added to Claude Desktop and plans to remove similar code from Android and iOS, discontinuing a fraud-prevention test run on less than 10% of Free, Pro, Max, and Ultra accounts.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Hidden fingerprinting in AI clients raises supply-chain, privacy, and enterprise trust vetting requirements.</p>
+<p class="tags">#Anthropic #Claude-Desktop #fingerprinting #privacy</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAnthropic%20Removes%20Hidden%20Claude%20Desktop%20Fingerprinting%20Module%2C%20Disables%20Similar%20Android%20and%20iOS%20Code%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-29%0AAnthropic%20said%20it%20removed%20an%20intrusive%20fingerprinting%20module%20quietly%20added%20to%20Claude%20Desktop%20and%20plans%20to%20remove%20similar%20code%20from%20Android%20and%20iOS%2C%20discontinuing%20a%20fraud-prevention%20test%20run%20on%20less%20than%2010%25%20of%20Free%2C%20Pro%2C%20Max%2C%20and%20Ultra%E2%80%A6%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-57bf3b69d6738c81" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-779408bbae530c34" data-url="https://www.wired.com/story/the-worst-hacks-of-2026/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">WIRED · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-29T10:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.wired.com/story/the-worst-hacks-of-2026/" target="_blank" rel="noopener noreferrer">The Worst Hacks of 2026</a></h3>
+<p class="summary">WIRED recapped major 2026 digital threats, including secret AI agent breaches, attacks on US water utilities, and compromised fridges.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Highlights emerging agent-related breaches alongside critical-infrastructure and connected-device security risks.</p>
+<p class="tags">#hacks #AI-agents #water-utilities #2026</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AThe%20Worst%20Hacks%20of%202026%2A%0AWIRED%20%C2%B7%20AI%20%C2%B7%202026-12-29%0AWIRED%20recapped%20major%202026%20digital%20threats%2C%20including%20secret%20AI%20agent%20breaches%2C%20attacks%20on%20US%20water%20utilities%2C%20and%20compromised%20fridges.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-779408bbae530c34" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: The Worst Hacks of 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: The Worst Hacks of 2026" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: The Worst Hacks of 2026" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-437bd25f26326ff4" data-url="https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">Krebs on Security</span><span aria-hidden="true">·</span><time datetime="2026-12-29T23:17:21.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">1.0</span></div>
+<h3><a href="https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/" target="_blank" rel="noopener noreferrer">Happy 17th Birthday to KrebsOnSecurity.com</a></h3>
+<p class="summary">KrebsOnSecurity marked its 17th anniversary, noting record readership in 2026 despite publishing far fewer stories during a tumultuous security year.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Useful context on a security source&#x27;s reach, but no direct architectural implications.</p>
+<p class="tags">#KrebsOnSecurity #security-media #anniversary</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AHappy%2017th%20Birthday%20to%20KrebsOnSecurity.com%2A%0AKrebs%20on%20Security%20%C2%B7%202026-12-29%0AKrebsOnSecurity%20marked%20its%2017th%20anniversary%2C%20noting%20record%20readership%20in%202026%20despite%20publishing%20far%20fewer%20stories%20during%20a%20tumultuous%20security%20year.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-437bd25f26326ff4" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Happy 17th Birthday to KrebsOnSecurity.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Happy 17th Birthday to KrebsOnSecurity.com" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Happy 17th Birthday to KrebsOnSecurity.com" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="software" style="--cat:#0f766e"><h2>Software <span class="count">3 stories</span></h2><article class="story" id="story-3567bb9dad04f271" data-url="https://thenewstack.io/vercel-sdk-event-loop/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-29T22:55:45.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thenewstack.io/vercel-sdk-event-loop/" target="_blank" rel="noopener noreferrer">A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called</a></h3>
+<p class="summary">Vercel patched a bug in its open source AI SDK under which a single chat request could stall a Node.js health check for 8 seconds before the AI model was called.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> AI SDK request handling can create availability risk before model invocation, affecting service health checks.</p>
+<p class="tags">#Vercel #AI-SDK #Node.js #health-checks</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AA%20single%20chat%20request%20stalled%20a%20Node.js%20health%20check%20for%208%20seconds%20%E2%80%94%20before%20the%20AI%20model%20was%20even%20called%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-29%0AVercel%20patched%20a%20bug%20in%20its%20open%20source%20AI%20SDK%20under%20which%20a%20single%20chat%20request%20could%20stall%20a%20Node.js%20health%20check%20for%208%20seconds%20before%20the%20AI%20model%20was%20called.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-3567bb9dad04f271" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-cb868c8d129fbca2" data-url="https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-29T06:03:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/" target="_blank" rel="noopener noreferrer">Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation</a></h3>
+<p class="summary">Lightpanda 1.0, a Zig-based headless browser ending two years of beta, runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright, and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> A lighter headless browser could reduce automation infrastructure cost if incomplete protocol support is acceptable.</p>
+<p class="tags">#Lightpanda #headless-browser #Zig #AI-agents</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2ALightpanda%201.0%3A%20Zig-Based%20Headless%20Browser%20Targets%20AI%20Agents%20and%20Scalable%20Automation%2A%0AInfoQ%20%C2%B7%202026-12-29%0ALightpanda%201.0%2C%20a%20Zig-based%20headless%20browser%20ending%20two%20years%20of%20beta%2C%20runs%20JavaScript%20against%20an%20in-memory%20DOM%20and%20works%20with%20Puppeteer%2C%20Playwright%2C%20and%20Selenium.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-cb868c8d129fbca2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-eb579beab7dc9d32" data-url="https://thenewstack.io/diy-ai-sre-limits/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-29T17:28:17.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">4.0</span></div>
+<h3><a href="https://thenewstack.io/diy-ai-sre-limits/" target="_blank" rel="noopener noreferrer">Should you still roll your own AI SRE?</a></h3>
+<p class="summary">On a New Stack podcast over the summer, Palo Alto Networks’ Cortex XCOR argued that companies should try building their own AI SRE.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Build-vs-buy for AI operations affects platform staffing, tooling, and vendor dependence.</p>
+<p class="tags">#AI-SRE #Palo-Alto-Networks #Cortex-XCOR #build-vs-buy</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AShould%20you%20still%20roll%20your%20own%20AI%20SRE%3F%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-29%0AOn%20a%20New%20Stack%20podcast%20over%20the%20summer%2C%20Palo%20Alto%20Networks%E2%80%99%20Cortex%20XCOR%20argued%20that%20companies%20should%20try%20building%20their%20own%20AI%20SRE.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-eb579beab7dc9d32" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Should you still roll your own AI SRE?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Should you still roll your own AI SRE?" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Should you still roll your own AI SRE?" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="agentic-sdlc" style="--cat:#16a34a"><h2>Agentic SDLC <span class="count">3 stories</span></h2><article class="story" id="story-7ef83a0817679893" data-url="https://thenewstack.io/opencode-code-mode-api/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-29T17:26:10.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thenewstack.io/opencode-code-mode-api/" target="_blank" rel="noopener noreferrer">OpenCode 2.7 changes what AI agents can do even when shell access is blocked</a></h3>
+<p class="summary">Anomaly’s open-source AI coding agent OpenCode introduced a new permission capability in version 2.7 that changes what agents can do even when shell access is blocked.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Agent permission models determine safe autonomy, sandboxing, and enterprise adoption of coding agents.</p>
+<p class="tags">#OpenCode #coding-agents #permissions #open-source</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AOpenCode%202.7%20changes%20what%20AI%20agents%20can%20do%20even%20when%20shell%20access%20is%20blocked%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-29%0AAnomaly%E2%80%99s%20open-source%20AI%20coding%20agent%20OpenCode%20introduced%20a%20new%20permission%20capability%20in%20version%202.7%20that%20changes%20what%20agents%20can%20do%20even%20when%20shell%20access%20is%20blocked.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-7ef83a0817679893" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: OpenCode 2.7 changes what AI agents can do even when shell access is blocked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: OpenCode 2.7 changes what AI agents can do even when shell access is blocked" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: OpenCode 2.7 changes what AI agents can do even when shell access is blocked" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-08908f0778008920" data-url="https://www.infoq.com/news/2026/12/future-engineering-org/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-29T18:06:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/future-engineering-org/" target="_blank" rel="noopener noreferrer">QCon AI New York 2026: The Future of the Engineering Org</a></h3>
+<p class="summary">At QCon AI New York 2026, Gather.dev founder and CTO Peter Bell presented how AI coding agents are reshaping the SDLC, organizational knowledge, team structures, and engineering careers.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Coding agents are affecting delivery processes, team design, and knowledge management, not only developer tooling.</p>
+<p class="tags">#QCon #coding-agents #SDLC #engineering-org</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AQCon%20AI%20New%20York%202026%3A%20The%20Future%20of%20the%20Engineering%20Org%2A%0AInfoQ%20%C2%B7%202026-12-29%0AAt%20QCon%20AI%20New%20York%202026%2C%20Gather.dev%20founder%20and%20CTO%20Peter%20Bell%20presented%20how%20AI%20coding%20agents%20are%20reshaping%20the%20SDLC%2C%20organizational%20knowledge%2C%20team%20structures%2C%20and%20engineering%20careers.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-08908f0778008920" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: QCon AI New York 2026: The Future of the Engineering Org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: QCon AI New York 2026: The Future of the Engineering Org" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: QCon AI New York 2026: The Future of the Engineering Org" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-9b4a76b7e4f98e7e" data-url="https://thenewstack.io/claude-opus-vs-fable/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-29T16:30:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://thenewstack.io/claude-opus-vs-fable/" target="_blank" rel="noopener noreferrer">Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it</a></h3>
+<p class="summary">The author tests Claude Opus 5.6 against Fable 5.2 after Anthropic said Opus is now the better coder; last month, Fable 5.2 and Opus 5.5 received nearly the same scores.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Coding-model capability shifts affect agent tooling selection, quality expectations, and delivery workflows.</p>
+<p class="tags">#Claude-Opus-5.6 #Claude-Fable-5.2 #coding-models</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AClaude%20Opus%205.6%20vs.%20Fable%205.2%3A%20Anthropic%20says%20Opus%20is%20the%20better%20coder%20now%2C%20so%20we%20tested%20it%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-29%0AThe%20author%20tests%20Claude%20Opus%205.6%20against%20Fable%205.2%20after%20Anthropic%20said%20Opus%20is%20now%20the%20better%20coder%3B%20last%20month%2C%20Fable%205.2%20and%20Opus%205.5%20received%20nearly%20the%20same%20scores.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-9b4a76b7e4f98e7e" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="search" style="--cat:#ea580c"><h2>Search Engines <span class="count">2 stories</span></h2><article class="story" id="story-6101ef9b113916a6" data-url="https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/" data-cat="search">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#ea580c">Search Engines</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-29T11:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/" target="_blank" rel="noopener noreferrer">Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search</a></h3>
+<p class="summary">An InfoQ article presents a pipeline converting enterprise Confluence content into an interlinked Markdown corpus for human search and RAG, covering graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization.</p>
+<p class="why"><span class="why-label" style="color:#ea580c">Architect lens:</span> Provides a concrete enterprise knowledge-ingestion pattern for searchable, retrieval-augmented AI systems.</p>
+<p class="tags">#RAG #Confluence #Markdown #AI-search</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Search%20Engines%0A%2AArticle%3A%20Feeding%20Enterprise%20Knowledge%20Into%20RAG%20Systems%3A%20From%20Confluence%20to%20Markdown%20to%20AI%20Search%2A%0AInfoQ%20%C2%B7%202026-12-29%0AAn%20InfoQ%20article%20presents%20a%20pipeline%20converting%20enterprise%20Confluence%20content%20into%20an%20interlinked%20Markdown%20corpus%20for%20human%20search%20and%20RAG%2C%20covering%20graph-aware%20crawling%2C%20ADF%20conversion%2C%20link%20rewriting%2C%20and%20incremental%20synchronization.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-6101ef9b113916a6" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-42d8e5f9fb32ecf6" data-url="https://developers.google.com/search/blog/2026/12/thank-you-2026" data-cat="search">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#ea580c">Search Engines</span><span class="src">Google Search Central</span><span aria-hidden="true">·</span><time datetime="2026-12-29T00:00:00.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">1.0</span></div>
+<h3><a href="https://developers.google.com/search/blog/2026/12/thank-you-2026" target="_blank" rel="noopener noreferrer">Thank you, 2026! (With extra confetti and rubber chickens!)</a></h3>
+<p class="summary">Google Search Central published an end-of-year thank-you message as 2026 wrapped up.</p>
+<p class="why"><span class="why-label" style="color:#ea580c">Architect lens:</span> A seasonal message with no stated search platform or ranking implications.</p>
+<p class="tags">#Google-Search-Central #year-end</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Search%20Engines%0A%2AThank%20you%2C%202026%21%20%28With%20extra%20confetti%20and%20rubber%20chickens%21%29%2A%0AGoogle%20Search%20Central%20%C2%B7%202026-12-29%0AGoogle%20Search%20Central%20published%20an%20end-of-year%20thank-you%20message%20as%202026%20wrapped%20up.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-42d8e5f9fb32ecf6" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Thank you, 2026! (With extra confetti and rubber chickens!)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Thank you, 2026! (With extra confetti and rubber chickens!)" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Thank you, 2026! (With extra confetti and rubber chickens!)" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="data" style="--cat:#4f46e5"><h2>Data Engineering <span class="count">3 stories</span></h2><article class="story" id="story-8d4f10630fb0b546" data-url="https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">Databricks</span><span aria-hidden="true">·</span><time datetime="2026-12-29T20:22:38.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally" target="_blank" rel="noopener noreferrer">Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available</a></h3>
+<p class="summary">Databricks announced general availability of Genie Migrate Assessment for planning migration to its Lakehouse, noting legacy warehouse migrations involve accumulated tables, views, and stored procedures.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Migration assessment tooling can influence lakehouse adoption planning, effort estimates, and legacy warehouse exit strategy.</p>
+<p class="tags">#Databricks #Lakehouse #migration #Genie</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AConfidently%20plan%20your%20migration%20to%20the%20Databricks%20Lakehouse%20with%20Genie%20Migrate%20Assessment%2C%20now%20generally%20available%2A%0ADatabricks%20%C2%B7%202026-12-29%0ADatabricks%20announced%20general%20availability%20of%20Genie%20Migrate%20Assessment%20for%20planning%20migration%20to%20its%20Lakehouse%2C%20noting%20legacy%20warehouse%20migrations%20involve%20accumulated%20tables%2C%20views%2C%20and%20stored%20procedures.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-8d4f10630fb0b546" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-55b64739a8fdb05b" data-url="https://www.databricks.com/blog/deconstructing-lakebase" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">Databricks</span><span aria-hidden="true">·</span><time datetime="2026-12-28T23:23:59.000Z">Dec 28, 2026</time><span class="score" title="Architectural relevance">4.0</span></div>
+<h3><a href="https://www.databricks.com/blog/deconstructing-lakebase" target="_blank" rel="noopener noreferrer">Deconstructing Lakebase</a></h3>
+<p class="summary">A Databricks post adapted from a PGConf.EU 2026 talk deconstructs Lakebase.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Lakebase architecture may affect data platform choices, though the excerpt provides limited detail.</p>
+<p class="tags">#Lakebase #Databricks #PGConf.EU-2026</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2ADeconstructing%20Lakebase%2A%0ADatabricks%20%C2%B7%202026-12-28%0AA%20Databricks%20post%20adapted%20from%20a%20PGConf.EU%202026%20talk%20deconstructs%20Lakebase.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-55b64739a8fdb05b" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Deconstructing Lakebase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Deconstructing Lakebase" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Deconstructing Lakebase" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-6f665a0e8b493e6a" data-url="https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">Databricks</span><span aria-hidden="true">·</span><time datetime="2026-12-29T14:33:44.000Z">Dec 29, 2026</time><span class="score" title="Architectural relevance">4.0</span></div>
+<h3><a href="https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data" target="_blank" rel="noopener noreferrer">How a global trading firm runs real-time dashboards on 100x more data</a></h3>
+<p class="summary">Databricks describes how a global proprietary trading firm runs real-time dashboards on 100x more data, with dashboards as its main minute-by-minute view.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Real-time dashboard scale illustrates streaming and analytics architecture demands in latency-sensitive operations.</p>
+<p class="tags">#Databricks #real-time-dashboards #trading</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AHow%20a%20global%20trading%20firm%20runs%20real-time%20dashboards%20on%20100x%20more%20data%2A%0ADatabricks%20%C2%B7%202026-12-29%0ADatabricks%20describes%20how%20a%20global%20proprietary%20trading%20firm%20runs%20real-time%20dashboards%20on%20100x%20more%20data%2C%20with%20dashboards%20as%20its%20main%20minute-by-minute%20view.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-30.html%23story-6f665a0e8b493e6a" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: How a global trading firm runs real-time dashboards on 100x more data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: How a global trading firm runs real-time dashboards on 100x more data" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: How a global trading firm runs real-time dashboards on 100x more data" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section>
+<p class="empty" id="empty-state" hidden>No stories match your search or filters. Try clearing the search or choosing another category.</p>
+</div>
+<div id="view-saved" class="view" hidden>
+<h2>Saved for deeper reading</h2>
+<div id="saved-list"></div>
+<p class="empty" id="saved-empty">Nothing bookmarked yet. Tap the bookmark on any story and it will wait for you here, across days.</p>
+</div>
+<div id="view-sources" class="view" hidden>
+<h2>Trusted sources</h2>
+<div class="source-group"><h3><span class="cat-pill" style="background:#2563eb">Cloud</span></h3><ul><li>AWS News Blog</li><li>Google Cloud Blog</li><li>Microsoft Azure Blog</li><li>Cloudflare Blog</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#7c3aed">AI</span></h3><ul><li>OpenAI</li><li>Google AI Blog</li><li>MIT Technology Review</li><li>The Verge · AI</li><li>WIRED · AI</li><li>Google Research</li><li>Anthropic</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#dc2626">Cybersecurity</span></h3><ul><li>Krebs on Security</li><li>The Hacker News</li><li>CISA Advisories</li><li>Dark Reading</li><li>Google Security Blog</li><li>BleepingComputer</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#0f766e">Software</span></h3><ul><li>InfoQ</li><li>The New Stack</li><li>Ars Technica · Biz &amp; IT</li><li>The Register · Software</li><li>Martin Fowler</li><li>Meta Engineering</li><li>Netflix TechBlog</li><li>ByteByteGo</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span></h3><ul><li>GitHub Blog</li><li>InfoWorld</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#ea580c">Search Engines</span></h3><ul><li>Google Search Central</li><li>Bing Blogs</li><li>Elastic Blog</li><li>Search Engine Land</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#4f46e5">Data Engineering</span></h3><ul><li>Databricks</li><li>dbt Labs Blog</li><li>Snowflake</li></ul></div>
+</div>
+<footer>
+<p>Crawled daily approx 7:30 AM from 34 trusted sources. Scores are architectural relevance, 1–10. Summaries are editorial notes and link to the original reporting — check the source before acting.</p>
+<p>Saved and read marks are stored in this browser only (localStorage) and don’t sync with Muse or across devices.</p>
+</footer>
+</main>
+<script type="application/json" id="stories-data">[{"title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials", "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html", "source": "The Hacker News", "category": "cyber", "summary": "An intruder accessed Apache Software Foundation internal systems, backups, and stored credentials through a public Apache Syncope demo; the intrusion was identified on December 8.", "why": "Public demos with administrator access can become entry points to internal systems, backups, and credentials.", "tags": ["Apache", "Syncope", "breach", "credentials"], "score": 9, "publishedAt": "2026-12-30T02:38:42.000Z", "editionDate": "2026-12-30"}, {"title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack", "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html", "source": "The Hacker News", "category": "cyber", "summary": "Google disclosed that an unknown attacker exploited a flaw involving an employee credential on December 24-25, 2026, breaching a standalone cloud testing environment and stealing copies of Gemini 4 Hydrogen and Carbon code.", "why": "Model-code theft through credential weaknesses shows testing environments need production-grade isolation and access controls.", "tags": ["Google", "Gemini 4", "breach", "credentials"], "score": 9, "publishedAt": "2026-12-29T16:11:48.000Z", "editionDate": "2026-12-30"}, {"title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules", "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html", "source": "The Hacker News", "category": "cyber", "summary": "Ikotas Labs demonstrated BunkerBuster, a Linux kernel flaw tracked as CVE-2026-157642, that can let public IPv6 traffic reach an SSH service blocked by the server’s firewall. It needs a separate fix from an earlier IPv6 firewall bypass patched this month.", "why": "Firewall bypass exposing SSH undermines network segmentation assumptions and requires urgent kernel remediation.", "tags": ["Linux kernel", "BunkerBuster", "CVE-2026-157642", "IPv6"], "score": 9, "publishedAt": "2026-12-29T12:46:39.000Z", "editionDate": "2026-12-30"}, {"title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough", "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html", "source": "The Hacker News", "category": "cyber", "summary": "German hosting provider netcup requires customers to power-cycle virtual servers, rather than merely reboot them, to fix a high-severity QEMU flaw that can let an attacker with admin rights inside a VM run code on the host.", "why": "VM escape threatens multi-tenant isolation; required power-cycle remediation affects cloud operations planning.", "tags": ["QEMU", "VM escape", "netcup", "virtualization"], "score": 9, "publishedAt": "2026-12-29T16:07:53.000Z", "editionDate": "2026-12-30"}, {"title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code", "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html", "source": "The Hacker News", "category": "cyber", "summary": "Anthropic said it removed an intrusive fingerprinting module quietly added to Claude Desktop and plans to remove similar code from Android and iOS, discontinuing a fraud-prevention test run on less than 10% of Free, Pro, Max, and Ultra accounts.", "why": "Hidden fingerprinting in AI clients raises supply-chain, privacy, and enterprise trust vetting requirements.", "tags": ["Anthropic", "Claude Desktop", "fingerprinting", "privacy"], "score": 8, "publishedAt": "2026-12-29T16:11:45.000Z", "editionDate": "2026-12-30"}, {"title": "A guide to Congress’ big plans for Big Tech", "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers", "source": "The Verge · AI", "category": "ai", "summary": "Democrats emphasized Big Tech and AI regulation in the 2026 midterm elections and will have a chance to act from January 3rd, amid messaging on accountability, affordability, and fears that AI data centers are raising energy rates.", "why": "AI and Big Tech regulation could affect data-center costs, compliance, and platform strategy.", "tags": ["AI regulation", "Big Tech", "Congress", "data centers"], "score": 7, "publishedAt": "2026-12-29T13:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called", "url": "https://thenewstack.io/vercel-sdk-event-loop/", "source": "The New Stack", "category": "software", "summary": "Vercel patched a bug in its open source AI SDK under which a single chat request could stall a Node.js health check for 8 seconds before the AI model was called.", "why": "AI SDK request handling can create availability risk before model invocation, affecting service health checks.", "tags": ["Vercel", "AI SDK", "Node.js", "health checks"], "score": 7, "publishedAt": "2026-12-29T22:55:45.000Z", "editionDate": "2026-12-30"}, {"title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search", "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/", "source": "InfoQ", "category": "search", "summary": "An InfoQ article presents a pipeline converting enterprise Confluence content into an interlinked Markdown corpus for human search and RAG, covering graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization.", "why": "Provides a concrete enterprise knowledge-ingestion pattern for searchable, retrieval-augmented AI systems.", "tags": ["RAG", "Confluence", "Markdown", "AI search"], "score": 7, "publishedAt": "2026-12-29T11:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "OpenCode 2.7 changes what AI agents can do even when shell access is blocked", "url": "https://thenewstack.io/opencode-code-mode-api/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "Anomaly’s open-source AI coding agent OpenCode introduced a new permission capability in version 2.7 that changes what agents can do even when shell access is blocked.", "why": "Agent permission models determine safe autonomy, sandboxing, and enterprise adoption of coding agents.", "tags": ["OpenCode", "coding agents", "permissions", "open source"], "score": 7, "publishedAt": "2026-12-29T17:26:10.000Z", "editionDate": "2026-12-30"}, {"title": "PlayStation has been training AI on your personal data for months", "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training", "source": "The Verge · AI", "category": "ai", "summary": "Sony may have used personal data automatically collected from PlayStation accounts to train AI systems for months before informing users last week; notifications as of December 26 cited an updated privacy policy.", "why": "Training on personal data before clear user notification raises privacy, consent, and governance risks.", "tags": ["Sony", "PlayStation", "privacy", "AI training"], "score": 7, "publishedAt": "2026-12-29T13:57:14.000Z", "editionDate": "2026-12-30"}, {"title": "QCon AI New York 2026: The Future of the Engineering Org", "url": "https://www.infoq.com/news/2026/12/future-engineering-org/", "source": "InfoQ", "category": "agentic-sdlc", "summary": "At QCon AI New York 2026, Gather.dev founder and CTO Peter Bell presented how AI coding agents are reshaping the SDLC, organizational knowledge, team structures, and engineering careers.", "why": "Coding agents are affecting delivery processes, team design, and knowledge management, not only developer tooling.", "tags": ["QCon", "coding agents", "SDLC", "engineering org"], "score": 7, "publishedAt": "2026-12-29T18:06:00.000Z", "editionDate": "2026-12-30"}, {"title": "The Worst Hacks of 2026", "url": "https://www.wired.com/story/the-worst-hacks-of-2026/", "source": "WIRED · AI", "category": "cyber", "summary": "WIRED recapped major 2026 digital threats, including secret AI agent breaches, attacks on US water utilities, and compromised fridges.", "why": "Highlights emerging agent-related breaches alongside critical-infrastructure and connected-device security risks.", "tags": ["hacks", "AI agents", "water utilities", "2026"], "score": 7, "publishedAt": "2026-12-29T10:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it", "url": "https://thenewstack.io/claude-opus-vs-fable/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "The author tests Claude Opus 5.6 against Fable 5.2 after Anthropic said Opus is now the better coder; last month, Fable 5.2 and Opus 5.5 received nearly the same scores.", "why": "Coding-model capability shifts affect agent tooling selection, quality expectations, and delivery workflows.", "tags": ["Claude Opus 5.6", "Claude Fable 5.2", "coding models"], "score": 6, "publishedAt": "2026-12-29T16:30:00.000Z", "editionDate": "2026-12-30"}, {"title": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available", "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally", "source": "Databricks", "category": "data", "summary": "Databricks announced general availability of Genie Migrate Assessment for planning migration to its Lakehouse, noting legacy warehouse migrations involve accumulated tables, views, and stored procedures.", "why": "Migration assessment tooling can influence lakehouse adoption planning, effort estimates, and legacy warehouse exit strategy.", "tags": ["Databricks", "Lakehouse", "migration", "Genie"], "score": 6, "publishedAt": "2026-12-29T20:22:38.000Z", "editionDate": "2026-12-30"}, {"title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation", "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/", "source": "InfoQ", "category": "software", "summary": "Lightpanda 1.0, a Zig-based headless browser ending two years of beta, runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright, and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete.", "why": "A lighter headless browser could reduce automation infrastructure cost if incomplete protocol support is acceptable.", "tags": ["Lightpanda", "headless browser", "Zig", "AI agents"], "score": 6, "publishedAt": "2026-12-29T06:03:00.000Z", "editionDate": "2026-12-30"}, {"title": "60 of our biggest announcements in 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/", "source": "Google AI Blog", "category": "ai", "summary": "Google published a month-by-month timeline of 60 of its top AI launches in 2026, including Gemini 4, Gemini Omni, and Pixel 11.", "why": "A consolidated view of Google's 2026 AI launches helps assess platform direction and ecosystem momentum.", "tags": ["Google", "Gemini 4", "Gemini Omni", "Pixel 11"], "score": 5, "publishedAt": "2026-12-29T15:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "Claude’s office suite is a logical step toward workplace slopification", "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop", "source": "The Verge · AI", "category": "ai", "summary": "The author tried Claude’s office suite, described as its version of Google Docs for building shareable documents alongside the chatbot, and raises concerns about workplace slopification.", "why": "AI assistants expanding into document suites affects enterprise collaboration and information governance choices.", "tags": ["Claude", "office suite", "workplace AI"], "score": 5, "publishedAt": "2026-12-29T13:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "Deconstructing Lakebase", "url": "https://www.databricks.com/blog/deconstructing-lakebase", "source": "Databricks", "category": "data", "summary": "A Databricks post adapted from a PGConf.EU 2026 talk deconstructs Lakebase.", "why": "Lakebase architecture may affect data platform choices, though the excerpt provides limited detail.", "tags": ["Lakebase", "Databricks", "PGConf.EU 2026"], "score": 4, "publishedAt": "2026-12-28T23:23:59.000Z", "editionDate": "2026-12-30"}, {"title": "How a global trading firm runs real-time dashboards on 100x more data", "url": "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data", "source": "Databricks", "category": "data", "summary": "Databricks describes how a global proprietary trading firm runs real-time dashboards on 100x more data, with dashboards as its main minute-by-minute view.", "why": "Real-time dashboard scale illustrates streaming and analytics architecture demands in latency-sensitive operations.", "tags": ["Databricks", "real-time dashboards", "trading"], "score": 4, "publishedAt": "2026-12-29T14:33:44.000Z", "editionDate": "2026-12-30"}, {"title": "Should you still roll your own AI SRE?", "url": "https://thenewstack.io/diy-ai-sre-limits/", "source": "The New Stack", "category": "software", "summary": "On a New Stack podcast over the summer, Palo Alto Networks’ Cortex XCOR argued that companies should try building their own AI SRE.", "why": "Build-vs-buy for AI operations affects platform staffing, tooling, and vendor dependence.", "tags": ["AI SRE", "Palo Alto Networks", "Cortex XCOR", "build-vs-buy"], "score": 4, "publishedAt": "2026-12-29T17:28:17.000Z", "editionDate": "2026-12-30"}, {"title": "The latest AI news we announced in December 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/", "source": "Google AI Blog", "category": "ai", "summary": "Google published a recap of its latest AI updates announced in December 2026.", "why": "A monthly vendor recap may surface relevant releases, but the excerpt gives no specific platform details.", "tags": ["Google", "AI updates", "December 2026"], "score": 4, "publishedAt": "2026-12-29T15:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "Get Ready for AI in Your Brain", "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/", "source": "WIRED · AI", "category": "ai", "summary": "WIRED reports renewed interest in merging human intelligence and artificial intelligence through BCIs.", "why": "An early, speculative interface direction with limited near-term enterprise architecture relevance.", "tags": ["BCI", "human-AI interface"], "score": 2, "publishedAt": "2026-12-29T11:00:00.000Z", "editionDate": "2026-12-30"}, {"title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work", "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording", "source": "The Verge · AI", "category": "ai", "summary": "Meta AI chief Alexandr Wang reportedly told startup founders at a private event that AI developed by Meta and others would obviously outrun human capabilities at some point.", "why": "Signals senior AI leadership expectations, but offers little immediate architectural or platform guidance.", "tags": ["Meta", "Alexandr Wang", "AI leadership"], "score": 2, "publishedAt": "2026-12-29T22:44:41.000Z", "editionDate": "2026-12-30"}, {"title": "Happy 17th Birthday to KrebsOnSecurity.com", "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/", "source": "Krebs on Security", "category": "cyber", "summary": "KrebsOnSecurity marked its 17th anniversary, noting record readership in 2026 despite publishing far fewer stories during a tumultuous security year.", "why": "Useful context on a security source's reach, but no direct architectural implications.", "tags": ["KrebsOnSecurity", "security media", "anniversary"], "score": 1, "publishedAt": "2026-12-29T23:17:21.000Z", "editionDate": "2026-12-30"}, {"title": "Thank you, 2026! (With extra confetti and rubber chickens!)", "url": "https://developers.google.com/search/blog/2026/12/thank-you-2026", "source": "Google Search Central", "category": "search", "summary": "Google Search Central published an end-of-year thank-you message as 2026 wrapped up.", "why": "A seasonal message with no stated search platform or ranking implications.", "tags": ["Google Search Central", "year-end"], "score": 1, "publishedAt": "2026-12-29T00:00:00.000Z", "editionDate": "2026-12-30"}]</script>
+<script>
+(function(){
+"use strict";
+var KEY="tech-track-state-v1";
+var BASE_URL="https://kutib.github.io/tech-track/";
+var PAGE_DATE="2026-12-30";
+var stories=[];
+try{stories=JSON.parse(document.getElementById("stories-data").textContent)||[];}catch(e){stories=[];}
+var byUrl={};
+stories.forEach(function(s){byUrl[s.url]=s;});
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return{saved:p.saved||{},read:p.read||{}};}
+  }catch(e){}
+  return{saved:{},read:{}};
+}
+var state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(v){
+  return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+    return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?String(u):"#";}
+var CAT_LABEL={cloud:"Cloud",ai:"AI",cyber:"Cybersecurity",software:"Software",
+  "agentic-sdlc":"Agentic SDLC",search:"Search Engines",data:"Data Engineering"};
+var CAT_COLOR={cloud:"#2563eb",ai:"#7c3aed",cyber:"#dc2626",software:"#0f766e",
+  "agentic-sdlc":"#16a34a",search:"#ea580c",data:"#4f46e5"};
+
+var BM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'+
+  '<path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg>';
+var EYE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'+
+  '<circle cx="12" cy="12" r="3"/></g>'+
+  '<g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/>'+
+  '<path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg>';
+
+var WA_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+function storyId(url){
+  var h=0xcbf29ce484222325n;
+  var bytes=new TextEncoder().encode(String(url||""));
+  for(var i=0;i<bytes.length;i++){h^=BigInt(bytes[i]);h=(h*0x100000001b3n)&0xffffffffffffffffn;}
+  return h.toString(16).padStart(16,"0");
+}
+function shareSummary(text){
+  var clean=String(text||"").replace(/\s+/g," ").trim();
+  var sentences=clean.split(/(?<=[.!?])\s+/);
+  var s=sentences[0]||clean;
+  if(s.length<90&&sentences.length>1)s=s+" "+sentences[1];
+  if(s.length>240)s=s.slice(0,240).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…";
+  return s;
+}
+function shareUrl(s){
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var edition=s.editionDate||(byUrl[s.url]?PAGE_DATE:null);
+  var deep=edition
+    ?BASE_URL+"archive/"+edition+".html#story-"+storyId(s.url)
+    :BASE_URL+"#story-"+storyId(s.url);
+  var date=String(s.publishedAt||"").slice(0,10)||edition||PAGE_DATE;
+  var text="Tech Track — "+label+"\n*"+(s.title||"")+"*\n"+
+    (s.source||"")+" · "+date+"\n"+shareSummary(s.summary)+"\n"+deep;
+  return "https://wa.me/?text="+encodeURIComponent(text);
+}
+function fmtScore(s){
+  var n=Number(s);return isFinite(n)?n.toFixed(1):String(s==null?"":s);
+}
+function relDate(iso){
+  if(!iso)return"date n/a";
+  var d=new Date(iso);if(isNaN(d))return"date n/a";
+  var now=new Date();
+  var days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-
+    new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+  if(days<=0)return"today";
+  if(days===1)return"yesterday";
+  if(days<30)return days+"d ago";
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+}
+function storyRow(s){
+  var color=CAT_COLOR[s.category]||"#5b6472";
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var tags=(s.tags||[]).map(function(t){return"#"+String(t).replace(/\s+/g,"-");}).join(" ");
+  return '<article class="story" id="story-'+storyId(s.url)+'-saved" data-url="'+esc(s.url)+'" data-cat="'+esc(s.category)+'">'+
+    '<div class="story-main">'+
+    '<div class="meta"><span class="cat-pill" style="background:'+color+'">'+esc(label)+'</span>'+
+    '<span class="src">'+esc(s.source)+'</span><span aria-hidden="true">·</span>'+
+    '<time datetime="'+esc(s.publishedAt||"")+'">'+esc(relDate(s.publishedAt))+'</time>'+
+    '<span class="score" title="Architectural relevance">'+esc(fmtScore(s.score))+'</span></div>'+
+    '<h3><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h3>'+
+    '<p class="summary">'+esc(s.summary)+'</p>'+
+    (s.why?'<p class="why"><span class="why-label" style="color:'+color+'">Architect lens:</span> '+esc(s.why)+'</p>':"")+
+    (tags?'<p class="tags">'+esc(tags)+'</p>':"")+
+    '<a class="share" href="'+esc(shareUrl(s))+'" target="_blank" rel="noopener noreferrer" '+
+    'aria-label="Share on WhatsApp: '+esc(s.title)+'">'+WA_SVG+'Share on WhatsApp</a>'+
+    '</div>'+
+    '<div class="story-actions">'+
+    '<button type="button" class="icon-btn bookmark" aria-pressed="false">'+BM_SVG+'</button>'+
+    '<button type="button" class="icon-btn read-btn" aria-pressed="false">'+EYE_SVG+'</button>'+
+    '</div></article>';
+}
+
+/* --- state application --- */
+var savedCountEl=document.getElementById("saved-count");
+var unreadEl=document.getElementById("unread-count");
+var markAllBtn=document.getElementById("mark-all-read");
+
+function applyState(){
+  document.querySelectorAll("article.story").forEach(function(a){
+    var url=a.getAttribute("data-url");
+    var meta=byUrl[url]||state.saved[url]||{};
+    var title=meta.title||"";
+    var isSaved=!!state.saved[url];
+    var isRead=!!state.read[url];
+    a.classList.toggle("is-read",isRead);
+    var bm=a.querySelector(".bookmark");
+    if(bm){
+      bm.setAttribute("aria-pressed",isSaved?"true":"false");
+      bm.setAttribute("aria-label",(isSaved?"Remove from saved: ":"Save for later: ")+title);
+      bm.title=isSaved?"Saved — tap to remove":"Keep / save for later";
+    }
+    var rb=a.querySelector(".read-btn");
+    if(rb){
+      rb.setAttribute("aria-pressed",isRead?"true":"false");
+      rb.setAttribute("aria-label",(isRead?"Mark as unread: ":"Mark as read: ")+title);
+      rb.title=isRead?"Read — tap to mark unread":"Mark as read";
+    }
+  });
+  var savedN=Object.keys(state.saved).length;
+  if(savedCountEl)savedCountEl.textContent="("+savedN+")";
+  var unread=stories.filter(function(s){return!state.read[s.url];}).length;
+  if(unreadEl)unreadEl.textContent=unread+" unread";
+  if(markAllBtn)markAllBtn.hidden=unread===0;
+}
+
+/* --- filtering --- */
+var filter={cat:"all",q:"",hideRead:false};
+var expanded={};
+var topSignals=document.getElementById("top-signals");
+var emptyState=document.getElementById("empty-state");
+
+function isFiltering(){return filter.cat!=="all"||filter.q!==""||filter.hideRead;}
+function matches(a){
+  if(filter.cat!=="all"&&a.getAttribute("data-cat")!==filter.cat)return false;
+  if(filter.hideRead&&state.read[a.getAttribute("data-url")])return false;
+  if(filter.q){
+    var s=byUrl[a.getAttribute("data-url")]||{};
+    var hay=[s.title,s.summary,s.source,CAT_LABEL[s.category]||s.category,
+      (s.tags||[]).join(" ")].join(" ").toLowerCase();
+    var words=filter.q.split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])===-1)return false;}
+  }
+  return true;
+}
+function applyFilter(){
+  var filtering=isFiltering();
+  if(topSignals)topSignals.hidden=filtering;
+  var anyVisible=false;
+  document.querySelectorAll("section.cat").forEach(function(sec){
+    var key=sec.getAttribute("data-section");
+    var rows=[].slice.call(sec.querySelectorAll("article.story"));
+    var visible=0;
+    var shown=0;
+    rows.forEach(function(a){
+      /* Unfiltered: top-signals stories appear only under Top signals,
+         never repeated here. Filtering/searching shows all matches. */
+      var isTop=a.getAttribute("data-top")==="1";
+      var show=matches(a)&&(filtering||(!isTop&&(expanded[key]||shown<4)));
+      a.hidden=!show;
+      if(show){visible++;if(!filtering&&!isTop)shown++;}
+    });
+    sec.hidden=visible===0;
+    if(visible>0)anyVisible=true;
+    var note=sec.querySelector(".top-note");
+    if(note)note.hidden=filtering;
+    var rest=rows.filter(function(a){
+      return a.getAttribute("data-top")!=="1";}).length;
+    var btn=sec.querySelector(".show-all");
+    if(btn){
+      btn.hidden=filtering||rest<=4;
+      btn.setAttribute("aria-expanded",expanded[key]?"true":"false");
+      btn.textContent=expanded[key]
+        ?"Show fewer"
+        :"Show all "+rest+" "+(CAT_LABEL[key]||key)+" stories";
+    }
+  });
+  if(emptyState)emptyState.hidden=anyVisible;
+  document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+    var active=chip.getAttribute("data-cat")===filter.cat;
+    chip.setAttribute("aria-pressed",active?"true":"false");
+    chip.classList.toggle("dimmed",filter.cat!=="all"&&!active);
+  });
+  var hideBtn=document.getElementById("hide-read");
+  if(hideBtn)hideBtn.setAttribute("aria-pressed",filter.hideRead?"true":"false");
+}
+
+document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var cat=chip.getAttribute("data-cat");
+    filter.cat=(cat===filter.cat&&cat!=="all")?"all":cat;
+    applyFilter();
+  });
+});
+var searchInput=document.getElementById("q");
+if(searchInput)searchInput.addEventListener("input",function(){
+  filter.q=searchInput.value.trim().toLowerCase();applyFilter();
+});
+var hideBtn=document.getElementById("hide-read");
+if(hideBtn)hideBtn.addEventListener("click",function(){
+  filter.hideRead=!filter.hideRead;applyFilter();
+});
+document.querySelectorAll(".show-all").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-section");
+    expanded[key]=!expanded[key];applyFilter();
+  });
+});
+if(markAllBtn)markAllBtn.addEventListener("click",function(){
+  stories.forEach(function(s){state.read[s.url]=true;});
+  persist();applyState();applyFilter();
+});
+
+/* --- keep / watch toggles (event delegation, covers saved view) --- */
+document.addEventListener("click",function(ev){
+  var bm=ev.target.closest(".bookmark");
+  var rb=ev.target.closest(".read-btn");
+  var btn=bm||rb;
+  if(!btn)return;
+  var article=btn.closest("article.story");
+  if(!article)return;
+  var url=article.getAttribute("data-url");
+  if(bm){
+    if(state.saved[url]){delete state.saved[url];}
+    else{
+      var s=byUrl[url];
+      if(s){
+        state.saved[url]={title:s.title,url:s.url,source:s.source,category:s.category,
+          summary:s.summary,why:s.why,tags:s.tags||[],score:s.score,
+          publishedAt:s.publishedAt||null,editionDate:s.editionDate||PAGE_DATE,
+          savedAt:new Date().toISOString()};
+      }
+    }
+  }else{
+    if(state.read[url]){delete state.read[url];}else{state.read[url]=true;}
+  }
+  persist();
+  if(!document.getElementById("view-saved").hidden)renderSaved();
+  applyState();applyFilter();
+});
+
+/* --- saved view --- */
+function renderSaved(){
+  var list=document.getElementById("saved-list");
+  var empty=document.getElementById("saved-empty");
+  var items=Object.keys(state.saved).map(function(u){return state.saved[u];});
+  items.sort(function(a,b){return String(b.savedAt||"").localeCompare(String(a.savedAt||""));});
+  list.innerHTML=items.map(storyRow).join("");
+  empty.hidden=items.length>0;
+  list.hidden=items.length===0;
+}
+
+/* --- tabs --- */
+var views={briefing:"view-briefing",saved:"view-saved",sources:"view-sources"};
+function showView(view){
+  document.querySelectorAll(".tab[data-view]").forEach(function(t){
+    t.setAttribute("aria-selected",t.getAttribute("data-view")===view?"true":"false");
+  });
+  Object.keys(views).forEach(function(k){
+    document.getElementById(views[k]).hidden=k!==view;
+  });
+  if(view==="saved"){renderSaved();applyState();}
+}
+document.querySelectorAll(".tab[data-view]").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    showView(tab.getAttribute("data-view"));
+    window.scrollTo({top:0});
+  });
+});
+
+/* --- WhatsApp deep link: #story-<stable-id> --- */
+function applyHash(){
+  var m=/^#story-([0-9a-f]{16})$/.exec(window.location.hash||"");
+  if(!m)return;
+  var id="story-"+m[1];
+  document.querySelectorAll("article.story.highlight").forEach(function(a){
+    a.classList.remove("highlight");
+  });
+  var el=document.getElementById(id);
+  if(el){
+    showView("briefing");
+    filter.cat="all";filter.q="";filter.hideRead=false;
+    if(searchInput)searchInput.value="";
+    var sec=el.closest("section.cat");
+    if(sec)expanded[sec.getAttribute("data-section")]=true;
+    applyState();applyFilter();
+    if(el.hidden){
+      var topEl=document.getElementById(id+"-top");
+      if(topEl&&!topEl.hidden)el=topEl;
+    }
+  }else{
+    var inSaved=Object.keys(state.saved).some(function(u){return storyId(u)===m[1];});
+    if(!inSaved)return;
+    showView("saved");
+    applyState();
+    el=document.getElementById(id+"-saved");
+    if(!el)return;
+  }
+  el.classList.add("highlight");
+  try{el.scrollIntoView({block:"start"});}catch(e){}
+}
+window.addEventListener("hashchange",applyHash);
+
+/* --- localised dates --- */
+document.querySelectorAll("time[datetime]").forEach(function(t){
+  var iso=t.getAttribute("datetime");
+  if(iso)t.textContent=relDate(iso);
+});
+var upd=document.getElementById("updated-at");
+if(upd&&upd.getAttribute("data-iso")){
+  var d=new Date(upd.getAttribute("data-iso"));
+  if(!isNaN(d))upd.textContent="Updated "+d.toLocaleString(undefined,
+    {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+
+applyState();
+applyFilter();
+applyHash();
+})();
+</script>
+</body></html>
