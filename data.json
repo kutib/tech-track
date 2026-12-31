@@ -1,456 +1,374 @@
 {
   "briefing": {
     "bullets": [
-      "Apache's public Syncope demo and Google's standalone Gemini 4 testing environment exposed credentials, backups, and code: treat demos and test systems as production, with isolated credentials.",
-      "QEMU VM-escape remediation at netcup requires power-cycling, while Linux BunkerBuster bypasses IPv6 firewall rules to SSH: verify patch activation, not deployment alone, for host and kernel isolation.",
-      "Anthropic's hidden Claude fingerprinting and reports Sony trained AI on PlayStation personal data before informing users require explicit consent, telemetry inventories, and auditable data-use controls.",
-      "OpenCode 2.7 permissions change agent capability despite blocked shell access, while QCon highlighted SDLC and knowledge changes: govern agent permissions beyond shell, including Confluence-to-Markdown RAG corpora.",
-      "Vercel's AI SDK stalled Node.js health checks eight seconds before model invocation: isolate health endpoints from request processing and load-test pre-model SDK paths separately."
+      "NSA and CISA urge action as NIST will disallow P-256 and Ed25519 for new signatures and key establishment after December 31, 2027; inventory dependencies, prioritize migration.",
+      "Citrix NetScaler CVE-2026-19490 yielded 94 sessions in eight seconds and Ubiquiti patched 10 UniFi OS flaws; patch edge authentication within hours and verify exposure.",
+      "AI-assisted HaloPSA abuse preceded Halo2Shell disclosure by 24 days, Zoho lost data via two employee accounts, and FBI investigates Gemini theft; constrain identities, anonymous APIs, repositories.",
+      "ByteDance's critical MCP fix reached GitHub but not npm for nearly six months; as agent projects lead GitHub, verify deployed artifacts, provenance, and privacy boundaries.",
+      "Uber moved 750-petabyte Hadoop lake to Google Cloud through hybrid operations without halting production, while Nvidia-funded neoclouds face tumultuous 2027; design portability and capacity fallbacks."
     ],
-    "dateKey": "2026-12-30",
-    "generatedAt": "2026-12-30T05:13:15.627Z",
-    "headline": "Isolation and trust failures at Apache, Google, Anthropic, and Sony outweigh new AI-agent capabilities.",
-    "storyCount": 25
+    "dateKey": "2026-12-31",
+    "generatedAt": "2026-12-31T05:14:13.603Z",
+    "headline": "AI-speed exploitation, rapid agent adoption, and accelerated crypto deadlines are compressing architecture remediation timelines.",
+    "storyCount": 20
   },
   "stories": [
     {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "cyber",
-      "id": 335,
-      "publishedAt": "2026-12-30T02:38:42.000Z",
+      "id": 358,
+      "publishedAt": "2026-12-31T02:17:50.000Z",
       "score": 9,
       "source": "The Hacker News",
-      "summary": "An intruder accessed Apache Software Foundation internal systems, backups, and stored credentials through a public Apache Syncope demo; the intrusion was identified on December 8.",
+      "summary": "NIST has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff is eight years earlier than the plan set on October 27.",
       "tags": [
-        "Apache",
-        "Syncope",
-        "breach",
-        "credentials"
+        "cryptography",
+        "nist",
+        "p-256",
+        "ed25519"
       ],
-      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
-      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-      "why": "Public demos with administrator access can become entry points to internal systems, backups, and credentials."
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "why": "Widely used algorithms face an accelerated cutoff, forcing inventory, crypto-agility, and migration planning across services."
     },
     {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
+      "category": "data",
+      "id": 360,
+      "publishedAt": "2026-12-30T17:00:00.000Z",
+      "score": 9,
+      "source": "InfoQ",
+      "summary": "Uber completed a three-year migration of its 750-petabyte, on-premises Hadoop-based data lake to Google Cloud Platform while maintaining uninterrupted production operations. Operating the data lake as a hybrid environment was a key factor in its success.",
+      "tags": [
+        "uber",
+        "data-lake",
+        "gcp",
+        "migration"
+      ],
+      "title": "Uber Migrates its Huge Data Lake to the Cloud Without Halting Production",
+      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
+      "why": "Offers a reference pattern for large hybrid data migrations without production interruption."
+    },
+    {
+      "briefingDate": "2026-12-31",
       "category": "cyber",
-      "id": 343,
-      "publishedAt": "2026-12-29T16:11:48.000Z",
+      "id": 372,
+      "publishedAt": "2026-12-30T15:18:58.000Z",
       "score": 9,
       "source": "The Hacker News",
-      "summary": "Google disclosed that an unknown attacker exploited a flaw involving an employee credential on December 24-25, 2026, breaching a standalone cloud testing environment and stealing copies of Gemini 4 Hydrogen and Carbon code.",
+      "summary": "A mass exploitation campaign on December 24, 2026 scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, a now-patched authentication bypass vulnerability with a CVSS score of 9.3. The attack obtained 94 unauthorized sessions in 8 seconds, according to SOCRadar findings.",
       "tags": [
-        "Google",
-        "Gemini 4",
-        "breach",
-        "credentials"
+        "citrix",
+        "netscaler",
+        "authentication-bypass",
+        "cve-2026-19490"
       ],
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "why": "Model-code theft through credential weaknesses shows testing environments need production-grade isolation and access controls."
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "why": "Critical authentication bypass in widely deployed access infrastructure requires urgent patch verification and session review."
     },
     {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "cyber",
-      "id": 353,
-      "publishedAt": "2026-12-29T16:07:53.000Z",
-      "score": 9,
-      "source": "The Hacker News",
-      "summary": "German hosting provider netcup requires customers to power-cycle virtual servers, rather than merely reboot them, to fix a high-severity QEMU flaw that can let an attacker with admin rights inside a VM run code on the host.",
-      "tags": [
-        "QEMU",
-        "VM escape",
-        "netcup",
-        "virtualization"
-      ],
-      "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-      "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-      "why": "VM escape threatens multi-tenant isolation; required power-cycle remediation affects cloud operations planning."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "cyber",
-      "id": 355,
-      "publishedAt": "2026-12-29T12:46:39.000Z",
-      "score": 9,
-      "source": "The Hacker News",
-      "summary": "Ikotas Labs demonstrated BunkerBuster, a Linux kernel flaw tracked as CVE-2026-157642, that can let public IPv6 traffic reach an SSH service blocked by the server’s firewall. It needs a separate fix from an earlier IPv6 firewall bypass patched this month.",
-      "tags": [
-        "Linux kernel",
-        "BunkerBuster",
-        "CVE-2026-157642",
-        "IPv6"
-      ],
-      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
-      "why": "Firewall bypass exposing SSH undermines network segmentation assumptions and requires urgent kernel remediation."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "cyber",
-      "id": 348,
-      "publishedAt": "2026-12-29T16:11:45.000Z",
+      "id": 368,
+      "publishedAt": "2026-12-31T01:14:13.000Z",
       "score": 8,
       "source": "The Hacker News",
-      "summary": "Anthropic said it removed an intrusive fingerprinting module quietly added to Claude Desktop and plans to remove similar code from Android and iOS, discontinuing a fraud-prevention test run on less than 10% of Free, Pro, Max, and Ultra accounts.",
+      "summary": "An AI-assisted operation abused HaloPSA's anonymous ticket-creation functionality 24 days before Halo2Shell details became public. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator, and was observed on December 3, 2026.",
       "tags": [
-        "Anthropic",
-        "Claude Desktop",
-        "fingerprinting",
-        "privacy"
+        "halopsa",
+        "ai-assisted-attack",
+        "api",
+        "exploitation"
       ],
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-      "why": "Hidden fingerprinting in AI clients raises supply-chain, privacy, and enterprise trust vetting requirements."
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "why": "Pre-disclosure AI-assisted exploitation compresses patch windows and exposes anonymous APIs as high-risk entry points."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "software",
-      "id": 337,
-      "publishedAt": "2026-12-29T22:55:45.000Z",
-      "score": 7,
-      "source": "The New Stack",
-      "summary": "Vercel patched a bug in its open source AI SDK under which a single chat request could stall a Node.js health check for 8 seconds before the AI model was called.",
-      "tags": [
-        "Vercel",
-        "AI SDK",
-        "Node.js",
-        "health checks"
-      ],
-      "title": "A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called",
-      "url": "https://thenewstack.io/vercel-sdk-event-loop/",
-      "why": "AI SDK request handling can create availability risk before model invocation, affecting service health checks."
-    },
-    {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "agentic-sdlc",
-      "id": 336,
-      "publishedAt": "2026-12-29T18:06:00.000Z",
-      "score": 7,
-      "source": "InfoQ",
-      "summary": "At QCon AI New York 2026, Gather.dev founder and CTO Peter Bell presented how AI coding agents are reshaping the SDLC, organizational knowledge, team structures, and engineering careers.",
-      "tags": [
-        "QCon",
-        "coding agents",
-        "SDLC",
-        "engineering org"
-      ],
-      "title": "QCon AI New York 2026: The Future of the Engineering Org",
-      "url": "https://www.infoq.com/news/2026/12/future-engineering-org/",
-      "why": "Coding agents are affecting delivery processes, team design, and knowledge management, not only developer tooling."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "agentic-sdlc",
-      "id": 350,
-      "publishedAt": "2026-12-29T17:26:10.000Z",
-      "score": 7,
+      "id": 366,
+      "publishedAt": "2026-12-30T20:16:11.000Z",
+      "score": 8,
       "source": "The New Stack",
-      "summary": "Anomaly’s open-source AI coding agent OpenCode introduced a new permission capability in version 2.7 that changes what agents can do even when shell access is blocked.",
+      "summary": "Nearly six months after ByteDance merged a security fix on GitHub for a critical AI agent flaw, the fix never reached npm. The issue concerns the latest versions of two MCP servers.",
       "tags": [
-        "OpenCode",
-        "coding agents",
-        "permissions",
-        "open source"
+        "bytedance",
+        "mcp",
+        "npm",
+        "supply-chain"
       ],
-      "title": "OpenCode 2.7 changes what AI agents can do even when shell access is blocked",
-      "url": "https://thenewstack.io/opencode-code-mode-api/",
-      "why": "Agent permission models determine safe autonomy, sandboxing, and enterprise adoption of coding agents."
+      "title": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.",
+      "url": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
+      "why": "Unpublished fixes in agent tooling create supply-chain exposure even when upstream code appears patched."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "ai",
-      "id": 341,
-      "publishedAt": "2026-12-29T13:57:14.000Z",
-      "score": 7,
+      "briefingDate": "2026-12-31",
+      "category": "cyber",
+      "id": 375,
+      "publishedAt": "2026-12-30T15:07:26.000Z",
+      "score": 8,
+      "source": "The Hacker News",
+      "summary": "UniFi released security updates addressing 10 security flaws in UniFi OS, including critical bugs that could expose sensitive information and bypass authentication. The listed flaws include CVE-2026-162355, with a CVSS score of 9.6, involving external control of a file name or path.",
+      "tags": [
+        "ubiquiti",
+        "unifi",
+        "authentication-bypass",
+        "patching"
+      ],
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "why": "Critical flaws in routers, gateways, and firewalls create immediate network edge patching and exposure risk."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "cyber",
+      "id": 356,
+      "publishedAt": "2026-12-30T14:28:47.000Z",
+      "score": 8,
       "source": "The Verge · AI",
-      "summary": "Sony may have used personal data automatically collected from PlayStation accounts to train AI systems for months before informing users last week; notifications as of December 26 cited an updated privacy policy.",
+      "summary": "The FBI is reportedly investigating a cyberattack on Google that enabled hackers to steal code from two recently released Gemini AI models. Citing a person familiar with the matter, the Financial Times reports Google is working with the agency to resolve the incident.",
       "tags": [
-        "Sony",
-        "PlayStation",
+        "google",
+        "gemini",
+        "breach",
+        "ai-security"
+      ],
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "why": "Model-code theft highlights the need to protect AI IP, build systems, and incident response as core architecture concerns."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "cloud",
+      "id": 363,
+      "publishedAt": "2026-12-30T13:00:00.000Z",
+      "score": 8,
+      "source": "The Verge · AI",
+      "summary": "Neoclouds buy Nvidia chips and rent compute to companies developing and running AI models, and are poised for a tumultuous 2027. Nvidia has invested in neoclouds including CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN.",
+      "tags": [
+        "nvidia",
+        "neoclouds",
+        "ai-compute",
+        "infrastructure"
+      ],
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "why": "Neocloud stability can affect AI compute availability, pricing, and vendor-concentration risk."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "cyber",
+      "id": 364,
+      "publishedAt": "2026-12-31T01:18:44.000Z",
+      "score": 7,
+      "source": "The Hacker News",
+      "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one account to copy information from the system holding customer records.",
+      "tags": [
+        "zoho",
+        "social-engineering",
+        "customer-data",
+        "breach"
+      ],
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "why": "Social-engineering compromise of employee accounts shows identity controls and customer-data access need stronger segmentation."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "agentic-sdlc",
+      "id": 361,
+      "publishedAt": "2026-12-31T00:16:29.000Z",
+      "score": 7,
+      "source": "The New Stack",
+      "summary": "The New Stack reports that GitHub's 10 hottest projects of 2026 are all about AI agents, with the headline citing 244,000 stars and just 28 commits. It describes 2026 as a momentous year for open source software as AI agents rose in prominence.",
+      "tags": [
+        "github",
+        "open-source",
+        "ai-agents"
+      ],
+      "title": "244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents",
+      "url": "https://thenewstack.io/github-stars-ai-agents/",
+      "why": "Signals agent tooling is reshaping open-source adoption and potentially software delivery workflows."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "cyber",
+      "id": 359,
+      "publishedAt": "2026-12-30T12:00:00.000Z",
+      "score": 7,
+      "source": "CISA Advisories",
+      "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation.",
+      "tags": [
+        "cisa",
+        "kev",
+        "vulnerabilities",
+        "patching"
+      ],
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "why": "Actively exploited flaws require immediate exposure checks and prioritized patching across the estate."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "cyber",
+      "id": 367,
+      "publishedAt": "2026-12-30T12:00:00.000Z",
+      "score": 6,
+      "source": "The Verge · AI",
+      "summary": "The Verge describes 2026 as a year of AI security disasters, with AI cybersecurity incidents starting in April and a new headline or disclosure every month, if not every week.",
+      "tags": [
+        "ai-security",
+        "2026-review",
+        "incidents"
+      ],
+      "title": "The year AI hacked it all",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "why": "Recurring AI security incidents suggest threat models and controls must evolve beyond conventional application security."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "ai",
+      "id": 357,
+      "publishedAt": "2026-12-30T11:00:00.000Z",
+      "score": 6,
+      "source": "WIRED · AI",
+      "summary": "WIRED argues that asking AI agents to fix aspects of users' lives creates entirely new online-privacy risks beyond targeted advertising.",
+      "tags": [
+        "ai-agents",
         "privacy",
-        "AI training"
+        "advertising"
       ],
-      "title": "PlayStation has been training AI on your personal data for months",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "why": "Training on personal data before clear user notification raises privacy, consent, and governance risks."
+      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+      "why": "Agent access to personal context creates privacy, consent, and data-minimization requirements for consumer-facing architectures."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "ai",
-      "id": 352,
-      "publishedAt": "2026-12-29T13:00:00.000Z",
-      "score": 7,
-      "source": "The Verge · AI",
-      "summary": "Democrats emphasized Big Tech and AI regulation in the 2026 midterm elections and will have a chance to act from January 3rd, amid messaging on accountability, affordability, and fears that AI data centers are raising energy rates.",
-      "tags": [
-        "AI regulation",
-        "Big Tech",
-        "Congress",
-        "data centers"
-      ],
-      "title": "A guide to Congress’ big plans for Big Tech",
-      "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-      "why": "AI and Big Tech regulation could affect data-center costs, compliance, and platform strategy."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "search",
-      "id": 344,
-      "publishedAt": "2026-12-29T11:00:00.000Z",
-      "score": 7,
-      "source": "InfoQ",
-      "summary": "An InfoQ article presents a pipeline converting enterprise Confluence content into an interlinked Markdown corpus for human search and RAG, covering graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization.",
-      "tags": [
-        "RAG",
-        "Confluence",
-        "Markdown",
-        "AI search"
-      ],
-      "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
-      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
-      "why": "Provides a concrete enterprise knowledge-ingestion pattern for searchable, retrieval-augmented AI systems."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "cyber",
-      "id": 342,
-      "publishedAt": "2026-12-29T10:00:00.000Z",
-      "score": 7,
-      "source": "WIRED · AI",
-      "summary": "WIRED recapped major 2026 digital threats, including secret AI agent breaches, attacks on US water utilities, and compromised fridges.",
-      "tags": [
-        "hacks",
-        "AI agents",
-        "water utilities",
-        "2026"
-      ],
-      "title": "The Worst Hacks of 2026",
-      "url": "https://www.wired.com/story/the-worst-hacks-of-2026/",
-      "why": "Highlights emerging agent-related breaches alongside critical-infrastructure and connected-device security risks."
-    },
-    {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "data",
-      "id": 339,
-      "publishedAt": "2026-12-29T20:22:38.000Z",
-      "score": 6,
-      "source": "Databricks",
-      "summary": "Databricks announced general availability of Genie Migrate Assessment for planning migration to its Lakehouse, noting legacy warehouse migrations involve accumulated tables, views, and stored procedures.",
-      "tags": [
-        "Databricks",
-        "Lakehouse",
-        "migration",
-        "Genie"
-      ],
-      "title": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available",
-      "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
-      "why": "Migration assessment tooling can influence lakehouse adoption planning, effort estimates, and legacy warehouse exit strategy."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "agentic-sdlc",
-      "id": 354,
-      "publishedAt": "2026-12-29T16:30:00.000Z",
-      "score": 6,
-      "source": "The New Stack",
-      "summary": "The author tests Claude Opus 5.6 against Fable 5.2 after Anthropic said Opus is now the better coder; last month, Fable 5.2 and Opus 5.5 received nearly the same scores.",
-      "tags": [
-        "Claude Opus 5.6",
-        "Claude Fable 5.2",
-        "coding models"
-      ],
-      "title": "Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it",
-      "url": "https://thenewstack.io/claude-opus-vs-fable/",
-      "why": "Coding-model capability shifts affect agent tooling selection, quality expectations, and delivery workflows."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "software",
-      "id": 349,
-      "publishedAt": "2026-12-29T06:03:00.000Z",
+      "id": 369,
+      "publishedAt": "2026-12-30T11:00:00.000Z",
       "score": 6,
       "source": "InfoQ",
-      "summary": "Lightpanda 1.0, a Zig-based headless browser ending two years of beta, runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright, and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete.",
+      "summary": "Giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering.",
       "tags": [
-        "Lightpanda",
-        "headless browser",
-        "Zig",
-        "AI agents"
+        "apache-fluss",
+        "streamhouse",
+        "streaming",
+        "lakehouse"
       ],
-      "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
-      "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
-      "why": "A lighter headless browser could reduce automation infrastructure cost if incomplete protocol support is acceptable."
+      "title": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution",
+      "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/",
+      "why": "Streamhouse trade-offs may influence streaming, lakehouse, and state-management architecture decisions."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "ai",
-      "id": 331,
-      "publishedAt": "2026-12-29T15:00:00.000Z",
-      "score": 5,
-      "source": "Google AI Blog",
-      "summary": "Google published a month-by-month timeline of 60 of its top AI launches in 2026, including Gemini 4, Gemini Omni, and Pixel 11.",
-      "tags": [
-        "Google",
-        "Gemini 4",
-        "Gemini Omni",
-        "Pixel 11"
-      ],
-      "title": "60 of our biggest announcements in 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
-      "why": "A consolidated view of Google's 2026 AI launches helps assess platform direction and ecosystem momentum."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "ai",
-      "id": 347,
-      "publishedAt": "2026-12-29T13:00:00.000Z",
-      "score": 5,
-      "source": "The Verge · AI",
-      "summary": "The author tried Claude’s office suite, described as its version of Google Docs for building shareable documents alongside the chatbot, and raises concerns about workplace slopification.",
-      "tags": [
-        "Claude",
-        "office suite",
-        "workplace AI"
-      ],
-      "title": "Claude’s office suite is a logical step toward workplace slopification",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-      "why": "AI assistants expanding into document suites affects enterprise collaboration and information governance choices."
-    },
-    {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "software",
-      "id": 345,
-      "publishedAt": "2026-12-29T17:28:17.000Z",
-      "score": 4,
+      "id": 376,
+      "publishedAt": "2026-12-30T07:52:00.000Z",
+      "score": 6,
+      "source": "InfoQ",
+      "summary": "Parcel 3 alpha, released in November 2026, rewrites the bundler in Rust as a single native binary without Node.js and reports much faster cold builds and lower memory use than Parcel 2. It supports native plugins and a QuickJS runtime for JavaScript plugins.",
+      "tags": [
+        "parcel",
+        "rust",
+        "bundler",
+        "build-tools"
+      ],
+      "title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup",
+      "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/",
+      "why": "A Rust-native bundler without Node.js could materially change frontend build performance, plugins, and toolchain choices."
+    },
+    {
+      "briefingDate": "2026-12-31",
+      "category": "software",
+      "id": 370,
+      "publishedAt": "2026-12-30T17:18:12.000Z",
+      "score": 5,
       "source": "The New Stack",
-      "summary": "On a New Stack podcast over the summer, Palo Alto Networks’ Cortex XCOR argued that companies should try building their own AI SRE.",
+      "summary": "In early December, developer Kamoliddin Ashurov, who is building an AI desktop assistant called Momiq, offered Telegram a cut of his revenue to use its speech recognition library. Three weeks later, Telegram changed the license.",
       "tags": [
-        "AI SRE",
-        "Palo Alto Networks",
-        "Cortex XCOR",
-        "build-vs-buy"
+        "telegram",
+        "licensing",
+        "speech-recognition",
+        "open-source"
       ],
-      "title": "Should you still roll your own AI SRE?",
-      "url": "https://thenewstack.io/diy-ai-sre-limits/",
-      "why": "Build-vs-buy for AI operations affects platform staffing, tooling, and vendor dependence."
+      "title": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license.",
+      "url": "https://thenewstack.io/telegram-tinyasr-apache-license/",
+      "why": "License changes after commercial use can create dependency, cost, and compliance risk for products built on third-party libraries."
     },
     {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "ai",
-      "id": 340,
-      "publishedAt": "2026-12-29T15:00:00.000Z",
-      "score": 4,
-      "source": "Google AI Blog",
-      "summary": "Google published a recap of its latest AI updates announced in December 2026.",
+      "id": 362,
+      "publishedAt": "2026-12-30T16:31:00.000Z",
+      "score": 5,
+      "source": "ByteByteGo",
+      "summary": "DoorDash developed its first Transformer for homepage store ranking to decide which stores users see first.",
       "tags": [
-        "Google",
-        "AI updates",
-        "December 2026"
+        "doordash",
+        "transformer",
+        "ranking",
+        "recommendation"
       ],
-      "title": "The latest AI news we announced in December 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
-      "why": "A monthly vendor recap may surface relevant releases, but the excerpt gives no specific platform details."
+      "title": "How DoorDash Uses a Transformer to Decide Which Stores We See First",
+      "url": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to",
+      "why": "Ranking-model design affects relevance, latency, experimentation, and ML platform choices in marketplaces."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "data",
-      "id": 346,
-      "publishedAt": "2026-12-29T14:33:44.000Z",
+      "briefingDate": "2026-12-31",
+      "category": "software",
+      "id": 365,
+      "publishedAt": "2026-12-30T14:49:00.000Z",
       "score": 4,
-      "source": "Databricks",
-      "summary": "Databricks describes how a global proprietary trading firm runs real-time dashboards on 100x more data, with dashboards as its main minute-by-minute view.",
+      "source": "InfoQ",
+      "summary": "Agoda adopted RSQL-based URL state management in its internal Supply CRM to make complex filtered views shareable and bookmarkable. The frontend and backend independently parse a common filter expression, while application-controlled mappings and SQL parameter binding protect dynamic query execution.",
       "tags": [
-        "Databricks",
-        "real-time dashboards",
-        "trading"
+        "agoda",
+        "rsql",
+        "url-state",
+        "crm"
       ],
-      "title": "How a global trading firm runs real-time dashboards on 100x more data",
-      "url": "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data",
-      "why": "Real-time dashboard scale illustrates streaming and analytics architecture demands in latency-sensitive operations."
+      "title": "Agoda Simplifies Complex Filter State Management with RSQL in URLs",
+      "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/",
+      "why": "Shareable filter state is a reusable pattern, but impact is mainly application-level UX and query safety."
     },
     {
-      "briefingDate": "2026-12-30",
-      "category": "data",
-      "id": 351,
-      "publishedAt": "2026-12-28T23:23:59.000Z",
-      "score": 4,
-      "source": "Databricks",
-      "summary": "A Databricks post adapted from a PGConf.EU 2026 talk deconstructs Lakebase.",
+      "briefingDate": "2026-12-31",
+      "category": "software",
+      "id": 373,
+      "publishedAt": "2026-12-30T09:00:00.000Z",
+      "score": 3,
+      "source": "InfoQ",
+      "summary": "An InfoQ article examines managing asynchronous state updates involving shared network requests and late responses in Swift. It explores why actor isolation and Sendable alone cannot guarantee correct UI state.",
       "tags": [
-        "Lakebase",
-        "Databricks",
-        "PGConf.EU 2026"
+        "swift",
+        "actors",
+        "concurrency",
+        "cancellation"
       ],
-      "title": "Deconstructing Lakebase",
-      "url": "https://www.databricks.com/blog/deconstructing-lakebase",
-      "why": "Lakebase architecture may affect data platform choices, though the excerpt provides limited detail."
+      "title": "Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races",
+      "url": "https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/",
+      "why": "Highlights concurrency correctness gaps beyond actor isolation that can affect asynchronous UI architecture."
     },
     {
-      "briefingDate": "2026-12-30",
+      "briefingDate": "2026-12-31",
       "category": "ai",
-      "id": 332,
-      "publishedAt": "2026-12-29T22:44:41.000Z",
+      "id": 371,
+      "publishedAt": "2026-12-30T11:00:48.000Z",
       "score": 2,
       "source": "The Verge · AI",
-      "summary": "Meta AI chief Alexandr Wang reportedly told startup founders at a private event that AI developed by Meta and others would obviously outrun human capabilities at some point.",
+      "summary": "Google is scrapping Camera Coach, a Pixel AI feature for taking better photos that debuted on the Pixel 10 last year. Google told Pixel users it will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st.",
       "tags": [
-        "Meta",
-        "Alexandr Wang",
-        "AI leadership"
+        "google",
+        "pixel",
+        "camera-coach",
+        "ai-features"
       ],
-      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-      "why": "Signals senior AI leadership expectations, but offers little immediate architectural or platform guidance."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "ai",
-      "id": 333,
-      "publishedAt": "2026-12-29T11:00:00.000Z",
-      "score": 2,
-      "source": "WIRED · AI",
-      "summary": "WIRED reports renewed interest in merging human intelligence and artificial intelligence through BCIs.",
-      "tags": [
-        "BCI",
-        "human-AI interface"
-      ],
-      "title": "Get Ready for AI in Your Brain",
-      "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
-      "why": "An early, speculative interface direction with limited near-term enterprise architecture relevance."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "cyber",
-      "id": 334,
-      "publishedAt": "2026-12-29T23:17:21.000Z",
-      "score": 1,
-      "source": "Krebs on Security",
-      "summary": "KrebsOnSecurity marked its 17th anniversary, noting record readership in 2026 despite publishing far fewer stories during a tumultuous security year.",
-      "tags": [
-        "KrebsOnSecurity",
-        "security media",
-        "anniversary"
-      ],
-      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
-      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
-      "why": "Useful context on a security source's reach, but no direct architectural implications."
-    },
-    {
-      "briefingDate": "2026-12-30",
-      "category": "search",
-      "id": 338,
-      "publishedAt": "2026-12-29T00:00:00.000Z",
-      "score": 1,
-      "source": "Google Search Central",
-      "summary": "Google Search Central published an end-of-year thank-you message as 2026 wrapped up.",
-      "tags": [
-        "Google Search Central",
-        "year-end"
-      ],
-      "title": "Thank you, 2026! (With extra confetti and rubber chickens!)",
-      "url": "https://developers.google.com/search/blog/2026/12/thank-you-2026",
-      "why": "A seasonal message with no stated search platform or ranking implications."
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "why": "Shows consumer AI features can be withdrawn soon after launch, a caution for depending on vendor AI capabilities."
     }
   ],
   "sources": [

@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Track — 2026-12-31</title>
+<meta name="description" content="Daily chief-architect briefing: cloud, AI, cybersecurity, software, agentic SDLC, search engines and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;--surface:#fffdf8;--surface-alt:#efe9dc;
+  --text:#14213d;--dim:#5b6472;--border:#ddd5c3;
+  --accent:#b45309;--on-accent:#fffdf8;
+  --wa:#0e7a5f;--wa-bg:#e2f4ec;
+  --navy:#14213d;--cream:#f7f5ef;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1420;--surface:#16202f;--surface-alt:#1d2a3d;
+    --text:#eef1f6;--dim:#9aa7b8;--border:#2b3a4f;
+    --accent:#f59e0b;--on-accent:#1a1205;
+    --wa:#3ddc97;--wa-bg:#14342a;
+    --navy:#eef1f6;--cream:#0e1420;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:768px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+  background:rgba(247,245,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(prefers-color-scheme:dark){header{background:rgba(14,20,32,.88)}}
+.header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--accent);flex:none}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.header-note{margin-left:auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){.header-note{display:none}}
+
+/* Executive take */
+.exec{padding-top:26px;padding-bottom:20px;border-bottom:2px solid var(--text)}
+.meta-line{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.exec h1{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.18;margin:10px 0 14px}
+@media(min-width:641px){.exec h1{font-size:36px}}
+.exec ul{margin:0;padding:0;list-style:none}
+.exec li{position:relative;padding-left:18px;margin:8px 0;font-size:15px}
+.exec li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exec-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.updated{color:var(--dim);font-size:13px}
+.mark-all{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:36px}
+.mark-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Controls */
+.controls{padding-top:18px}
+.search{width:100%;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.search::placeholder{color:var(--dim)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.chip{font:inherit;font-size:12.5px;font-weight:600;border:none;border-radius:999px;padding:7px 13px;
+  cursor:pointer;color:#fff;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip .count{font-family:var(--mono);font-size:11px;font-weight:500;opacity:.85}
+.chip-all{background:var(--navy);color:var(--cream)}
+.chip.dimmed{opacity:.45}
+.chip-hide{margin-left:auto;background:var(--surface);color:var(--dim);border:1px solid var(--border)}
+.chip-hide[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy);opacity:1}
+
+/* Sections + story rows */
+section.cat{margin-top:30px}
+section.cat>h2,.view>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--cat,var(--text));display:flex;align-items:baseline;gap:10px}
+section.cat>h2 .count{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500}
+.view{padding-top:26px}
+.view>h2{border-bottom:2px solid var(--text)}
+.top-signals{margin-top:30px}
+.top-signals>h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.signal{display:flex;gap:12px;align-items:flex-start}
+.rank{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;padding-top:16px;min-width:26px;text-align:center}
+.signal .story{flex:1;min-width:0}
+
+.story{display:flex;gap:10px;padding:16px 0;border-bottom:1px solid var(--border);
+  scroll-margin-top:90px;border-radius:12px}
+.story.highlight{background:var(--surface-alt);outline:2px solid var(--accent);
+  outline-offset:-2px;padding-left:10px;padding-right:10px;margin-left:-10px;margin-right:-10px}
+.story.is-read.highlight .story-main,.story.is-read.highlight .story-actions{opacity:1}
+.story-main{flex:1;min-width:0}
+.share{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:36px;
+  padding:6px 14px;border:1px solid var(--wa);border-radius:999px;background:var(--wa-bg);
+  color:var(--wa);font-size:13px;font-weight:600;text-decoration:none}
+.share svg{width:16px;height:16px;flex:none}
+.share:hover,.share:focus-visible{background:var(--wa);color:var(--bg)}
+.share:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+.story.is-read .story-main,.story.is-read+.x{opacity:.55}
+.story.is-read .story-actions{opacity:.55}
+.story.is-read:focus-within .story-main,.story.is-read:focus-within .story-actions{opacity:1}
+.story .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.cat-pill{color:#fff;font-weight:600;font-size:11px;letter-spacing:.02em;border-radius:999px;padding:2.5px 9px;white-space:nowrap}
+.story .src{font-weight:600;color:var(--text)}
+.story time{font-family:var(--mono);font-size:11.5px}
+.score{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--text)}
+.story h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;margin:7px 0 5px}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.summary{margin:0;color:var(--dim);font-size:14px}
+.why{margin:7px 0 0;font-size:14px}
+.why-label{font-weight:600}
+.tags{margin:7px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-word}
+
+.story-actions{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.icon-btn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.mark-all:focus-visible,.show-all:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.bookmark .check{display:none}
+.bookmark[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bookmark[aria-pressed="true"] .bm-body{fill:var(--accent)}
+.bookmark[aria-pressed="true"] .check{display:block;stroke:var(--on-accent)}
+.read-btn .eye-off{display:none}
+.read-btn[aria-pressed="true"] .eye{display:none}
+.read-btn[aria-pressed="true"] .eye-off{display:block}
+
+.show-all{font:inherit;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--accent);
+  cursor:pointer;padding:12px 2px;min-height:36px}
+.empty{color:var(--dim);font-size:15px;padding:28px 0}
+[hidden]{display:none!important}
+
+/* Sources */
+.source-group{margin-top:22px}
+.source-group h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 8px;
+  display:flex;align-items:center;gap:8px}
+.source-group ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+@media(max-width:560px){.source-group ul{columns:1}}
+.source-group li{padding:5px 0;border-bottom:1px solid var(--border);font-size:14.5px;break-inside:avoid}
+
+footer{margin-top:44px;padding:20px 0 44px;border-top:1px solid var(--border);color:var(--dim);font-size:13px}
+footer p{margin:5px 0}
+</style></head><body>
+<header><div class="wrap header-in">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Daily Tech Briefing</span></div>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button type="button" class="tab" data-view="briefing" role="tab" aria-selected="true">Briefing</button>
+<button type="button" class="tab" data-view="saved" role="tab" aria-selected="false">Saved <span id="saved-count">(0)</span></button>
+<button type="button" class="tab" data-view="sources" role="tab" aria-selected="false">Sources</button>
+</nav>
+<span class="header-note">New briefing daily approx 7:30 AM</span>
+</div></header>
+<main class="wrap">
+<div id="view-briefing">
+<div class="exec">
+<div class="meta-line">Thursday, December 31, 2026 · 20 stories · <span id="unread-count">20 unread</span></div>
+<h1>AI-speed exploitation, rapid agent adoption, and accelerated crypto deadlines are compressing architecture remediation timelines.</h1>
+<ul><li>NSA and CISA urge action as NIST will disallow P-256 and Ed25519 for new signatures and key establishment after December 31, 2027; inventory dependencies, prioritize migration.</li><li>Citrix NetScaler CVE-2026-19490 yielded 94 sessions in eight seconds and Ubiquiti patched 10 UniFi OS flaws; patch edge authentication within hours and verify exposure.</li><li>AI-assisted HaloPSA abuse preceded Halo2Shell disclosure by 24 days, Zoho lost data via two employee accounts, and FBI investigates Gemini theft; constrain identities, anonymous APIs, repositories.</li><li>ByteDance&#x27;s critical MCP fix reached GitHub but not npm for nearly six months; as agent projects lead GitHub, verify deployed artifacts, provenance, and privacy boundaries.</li><li>Uber moved 750-petabyte Hadoop lake to Google Cloud through hybrid operations without halting production, while Nvidia-funded neoclouds face tumultuous 2027; design portability and capacity fallbacks.</li></ul>
+<div class="exec-foot"><span class="updated" id="updated-at" data-iso="2026-12-31T05:14:13.603Z">Updated Dec 31, 2026, 05:14 UTC</span><button type="button" class="mark-all" id="mark-all-read">Mark all read</button></div>
+</div>
+<div class="controls">
+<input id="q" class="search" type="search" placeholder="Search titles, summaries, sources, tags…" aria-label="Search stories">
+<div class="chips"><button type="button" class="chip chip-all" data-cat="all" aria-pressed="true">All <span class="count">20</span></button><button type="button" class="chip" data-cat="cloud" aria-pressed="false" style="background:#2563eb">Cloud <span class="count">1</span></button><button type="button" class="chip" data-cat="ai" aria-pressed="false" style="background:#7c3aed">AI <span class="count">3</span></button><button type="button" class="chip" data-cat="cyber" aria-pressed="false" style="background:#dc2626">Cybersecurity <span class="count">8</span></button><button type="button" class="chip" data-cat="software" aria-pressed="false" style="background:#0f766e">Software <span class="count">4</span></button><button type="button" class="chip" data-cat="agentic-sdlc" aria-pressed="false" style="background:#16a34a">Agentic SDLC <span class="count">2</span></button><button type="button" class="chip" data-cat="search" aria-pressed="false" style="background:#ea580c">Search Engines <span class="count">0</span></button><button type="button" class="chip" data-cat="data" aria-pressed="false" style="background:#4f46e5">Data Engineering <span class="count">2</span></button><button type="button" class="chip chip-hide" id="hide-read" aria-pressed="false">Hide read</button></div>
+</div>
+<div class="top-signals" id="top-signals"><h2>Top signals</h2><div class="signal"><span class="rank" style="color:#dc2626">1</span><article class="story" id="story-73f9b92b73e68cbf-top" data-url="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-30T15:18:58.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener noreferrer">Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</a></h3>
+<p class="summary">A mass exploitation campaign on December 24, 2026 scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, a now-patched authentication bypass vulnerability with a CVSS score of 9.3. The attack obtained 94 unauthorized sessions in 8 seconds, according to SOCRadar findings.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical authentication bypass in widely deployed access infrastructure requires urgent patch verification and session review.</p>
+<p class="tags">#citrix #netscaler #authentication-bypass #cve-2026-19490</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AHacker%20Exploits%20Critical%20Citrix%20NetScaler%20Flaw%20to%20Obtain%2094%20Unauthorized%20Sessions%20in%208%20Seconds%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-30%0AA%20mass%20exploitation%20campaign%20on%20December%2024%2C%202026%20scanned%209%2C337%20Citrix%20NetScaler%20endpoints%20in%2069%20countries%20for%20CVE-2026-19490%2C%20a%20now-patched%20authentication%20bypass%20vulnerability%20with%20a%20CVSS%20score%20of%209.3.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-73f9b92b73e68cbf" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">2</span><article class="story" id="story-b8cc921555201d40-top" data-url="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-31T02:17:50.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener noreferrer">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a></h3>
+<p class="summary">NIST has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff is eight years earlier than the plan set on October 27.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Widely used algorithms face an accelerated cutoff, forcing inventory, crypto-agility, and migration planning across services.</p>
+<p class="tags">#cryptography #nist #p-256 #ed25519</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ANSA%2C%20CISA%20Urge%20Immediate%20Action%20on%203%20Cryptographic%20Systems%20After%20AI%20Discoveries%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-31%0ANIST%20has%20deprecated%20P-256%20and%20Ed25519%20and%20will%20disallow%20their%20use%20for%20new%20digital%20signatures%20and%20new%20key%20establishment%20after%20December%2031%2C%202027.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-b8cc921555201d40" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#4f46e5">3</span><article class="story" id="story-6ecbedeb04e03da2-top" data-url="https://www.infoq.com/news/2026/12/uber-data-lake-migration/" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T17:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/uber-data-lake-migration/" target="_blank" rel="noopener noreferrer">Uber Migrates its Huge Data Lake to the Cloud Without Halting Production</a></h3>
+<p class="summary">Uber completed a three-year migration of its 750-petabyte, on-premises Hadoop-based data lake to Google Cloud Platform while maintaining uninterrupted production operations. Operating the data lake as a hybrid environment was a key factor in its success.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Offers a reference pattern for large hybrid data migrations without production interruption.</p>
+<p class="tags">#uber #data-lake #gcp #migration</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AUber%20Migrates%20its%20Huge%20Data%20Lake%20to%20the%20Cloud%20Without%20Halting%20Production%2A%0AInfoQ%20%C2%B7%202026-12-30%0AUber%20completed%20a%20three-year%20migration%20of%20its%20750-petabyte%2C%20on-premises%20Hadoop-based%20data%20lake%20to%20Google%20Cloud%20Platform%20while%20maintaining%20uninterrupted%20production%20operations.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-6ecbedeb04e03da2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#dc2626">4</span><article class="story" id="story-a860b945b547504b-top" data-url="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-31T01:14:13.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" target="_blank" rel="noopener noreferrer">AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</a></h3>
+<p class="summary">An AI-assisted operation abused HaloPSA&#x27;s anonymous ticket-creation functionality 24 days before Halo2Shell details became public. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator, and was observed on December 3, 2026.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Pre-disclosure AI-assisted exploitation compresses patch windows and exposes anonymous APIs as high-risk entry points.</p>
+<p class="tags">#halopsa #ai-assisted-attack #api #exploitation</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAI-Assisted%20Hackers%20Abused%20HaloPSA%20Ticket%20API%20Weeks%20Before%20Halo2Shell%20Disclosure%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-31%0AAn%20AI-assisted%20operation%20abused%20HaloPSA%27s%20anonymous%20ticket-creation%20functionality%2024%20days%20before%20Halo2Shell%20details%20became%20public.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-a860b945b547504b" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div><div class="signal"><span class="rank" style="color:#16a34a">5</span><article class="story" id="story-20f2524ab112a323-top" data-url="https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-30T20:16:11.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/" target="_blank" rel="noopener noreferrer">ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.</a></h3>
+<p class="summary">Nearly six months after ByteDance merged a security fix on GitHub for a critical AI agent flaw, the fix never reached npm. The issue concerns the latest versions of two MCP servers.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Unpublished fixes in agent tooling create supply-chain exposure even when upstream code appears patched.</p>
+<p class="tags">#bytedance #mcp #npm #supply-chain</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AByteDance%20patched%20a%20critical%20AI%20agent%20flaw%20six%20months%20ago.%20The%20fix%20never%20reached%20npm.%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-30%0ANearly%20six%20months%20after%20ByteDance%20merged%20a%20security%20fix%20on%20GitHub%20for%20a%20critical%20AI%20agent%20flaw%2C%20the%20fix%20never%20reached%20npm.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-20f2524ab112a323" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm." title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm." title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></div></div>
+<section class="cat" data-section="cloud" style="--cat:#2563eb"><h2>Cloud <span class="count">1 stories</span></h2><article class="story" id="story-e852aba12e478e63" data-url="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" data-cat="cloud">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#2563eb">Cloud</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-30T13:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">Nvidia funded an explosion of AI companies — now it might leave them hanging</a></h3>
+<p class="summary">Neoclouds buy Nvidia chips and rent compute to companies developing and running AI models, and are poised for a tumultuous 2027. Nvidia has invested in neoclouds including CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN.</p>
+<p class="why"><span class="why-label" style="color:#2563eb">Architect lens:</span> Neocloud stability can affect AI compute availability, pricing, and vendor-concentration risk.</p>
+<p class="tags">#nvidia #neoclouds #ai-compute #infrastructure</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cloud%0A%2ANvidia%20funded%20an%20explosion%20of%20AI%20companies%20%E2%80%94%20now%20it%20might%20leave%20them%20hanging%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-30%0ANeoclouds%20buy%20Nvidia%20chips%20and%20rent%20compute%20to%20companies%20developing%20and%20running%20AI%20models%2C%20and%20are%20poised%20for%20a%20tumultuous%202027.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-e852aba12e478e63" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Nvidia funded an explosion of AI companies — now it might leave them hanging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Nvidia funded an explosion of AI companies — now it might leave them hanging" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Nvidia funded an explosion of AI companies — now it might leave them hanging" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="ai" style="--cat:#7c3aed"><h2>AI <span class="count">3 stories</span></h2><article class="story" id="story-3e79bb78064e68ae" data-url="https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">WIRED · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-30T11:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/" target="_blank" rel="noopener noreferrer">AI Agents Are Destroying Online Privacy in Entirely New Ways</a></h3>
+<p class="summary">WIRED argues that asking AI agents to fix aspects of users&#x27; lives creates entirely new online-privacy risks beyond targeted advertising.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Agent access to personal context creates privacy, consent, and data-minimization requirements for consumer-facing architectures.</p>
+<p class="tags">#ai-agents #privacy #advertising</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AAI%20Agents%20Are%20Destroying%20Online%20Privacy%20in%20Entirely%20New%20Ways%2A%0AWIRED%20%C2%B7%20AI%20%C2%B7%202026-12-30%0AWIRED%20argues%20that%20asking%20AI%20agents%20to%20fix%20aspects%20of%20users%27%20lives%20creates%20entirely%20new%20online-privacy%20risks%20beyond%20targeted%20advertising.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-3e79bb78064e68ae" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: AI Agents Are Destroying Online Privacy in Entirely New Ways"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: AI Agents Are Destroying Online Privacy in Entirely New Ways" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: AI Agents Are Destroying Online Privacy in Entirely New Ways" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-f1267471eee5acd5" data-url="https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">ByteByteGo</span><span aria-hidden="true">·</span><time datetime="2026-12-30T16:31:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to" target="_blank" rel="noopener noreferrer">How DoorDash Uses a Transformer to Decide Which Stores We See First</a></h3>
+<p class="summary">DoorDash developed its first Transformer for homepage store ranking to decide which stores users see first.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Ranking-model design affects relevance, latency, experimentation, and ML platform choices in marketplaces.</p>
+<p class="tags">#doordash #transformer #ranking #recommendation</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AHow%20DoorDash%20Uses%20a%20Transformer%20to%20Decide%20Which%20Stores%20We%20See%20First%2A%0AByteByteGo%20%C2%B7%202026-12-30%0ADoorDash%20developed%20its%20first%20Transformer%20for%20homepage%20store%20ranking%20to%20decide%20which%20stores%20users%20see%20first.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-f1267471eee5acd5" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: How DoorDash Uses a Transformer to Decide Which Stores We See First"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: How DoorDash Uses a Transformer to Decide Which Stores We See First" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: How DoorDash Uses a Transformer to Decide Which Stores We See First" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-f8e6a43488fcb597" data-url="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" data-cat="ai">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#7c3aed">AI</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-30T11:00:48.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">2.0</span></div>
+<h3><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank" rel="noopener noreferrer">Google pulls yet another Pixel AI feature that it hyped at launch</a></h3>
+<p class="summary">Google is scrapping Camera Coach, a Pixel AI feature for taking better photos that debuted on the Pixel 10 last year. Google told Pixel users it will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st.</p>
+<p class="why"><span class="why-label" style="color:#7c3aed">Architect lens:</span> Shows consumer AI features can be withdrawn soon after launch, a caution for depending on vendor AI capabilities.</p>
+<p class="tags">#google #pixel #camera-coach #ai-features</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20AI%0A%2AGoogle%20pulls%20yet%20another%20Pixel%20AI%20feature%20that%20it%20hyped%20at%20launch%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-30%0AGoogle%20is%20scrapping%20Camera%20Coach%2C%20a%20Pixel%20AI%20feature%20for%20taking%20better%20photos%20that%20debuted%20on%20the%20Pixel%2010%20last%20year.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-f8e6a43488fcb597" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Google pulls yet another Pixel AI feature that it hyped at launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google pulls yet another Pixel AI feature that it hyped at launch" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google pulls yet another Pixel AI feature that it hyped at launch" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="cyber" style="--cat:#dc2626"><h2>Cybersecurity <span class="count">8 stories</span> <span class="count top-note">(3 in Top signals above)</span></h2><article class="story" id="story-73f9b92b73e68cbf" data-url="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-30T15:18:58.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener noreferrer">Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</a></h3>
+<p class="summary">A mass exploitation campaign on December 24, 2026 scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, a now-patched authentication bypass vulnerability with a CVSS score of 9.3. The attack obtained 94 unauthorized sessions in 8 seconds, according to SOCRadar findings.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical authentication bypass in widely deployed access infrastructure requires urgent patch verification and session review.</p>
+<p class="tags">#citrix #netscaler #authentication-bypass #cve-2026-19490</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AHacker%20Exploits%20Critical%20Citrix%20NetScaler%20Flaw%20to%20Obtain%2094%20Unauthorized%20Sessions%20in%208%20Seconds%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-30%0AA%20mass%20exploitation%20campaign%20on%20December%2024%2C%202026%20scanned%209%2C337%20Citrix%20NetScaler%20endpoints%20in%2069%20countries%20for%20CVE-2026-19490%2C%20a%20now-patched%20authentication%20bypass%20vulnerability%20with%20a%20CVSS%20score%20of%209.3.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-73f9b92b73e68cbf" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-b8cc921555201d40" data-url="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-31T02:17:50.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener noreferrer">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a></h3>
+<p class="summary">NIST has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff is eight years earlier than the plan set on October 27.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Widely used algorithms face an accelerated cutoff, forcing inventory, crypto-agility, and migration planning across services.</p>
+<p class="tags">#cryptography #nist #p-256 #ed25519</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ANSA%2C%20CISA%20Urge%20Immediate%20Action%20on%203%20Cryptographic%20Systems%20After%20AI%20Discoveries%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-31%0ANIST%20has%20deprecated%20P-256%20and%20Ed25519%20and%20will%20disallow%20their%20use%20for%20new%20digital%20signatures%20and%20new%20key%20establishment%20after%20December%2031%2C%202027.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-b8cc921555201d40" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-a860b945b547504b" data-url="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" data-cat="cyber" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-31T01:14:13.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" target="_blank" rel="noopener noreferrer">AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</a></h3>
+<p class="summary">An AI-assisted operation abused HaloPSA&#x27;s anonymous ticket-creation functionality 24 days before Halo2Shell details became public. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator, and was observed on December 3, 2026.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Pre-disclosure AI-assisted exploitation compresses patch windows and exposes anonymous APIs as high-risk entry points.</p>
+<p class="tags">#halopsa #ai-assisted-attack #api #exploitation</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AAI-Assisted%20Hackers%20Abused%20HaloPSA%20Ticket%20API%20Weeks%20Before%20Halo2Shell%20Disclosure%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-31%0AAn%20AI-assisted%20operation%20abused%20HaloPSA%27s%20anonymous%20ticket-creation%20functionality%2024%20days%20before%20Halo2Shell%20details%20became%20public.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-a860b945b547504b" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-8e8ecf9f24762a7c" data-url="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-30T14:28:47.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">Google’s Gemini AI code breach is being investigated by the FBI</a></h3>
+<p class="summary">The FBI is reportedly investigating a cyberattack on Google that enabled hackers to steal code from two recently released Gemini AI models. Citing a person familiar with the matter, the Financial Times reports Google is working with the agency to resolve the incident.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Model-code theft highlights the need to protect AI IP, build systems, and incident response as core architecture concerns.</p>
+<p class="tags">#google #gemini #breach #ai-security</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AGoogle%E2%80%99s%20Gemini%20AI%20code%20breach%20is%20being%20investigated%20by%20the%20FBI%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-30%0AThe%20FBI%20is%20reportedly%20investigating%20a%20cyberattack%20on%20Google%20that%20enabled%20hackers%20to%20steal%20code%20from%20two%20recently%20released%20Gemini%20AI%20models.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-8e8ecf9f24762a7c" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Google’s Gemini AI code breach is being investigated by the FBI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Google’s Gemini AI code breach is being investigated by the FBI" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Google’s Gemini AI code breach is being investigated by the FBI" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-979a8ba501689423" data-url="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-30T15:07:26.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener noreferrer">Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls</a></h3>
+<p class="summary">UniFi released security updates addressing 10 security flaws in UniFi OS, including critical bugs that could expose sensitive information and bypass authentication. The listed flaws include CVE-2026-162355, with a CVSS score of 9.6, involving external control of a file name or path.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Critical flaws in routers, gateways, and firewalls create immediate network edge patching and exposure risk.</p>
+<p class="tags">#ubiquiti #unifi #authentication-bypass #patching</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AUbiquiti%20Patches%20Critical%20Authentication%20Bypass%20Flaw%20in%20UniFi%20Routers%2C%20Gateways%2C%20and%20Firewalls%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-30%0AUniFi%20released%20security%20updates%20addressing%2010%20security%20flaws%20in%20UniFi%20OS%2C%20including%20critical%20bugs%20that%20could%20expose%20sensitive%20information%20and%20bypass%20authentication.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-979a8ba501689423" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-7007b909e19b7fb0" data-url="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">CISA Advisories</span><span aria-hidden="true">·</span><time datetime="2026-12-30T12:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a></h3>
+<p class="summary">CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Actively exploited flaws require immediate exposure checks and prioritized patching across the estate.</p>
+<p class="tags">#cisa #kev #vulnerabilities #patching</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2ACISA%20Adds%20Eight%20Known%20Exploited%20Vulnerabilities%20to%20Catalog%2A%0ACISA%20Advisories%20%C2%B7%202026-12-30%0ACISA%20has%20added%20eight%20new%20vulnerabilities%20to%20its%20Known%20Exploited%20Vulnerabilities%20Catalog%20based%20on%20evidence%20of%20active%20exploitation.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-7007b909e19b7fb0" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: CISA Adds Eight Known Exploited Vulnerabilities to Catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: CISA Adds Eight Known Exploited Vulnerabilities to Catalog" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: CISA Adds Eight Known Exploited Vulnerabilities to Catalog" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-0bdecbc1964cd579" data-url="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Hacker News</span><span aria-hidden="true">·</span><time datetime="2026-12-31T01:18:44.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" target="_blank" rel="noopener noreferrer">Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</a></h3>
+<p class="summary">Attackers took over the work accounts of two Zoho employees through social engineering and used one account to copy information from the system holding customer records.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Social-engineering compromise of employee accounts shows identity controls and customer-data access need stronger segmentation.</p>
+<p class="tags">#zoho #social-engineering #customer-data #breach</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AZoho%20Confirms%20Hackers%20Stole%20Customer%20Data%20After%20Compromising%20Two%20Employee%20Accounts%2A%0AThe%20Hacker%20News%20%C2%B7%202026-12-31%0AAttackers%20took%20over%20the%20work%20accounts%20of%20two%20Zoho%20employees%20through%20social%20engineering%20and%20used%20one%20account%20to%20copy%20information%20from%20the%20system%20holding%20customer%20records.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-0bdecbc1964cd579" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-cc408cfaa27b73bb" data-url="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic" data-cat="cyber">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#dc2626">Cybersecurity</span><span class="src">The Verge · AI</span><span aria-hidden="true">·</span><time datetime="2026-12-30T12:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic" target="_blank" rel="noopener noreferrer">The year AI hacked it all</a></h3>
+<p class="summary">The Verge describes 2026 as a year of AI security disasters, with AI cybersecurity incidents starting in April and a new headline or disclosure every month, if not every week.</p>
+<p class="why"><span class="why-label" style="color:#dc2626">Architect lens:</span> Recurring AI security incidents suggest threat models and controls must evolve beyond conventional application security.</p>
+<p class="tags">#ai-security #2026-review #incidents</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Cybersecurity%0A%2AThe%20year%20AI%20hacked%20it%20all%2A%0AThe%20Verge%20%C2%B7%20AI%20%C2%B7%202026-12-30%0AThe%20Verge%20describes%202026%20as%20a%20year%20of%20AI%20security%20disasters%2C%20with%20AI%20cybersecurity%20incidents%20starting%20in%20April%20and%20a%20new%20headline%20or%20disclosure%20every%20month%2C%20if%20not%20every%20week.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-cc408cfaa27b73bb" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: The year AI hacked it all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: The year AI hacked it all" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: The year AI hacked it all" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><button type="button" class="show-all" data-section="cyber" aria-expanded="false">Show all 5 Cybersecurity stories</button></section><section class="cat" data-section="software" style="--cat:#0f766e"><h2>Software <span class="count">4 stories</span></h2><article class="story" id="story-334db843b2efa3f3" data-url="https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T07:52:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/" target="_blank" rel="noopener noreferrer">Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup</a></h3>
+<p class="summary">Parcel 3 alpha, released in November 2026, rewrites the bundler in Rust as a single native binary without Node.js and reports much faster cold builds and lower memory use than Parcel 2. It supports native plugins and a QuickJS runtime for JavaScript plugins.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> A Rust-native bundler without Node.js could materially change frontend build performance, plugins, and toolchain choices.</p>
+<p class="tags">#parcel #rust #bundler #build-tools</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AParcel%203%20Alpha%3A%20Full%20Rust%20Rewrite%2C%20Native%20Plugins%2C%20and%20100x%20Cold%20Build%20Speedup%2A%0AInfoQ%20%C2%B7%202026-12-30%0AParcel%203%20alpha%2C%20released%20in%20November%202026%2C%20rewrites%20the%20bundler%20in%20Rust%20as%20a%20single%20native%20binary%20without%20Node.js%20and%20reports%20much%20faster%20cold%20builds%20and%20lower%20memory%20use%20than%20Parcel%202.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-334db843b2efa3f3" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-2a5a445c4c54d57e" data-url="https://thenewstack.io/telegram-tinyasr-apache-license/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-30T17:18:12.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">5.0</span></div>
+<h3><a href="https://thenewstack.io/telegram-tinyasr-apache-license/" target="_blank" rel="noopener noreferrer">A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license.</a></h3>
+<p class="summary">In early December, developer Kamoliddin Ashurov, who is building an AI desktop assistant called Momiq, offered Telegram a cut of his revenue to use its speech recognition library. Three weeks later, Telegram changed the license.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> License changes after commercial use can create dependency, cost, and compliance risk for products built on third-party libraries.</p>
+<p class="tags">#telegram #licensing #speech-recognition #open-source</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AA%20developer%20offered%20Telegram%20a%20cut%20of%20his%20revenue%20to%20use%20its%20AI.%20Three%20weeks%20later%2C%20Telegram%20changed%20the%20license.%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-30%0AIn%20early%20December%2C%20developer%20Kamoliddin%20Ashurov%2C%20who%20is%20building%20an%20AI%20desktop%20assistant%20called%20Momiq%2C%20offered%20Telegram%20a%20cut%20of%20his%20revenue%20to%20use%20its%20speech%20recognition%20library.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-2a5a445c4c54d57e" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license." title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license." title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-c2e9c43f1980ef10" data-url="https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T14:49:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">4.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/" target="_blank" rel="noopener noreferrer">Agoda Simplifies Complex Filter State Management with RSQL in URLs</a></h3>
+<p class="summary">Agoda adopted RSQL-based URL state management in its internal Supply CRM to make complex filtered views shareable and bookmarkable. The frontend and backend independently parse a common filter expression, while application-controlled mappings and SQL parameter binding protect dynamic query execution.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Shareable filter state is a reusable pattern, but impact is mainly application-level UX and query safety.</p>
+<p class="tags">#agoda #rsql #url-state #crm</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AAgoda%20Simplifies%20Complex%20Filter%20State%20Management%20with%20RSQL%20in%20URLs%2A%0AInfoQ%20%C2%B7%202026-12-30%0AAgoda%20adopted%20RSQL-based%20URL%20state%20management%20in%20its%20internal%20Supply%20CRM%20to%20make%20complex%20filtered%20views%20shareable%20and%20bookmarkable.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-c2e9c43f1980ef10" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Agoda Simplifies Complex Filter State Management with RSQL in URLs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Agoda Simplifies Complex Filter State Management with RSQL in URLs" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Agoda Simplifies Complex Filter State Management with RSQL in URLs" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-580866f94c1af3f6" data-url="https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/" data-cat="software">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#0f766e">Software</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T09:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">3.0</span></div>
+<h3><a href="https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/" target="_blank" rel="noopener noreferrer">Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races</a></h3>
+<p class="summary">An InfoQ article examines managing asynchronous state updates involving shared network requests and late responses in Swift. It explores why actor isolation and Sendable alone cannot guarantee correct UI state.</p>
+<p class="why"><span class="why-label" style="color:#0f766e">Architect lens:</span> Highlights concurrency correctness gaps beyond actor isolation that can affect asynchronous UI architecture.</p>
+<p class="tags">#swift #actors #concurrency #cancellation</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Software%0A%2AArticle%3A%20When%20Swift%20Actors%20Are%20Not%20Enough%3A%20Preventing%20Stale%20Results%20and%20Cancellation%20Races%2A%0AInfoQ%20%C2%B7%202026-12-30%0AAn%20InfoQ%20article%20examines%20managing%20asynchronous%20state%20updates%20involving%20shared%20network%20requests%20and%20late%20responses%20in%20Swift.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-580866f94c1af3f6" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="agentic-sdlc" style="--cat:#16a34a"><h2>Agentic SDLC <span class="count">2 stories</span> <span class="count top-note">(1 in Top signals above)</span></h2><article class="story" id="story-20f2524ab112a323" data-url="https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/" data-cat="agentic-sdlc" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-30T20:16:11.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">8.0</span></div>
+<h3><a href="https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/" target="_blank" rel="noopener noreferrer">ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.</a></h3>
+<p class="summary">Nearly six months after ByteDance merged a security fix on GitHub for a critical AI agent flaw, the fix never reached npm. The issue concerns the latest versions of two MCP servers.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Unpublished fixes in agent tooling create supply-chain exposure even when upstream code appears patched.</p>
+<p class="tags">#bytedance #mcp #npm #supply-chain</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2AByteDance%20patched%20a%20critical%20AI%20agent%20flaw%20six%20months%20ago.%20The%20fix%20never%20reached%20npm.%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-30%0ANearly%20six%20months%20after%20ByteDance%20merged%20a%20security%20fix%20on%20GitHub%20for%20a%20critical%20AI%20agent%20flaw%2C%20the%20fix%20never%20reached%20npm.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-20f2524ab112a323" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm." title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm." title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-9f43fc94c2804772" data-url="https://thenewstack.io/github-stars-ai-agents/" data-cat="agentic-sdlc">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span><span class="src">The New Stack</span><span aria-hidden="true">·</span><time datetime="2026-12-31T00:16:29.000Z">Dec 31, 2026</time><span class="score" title="Architectural relevance">7.0</span></div>
+<h3><a href="https://thenewstack.io/github-stars-ai-agents/" target="_blank" rel="noopener noreferrer">244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents</a></h3>
+<p class="summary">The New Stack reports that GitHub&#x27;s 10 hottest projects of 2026 are all about AI agents, with the headline citing 244,000 stars and just 28 commits. It describes 2026 as a momentous year for open source software as AI agents rose in prominence.</p>
+<p class="why"><span class="why-label" style="color:#16a34a">Architect lens:</span> Signals agent tooling is reshaping open-source adoption and potentially software delivery workflows.</p>
+<p class="tags">#github #open-source #ai-agents</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Agentic%20SDLC%0A%2A244%2C000%20stars%2C%20just%2028%20commits%3A%20GitHub%E2%80%99s%2010%20hottest%20projects%20of%202026%20are%20all%20about%20AI%20agents%2A%0AThe%20New%20Stack%20%C2%B7%202026-12-31%0AThe%20New%20Stack%20reports%20that%20GitHub%27s%2010%20hottest%20projects%20of%202026%20are%20all%20about%20AI%20agents%2C%20with%20the%20headline%20citing%20244%2C000%20stars%20and%20just%2028%20commits.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-9f43fc94c2804772" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: 244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: 244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: 244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section><section class="cat" data-section="data" style="--cat:#4f46e5"><h2>Data Engineering <span class="count">2 stories</span> <span class="count top-note">(1 in Top signals above)</span></h2><article class="story" id="story-6ecbedeb04e03da2" data-url="https://www.infoq.com/news/2026/12/uber-data-lake-migration/" data-cat="data" data-top="1">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T17:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">9.0</span></div>
+<h3><a href="https://www.infoq.com/news/2026/12/uber-data-lake-migration/" target="_blank" rel="noopener noreferrer">Uber Migrates its Huge Data Lake to the Cloud Without Halting Production</a></h3>
+<p class="summary">Uber completed a three-year migration of its 750-petabyte, on-premises Hadoop-based data lake to Google Cloud Platform while maintaining uninterrupted production operations. Operating the data lake as a hybrid environment was a key factor in its success.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Offers a reference pattern for large hybrid data migrations without production interruption.</p>
+<p class="tags">#uber #data-lake #gcp #migration</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2AUber%20Migrates%20its%20Huge%20Data%20Lake%20to%20the%20Cloud%20Without%20Halting%20Production%2A%0AInfoQ%20%C2%B7%202026-12-30%0AUber%20completed%20a%20three-year%20migration%20of%20its%20750-petabyte%2C%20on-premises%20Hadoop-based%20data%20lake%20to%20Google%20Cloud%20Platform%20while%20maintaining%20uninterrupted%20production%20operations.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-6ecbedeb04e03da2" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Uber Migrates its Huge Data Lake to the Cloud Without Halting Production" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article><article class="story" id="story-b9240e45a332ca93" data-url="https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/" data-cat="data">
+<div class="story-main">
+<div class="meta"><span class="cat-pill" style="background:#4f46e5">Data Engineering</span><span class="src">InfoQ</span><span aria-hidden="true">·</span><time datetime="2026-12-30T11:00:00.000Z">Dec 30, 2026</time><span class="score" title="Architectural relevance">6.0</span></div>
+<h3><a href="https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/" target="_blank" rel="noopener noreferrer">Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution</a></h3>
+<p class="summary">Giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering.</p>
+<p class="why"><span class="why-label" style="color:#4f46e5">Architect lens:</span> Streamhouse trade-offs may influence streaming, lakehouse, and state-management architecture decisions.</p>
+<p class="tags">#apache-fluss #streamhouse #streaming #lakehouse</p>
+<a class="share" href="https://wa.me/?text=Tech%20Track%20%E2%80%94%20Data%20Engineering%0A%2APresentation%3A%20The%20Rise%20of%20the%20Streamhouse%3A%20Idea%2C%20Trade-Offs%2C%20and%20Evolution%2A%0AInfoQ%20%C2%B7%202026-12-30%0AGiannis%20Polyzos%20and%20Anton%20Borisov%20explore%20Apache%20Fluss%2C%20an%20open-source%20streaming%20storage%20engine%20designed%20for%20the%20Streamhouse%20architecture.%0Ahttps%3A%2F%2Fkutib.github.io%2Ftech-track%2Farchive%2F2026-12-31.html%23story-b9240e45a332ca93" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp: Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Share on WhatsApp</a>
+</div>
+<div class="story-actions">
+<button type="button" class="icon-btn bookmark" aria-pressed="false" aria-label="Save for later: Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution" title="Keep / save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg></button>
+<button type="button" class="icon-btn read-btn" aria-pressed="false" aria-label="Mark as read: Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution" title="Mark as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g><g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></button>
+</div>
+</article></section>
+<p class="empty" id="empty-state" hidden>No stories match your search or filters. Try clearing the search or choosing another category.</p>
+</div>
+<div id="view-saved" class="view" hidden>
+<h2>Saved for deeper reading</h2>
+<div id="saved-list"></div>
+<p class="empty" id="saved-empty">Nothing bookmarked yet. Tap the bookmark on any story and it will wait for you here, across days.</p>
+</div>
+<div id="view-sources" class="view" hidden>
+<h2>Trusted sources</h2>
+<div class="source-group"><h3><span class="cat-pill" style="background:#2563eb">Cloud</span></h3><ul><li>AWS News Blog</li><li>Google Cloud Blog</li><li>Microsoft Azure Blog</li><li>Cloudflare Blog</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#7c3aed">AI</span></h3><ul><li>OpenAI</li><li>Google AI Blog</li><li>MIT Technology Review</li><li>The Verge · AI</li><li>WIRED · AI</li><li>Google Research</li><li>Anthropic</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#dc2626">Cybersecurity</span></h3><ul><li>Krebs on Security</li><li>The Hacker News</li><li>CISA Advisories</li><li>Dark Reading</li><li>Google Security Blog</li><li>BleepingComputer</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#0f766e">Software</span></h3><ul><li>InfoQ</li><li>The New Stack</li><li>Ars Technica · Biz &amp; IT</li><li>The Register · Software</li><li>Martin Fowler</li><li>Meta Engineering</li><li>Netflix TechBlog</li><li>ByteByteGo</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#16a34a">Agentic SDLC</span></h3><ul><li>GitHub Blog</li><li>InfoWorld</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#ea580c">Search Engines</span></h3><ul><li>Google Search Central</li><li>Bing Blogs</li><li>Elastic Blog</li><li>Search Engine Land</li></ul></div><div class="source-group"><h3><span class="cat-pill" style="background:#4f46e5">Data Engineering</span></h3><ul><li>Databricks</li><li>dbt Labs Blog</li><li>Snowflake</li></ul></div>
+</div>
+<footer>
+<p>Crawled daily approx 7:30 AM from 34 trusted sources. Scores are architectural relevance, 1–10. Summaries are editorial notes and link to the original reporting — check the source before acting.</p>
+<p>Saved and read marks are stored in this browser only (localStorage) and don’t sync with Muse or across devices.</p>
+</footer>
+</main>
+<script type="application/json" id="stories-data">[{"title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds", "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html", "source": "The Hacker News", "category": "cyber", "summary": "A mass exploitation campaign on December 24, 2026 scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, a now-patched authentication bypass vulnerability with a CVSS score of 9.3. The attack obtained 94 unauthorized sessions in 8 seconds, according to SOCRadar findings.", "why": "Critical authentication bypass in widely deployed access infrastructure requires urgent patch verification and session review.", "tags": ["citrix", "netscaler", "authentication-bypass", "cve-2026-19490"], "score": 9, "publishedAt": "2026-12-30T15:18:58.000Z", "editionDate": "2026-12-31"}, {"title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries", "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html", "source": "The Hacker News", "category": "cyber", "summary": "NIST has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff is eight years earlier than the plan set on October 27.", "why": "Widely used algorithms face an accelerated cutoff, forcing inventory, crypto-agility, and migration planning across services.", "tags": ["cryptography", "nist", "p-256", "ed25519"], "score": 9, "publishedAt": "2026-12-31T02:17:50.000Z", "editionDate": "2026-12-31"}, {"title": "Uber Migrates its Huge Data Lake to the Cloud Without Halting Production", "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/", "source": "InfoQ", "category": "data", "summary": "Uber completed a three-year migration of its 750-petabyte, on-premises Hadoop-based data lake to Google Cloud Platform while maintaining uninterrupted production operations. Operating the data lake as a hybrid environment was a key factor in its success.", "why": "Offers a reference pattern for large hybrid data migrations without production interruption.", "tags": ["uber", "data-lake", "gcp", "migration"], "score": 9, "publishedAt": "2026-12-30T17:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure", "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html", "source": "The Hacker News", "category": "cyber", "summary": "An AI-assisted operation abused HaloPSA's anonymous ticket-creation functionality 24 days before Halo2Shell details became public. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator, and was observed on December 3, 2026.", "why": "Pre-disclosure AI-assisted exploitation compresses patch windows and exposes anonymous APIs as high-risk entry points.", "tags": ["halopsa", "ai-assisted-attack", "api", "exploitation"], "score": 8, "publishedAt": "2026-12-31T01:14:13.000Z", "editionDate": "2026-12-31"}, {"title": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.", "url": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "Nearly six months after ByteDance merged a security fix on GitHub for a critical AI agent flaw, the fix never reached npm. The issue concerns the latest versions of two MCP servers.", "why": "Unpublished fixes in agent tooling create supply-chain exposure even when upstream code appears patched.", "tags": ["bytedance", "mcp", "npm", "supply-chain"], "score": 8, "publishedAt": "2026-12-30T20:16:11.000Z", "editionDate": "2026-12-31"}, {"title": "Google’s Gemini AI code breach is being investigated by the FBI", "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi", "source": "The Verge · AI", "category": "cyber", "summary": "The FBI is reportedly investigating a cyberattack on Google that enabled hackers to steal code from two recently released Gemini AI models. Citing a person familiar with the matter, the Financial Times reports Google is working with the agency to resolve the incident.", "why": "Model-code theft highlights the need to protect AI IP, build systems, and incident response as core architecture concerns.", "tags": ["google", "gemini", "breach", "ai-security"], "score": 8, "publishedAt": "2026-12-30T14:28:47.000Z", "editionDate": "2026-12-31"}, {"title": "Nvidia funded an explosion of AI companies — now it might leave them hanging", "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing", "source": "The Verge · AI", "category": "cloud", "summary": "Neoclouds buy Nvidia chips and rent compute to companies developing and running AI models, and are poised for a tumultuous 2027. Nvidia has invested in neoclouds including CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN.", "why": "Neocloud stability can affect AI compute availability, pricing, and vendor-concentration risk.", "tags": ["nvidia", "neoclouds", "ai-compute", "infrastructure"], "score": 8, "publishedAt": "2026-12-30T13:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls", "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html", "source": "The Hacker News", "category": "cyber", "summary": "UniFi released security updates addressing 10 security flaws in UniFi OS, including critical bugs that could expose sensitive information and bypass authentication. The listed flaws include CVE-2026-162355, with a CVSS score of 9.6, involving external control of a file name or path.", "why": "Critical flaws in routers, gateways, and firewalls create immediate network edge patching and exposure risk.", "tags": ["ubiquiti", "unifi", "authentication-bypass", "patching"], "score": 8, "publishedAt": "2026-12-30T15:07:26.000Z", "editionDate": "2026-12-31"}, {"title": "244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents", "url": "https://thenewstack.io/github-stars-ai-agents/", "source": "The New Stack", "category": "agentic-sdlc", "summary": "The New Stack reports that GitHub's 10 hottest projects of 2026 are all about AI agents, with the headline citing 244,000 stars and just 28 commits. It describes 2026 as a momentous year for open source software as AI agents rose in prominence.", "why": "Signals agent tooling is reshaping open-source adoption and potentially software delivery workflows.", "tags": ["github", "open-source", "ai-agents"], "score": 7, "publishedAt": "2026-12-31T00:16:29.000Z", "editionDate": "2026-12-31"}, {"title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog", "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog", "source": "CISA Advisories", "category": "cyber", "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation.", "why": "Actively exploited flaws require immediate exposure checks and prioritized patching across the estate.", "tags": ["cisa", "kev", "vulnerabilities", "patching"], "score": 7, "publishedAt": "2026-12-30T12:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts", "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html", "source": "The Hacker News", "category": "cyber", "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one account to copy information from the system holding customer records.", "why": "Social-engineering compromise of employee accounts shows identity controls and customer-data access need stronger segmentation.", "tags": ["zoho", "social-engineering", "customer-data", "breach"], "score": 7, "publishedAt": "2026-12-31T01:18:44.000Z", "editionDate": "2026-12-31"}, {"title": "AI Agents Are Destroying Online Privacy in Entirely New Ways", "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/", "source": "WIRED · AI", "category": "ai", "summary": "WIRED argues that asking AI agents to fix aspects of users' lives creates entirely new online-privacy risks beyond targeted advertising.", "why": "Agent access to personal context creates privacy, consent, and data-minimization requirements for consumer-facing architectures.", "tags": ["ai-agents", "privacy", "advertising"], "score": 6, "publishedAt": "2026-12-30T11:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup", "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/", "source": "InfoQ", "category": "software", "summary": "Parcel 3 alpha, released in November 2026, rewrites the bundler in Rust as a single native binary without Node.js and reports much faster cold builds and lower memory use than Parcel 2. It supports native plugins and a QuickJS runtime for JavaScript plugins.", "why": "A Rust-native bundler without Node.js could materially change frontend build performance, plugins, and toolchain choices.", "tags": ["parcel", "rust", "bundler", "build-tools"], "score": 6, "publishedAt": "2026-12-30T07:52:00.000Z", "editionDate": "2026-12-31"}, {"title": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution", "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/", "source": "InfoQ", "category": "data", "summary": "Giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering.", "why": "Streamhouse trade-offs may influence streaming, lakehouse, and state-management architecture decisions.", "tags": ["apache-fluss", "streamhouse", "streaming", "lakehouse"], "score": 6, "publishedAt": "2026-12-30T11:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "The year AI hacked it all", "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic", "source": "The Verge · AI", "category": "cyber", "summary": "The Verge describes 2026 as a year of AI security disasters, with AI cybersecurity incidents starting in April and a new headline or disclosure every month, if not every week.", "why": "Recurring AI security incidents suggest threat models and controls must evolve beyond conventional application security.", "tags": ["ai-security", "2026-review", "incidents"], "score": 6, "publishedAt": "2026-12-30T12:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license.", "url": "https://thenewstack.io/telegram-tinyasr-apache-license/", "source": "The New Stack", "category": "software", "summary": "In early December, developer Kamoliddin Ashurov, who is building an AI desktop assistant called Momiq, offered Telegram a cut of his revenue to use its speech recognition library. Three weeks later, Telegram changed the license.", "why": "License changes after commercial use can create dependency, cost, and compliance risk for products built on third-party libraries.", "tags": ["telegram", "licensing", "speech-recognition", "open-source"], "score": 5, "publishedAt": "2026-12-30T17:18:12.000Z", "editionDate": "2026-12-31"}, {"title": "How DoorDash Uses a Transformer to Decide Which Stores We See First", "url": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to", "source": "ByteByteGo", "category": "ai", "summary": "DoorDash developed its first Transformer for homepage store ranking to decide which stores users see first.", "why": "Ranking-model design affects relevance, latency, experimentation, and ML platform choices in marketplaces.", "tags": ["doordash", "transformer", "ranking", "recommendation"], "score": 5, "publishedAt": "2026-12-30T16:31:00.000Z", "editionDate": "2026-12-31"}, {"title": "Agoda Simplifies Complex Filter State Management with RSQL in URLs", "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/", "source": "InfoQ", "category": "software", "summary": "Agoda adopted RSQL-based URL state management in its internal Supply CRM to make complex filtered views shareable and bookmarkable. The frontend and backend independently parse a common filter expression, while application-controlled mappings and SQL parameter binding protect dynamic query execution.", "why": "Shareable filter state is a reusable pattern, but impact is mainly application-level UX and query safety.", "tags": ["agoda", "rsql", "url-state", "crm"], "score": 4, "publishedAt": "2026-12-30T14:49:00.000Z", "editionDate": "2026-12-31"}, {"title": "Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races", "url": "https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/", "source": "InfoQ", "category": "software", "summary": "An InfoQ article examines managing asynchronous state updates involving shared network requests and late responses in Swift. It explores why actor isolation and Sendable alone cannot guarantee correct UI state.", "why": "Highlights concurrency correctness gaps beyond actor isolation that can affect asynchronous UI architecture.", "tags": ["swift", "actors", "concurrency", "cancellation"], "score": 3, "publishedAt": "2026-12-30T09:00:00.000Z", "editionDate": "2026-12-31"}, {"title": "Google pulls yet another Pixel AI feature that it hyped at launch", "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature", "source": "The Verge · AI", "category": "ai", "summary": "Google is scrapping Camera Coach, a Pixel AI feature for taking better photos that debuted on the Pixel 10 last year. Google told Pixel users it will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st.", "why": "Shows consumer AI features can be withdrawn soon after launch, a caution for depending on vendor AI capabilities.", "tags": ["google", "pixel", "camera-coach", "ai-features"], "score": 2, "publishedAt": "2026-12-30T11:00:48.000Z", "editionDate": "2026-12-31"}]</script>
+<script>
+(function(){
+"use strict";
+var KEY="tech-track-state-v1";
+var BASE_URL="https://kutib.github.io/tech-track/";
+var PAGE_DATE="2026-12-31";
+var stories=[];
+try{stories=JSON.parse(document.getElementById("stories-data").textContent)||[];}catch(e){stories=[];}
+var byUrl={};
+stories.forEach(function(s){byUrl[s.url]=s;});
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return{saved:p.saved||{},read:p.read||{}};}
+  }catch(e){}
+  return{saved:{},read:{}};
+}
+var state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(v){
+  return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+    return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?String(u):"#";}
+var CAT_LABEL={cloud:"Cloud",ai:"AI",cyber:"Cybersecurity",software:"Software",
+  "agentic-sdlc":"Agentic SDLC",search:"Search Engines",data:"Data Engineering"};
+var CAT_COLOR={cloud:"#2563eb",ai:"#7c3aed",cyber:"#dc2626",software:"#0f766e",
+  "agentic-sdlc":"#16a34a",search:"#ea580c",data:"#4f46e5"};
+
+var BM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path class="bm-body" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'+
+  '<path class="check" d="M9.5 9.5l2 2 3.5-3.5"/></svg>';
+var EYE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<g class="eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'+
+  '<circle cx="12" cy="12" r="3"/></g>'+
+  '<g class="eye-off"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.3M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.3"/>'+
+  '<path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg>';
+
+var WA_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+function storyId(url){
+  var h=0xcbf29ce484222325n;
+  var bytes=new TextEncoder().encode(String(url||""));
+  for(var i=0;i<bytes.length;i++){h^=BigInt(bytes[i]);h=(h*0x100000001b3n)&0xffffffffffffffffn;}
+  return h.toString(16).padStart(16,"0");
+}
+function shareSummary(text){
+  var clean=String(text||"").replace(/\s+/g," ").trim();
+  var sentences=clean.split(/(?<=[.!?])\s+/);
+  var s=sentences[0]||clean;
+  if(s.length<90&&sentences.length>1)s=s+" "+sentences[1];
+  if(s.length>240)s=s.slice(0,240).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…";
+  return s;
+}
+function shareUrl(s){
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var edition=s.editionDate||(byUrl[s.url]?PAGE_DATE:null);
+  var deep=edition
+    ?BASE_URL+"archive/"+edition+".html#story-"+storyId(s.url)
+    :BASE_URL+"#story-"+storyId(s.url);
+  var date=String(s.publishedAt||"").slice(0,10)||edition||PAGE_DATE;
+  var text="Tech Track — "+label+"\n*"+(s.title||"")+"*\n"+
+    (s.source||"")+" · "+date+"\n"+shareSummary(s.summary)+"\n"+deep;
+  return "https://wa.me/?text="+encodeURIComponent(text);
+}
+function fmtScore(s){
+  var n=Number(s);return isFinite(n)?n.toFixed(1):String(s==null?"":s);
+}
+function relDate(iso){
+  if(!iso)return"date n/a";
+  var d=new Date(iso);if(isNaN(d))return"date n/a";
+  var now=new Date();
+  var days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-
+    new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+  if(days<=0)return"today";
+  if(days===1)return"yesterday";
+  if(days<30)return days+"d ago";
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+}
+function storyRow(s){
+  var color=CAT_COLOR[s.category]||"#5b6472";
+  var label=CAT_LABEL[s.category]||s.category||"";
+  var tags=(s.tags||[]).map(function(t){return"#"+String(t).replace(/\s+/g,"-");}).join(" ");
+  return '<article class="story" id="story-'+storyId(s.url)+'-saved" data-url="'+esc(s.url)+'" data-cat="'+esc(s.category)+'">'+
+    '<div class="story-main">'+
+    '<div class="meta"><span class="cat-pill" style="background:'+color+'">'+esc(label)+'</span>'+
+    '<span class="src">'+esc(s.source)+'</span><span aria-hidden="true">·</span>'+
+    '<time datetime="'+esc(s.publishedAt||"")+'">'+esc(relDate(s.publishedAt))+'</time>'+
+    '<span class="score" title="Architectural relevance">'+esc(fmtScore(s.score))+'</span></div>'+
+    '<h3><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h3>'+
+    '<p class="summary">'+esc(s.summary)+'</p>'+
+    (s.why?'<p class="why"><span class="why-label" style="color:'+color+'">Architect lens:</span> '+esc(s.why)+'</p>':"")+
+    (tags?'<p class="tags">'+esc(tags)+'</p>':"")+
+    '<a class="share" href="'+esc(shareUrl(s))+'" target="_blank" rel="noopener noreferrer" '+
+    'aria-label="Share on WhatsApp: '+esc(s.title)+'">'+WA_SVG+'Share on WhatsApp</a>'+
+    '</div>'+
+    '<div class="story-actions">'+
+    '<button type="button" class="icon-btn bookmark" aria-pressed="false">'+BM_SVG+'</button>'+
+    '<button type="button" class="icon-btn read-btn" aria-pressed="false">'+EYE_SVG+'</button>'+
+    '</div></article>';
+}
+
+/* --- state application --- */
+var savedCountEl=document.getElementById("saved-count");
+var unreadEl=document.getElementById("unread-count");
+var markAllBtn=document.getElementById("mark-all-read");
+
+function applyState(){
+  document.querySelectorAll("article.story").forEach(function(a){
+    var url=a.getAttribute("data-url");
+    var meta=byUrl[url]||state.saved[url]||{};
+    var title=meta.title||"";
+    var isSaved=!!state.saved[url];
+    var isRead=!!state.read[url];
+    a.classList.toggle("is-read",isRead);
+    var bm=a.querySelector(".bookmark");
+    if(bm){
+      bm.setAttribute("aria-pressed",isSaved?"true":"false");
+      bm.setAttribute("aria-label",(isSaved?"Remove from saved: ":"Save for later: ")+title);
+      bm.title=isSaved?"Saved — tap to remove":"Keep / save for later";
+    }
+    var rb=a.querySelector(".read-btn");
+    if(rb){
+      rb.setAttribute("aria-pressed",isRead?"true":"false");
+      rb.setAttribute("aria-label",(isRead?"Mark as unread: ":"Mark as read: ")+title);
+      rb.title=isRead?"Read — tap to mark unread":"Mark as read";
+    }
+  });
+  var savedN=Object.keys(state.saved).length;
+  if(savedCountEl)savedCountEl.textContent="("+savedN+")";
+  var unread=stories.filter(function(s){return!state.read[s.url];}).length;
+  if(unreadEl)unreadEl.textContent=unread+" unread";
+  if(markAllBtn)markAllBtn.hidden=unread===0;
+}
+
+/* --- filtering --- */
+var filter={cat:"all",q:"",hideRead:false};
+var expanded={};
+var topSignals=document.getElementById("top-signals");
+var emptyState=document.getElementById("empty-state");
+
+function isFiltering(){return filter.cat!=="all"||filter.q!==""||filter.hideRead;}
+function matches(a){
+  if(filter.cat!=="all"&&a.getAttribute("data-cat")!==filter.cat)return false;
+  if(filter.hideRead&&state.read[a.getAttribute("data-url")])return false;
+  if(filter.q){
+    var s=byUrl[a.getAttribute("data-url")]||{};
+    var hay=[s.title,s.summary,s.source,CAT_LABEL[s.category]||s.category,
+      (s.tags||[]).join(" ")].join(" ").toLowerCase();
+    var words=filter.q.split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])===-1)return false;}
+  }
+  return true;
+}
+function applyFilter(){
+  var filtering=isFiltering();
+  if(topSignals)topSignals.hidden=filtering;
+  var anyVisible=false;
+  document.querySelectorAll("section.cat").forEach(function(sec){
+    var key=sec.getAttribute("data-section");
+    var rows=[].slice.call(sec.querySelectorAll("article.story"));
+    var visible=0;
+    var shown=0;
+    rows.forEach(function(a){
+      /* Unfiltered: top-signals stories appear only under Top signals,
+         never repeated here. Filtering/searching shows all matches. */
+      var isTop=a.getAttribute("data-top")==="1";
+      var show=matches(a)&&(filtering||(!isTop&&(expanded[key]||shown<4)));
+      a.hidden=!show;
+      if(show){visible++;if(!filtering&&!isTop)shown++;}
+    });
+    sec.hidden=visible===0;
+    if(visible>0)anyVisible=true;
+    var note=sec.querySelector(".top-note");
+    if(note)note.hidden=filtering;
+    var rest=rows.filter(function(a){
+      return a.getAttribute("data-top")!=="1";}).length;
+    var btn=sec.querySelector(".show-all");
+    if(btn){
+      btn.hidden=filtering||rest<=4;
+      btn.setAttribute("aria-expanded",expanded[key]?"true":"false");
+      btn.textContent=expanded[key]
+        ?"Show fewer"
+        :"Show all "+rest+" "+(CAT_LABEL[key]||key)+" stories";
+    }
+  });
+  if(emptyState)emptyState.hidden=anyVisible;
+  document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+    var active=chip.getAttribute("data-cat")===filter.cat;
+    chip.setAttribute("aria-pressed",active?"true":"false");
+    chip.classList.toggle("dimmed",filter.cat!=="all"&&!active);
+  });
+  var hideBtn=document.getElementById("hide-read");
+  if(hideBtn)hideBtn.setAttribute("aria-pressed",filter.hideRead?"true":"false");
+}
+
+document.querySelectorAll(".chip[data-cat]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var cat=chip.getAttribute("data-cat");
+    filter.cat=(cat===filter.cat&&cat!=="all")?"all":cat;
+    applyFilter();
+  });
+});
+var searchInput=document.getElementById("q");
+if(searchInput)searchInput.addEventListener("input",function(){
+  filter.q=searchInput.value.trim().toLowerCase();applyFilter();
+});
+var hideBtn=document.getElementById("hide-read");
+if(hideBtn)hideBtn.addEventListener("click",function(){
+  filter.hideRead=!filter.hideRead;applyFilter();
+});
+document.querySelectorAll(".show-all").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-section");
+    expanded[key]=!expanded[key];applyFilter();
+  });
+});
+if(markAllBtn)markAllBtn.addEventListener("click",function(){
+  stories.forEach(function(s){state.read[s.url]=true;});
+  persist();applyState();applyFilter();
+});
+
+/* --- keep / watch toggles (event delegation, covers saved view) --- */
+document.addEventListener("click",function(ev){
+  var bm=ev.target.closest(".bookmark");
+  var rb=ev.target.closest(".read-btn");
+  var btn=bm||rb;
+  if(!btn)return;
+  var article=btn.closest("article.story");
+  if(!article)return;
+  var url=article.getAttribute("data-url");
+  if(bm){
+    if(state.saved[url]){delete state.saved[url];}
+    else{
+      var s=byUrl[url];
+      if(s){
+        state.saved[url]={title:s.title,url:s.url,source:s.source,category:s.category,
+          summary:s.summary,why:s.why,tags:s.tags||[],score:s.score,
+          publishedAt:s.publishedAt||null,editionDate:s.editionDate||PAGE_DATE,
+          savedAt:new Date().toISOString()};
+      }
+    }
+  }else{
+    if(state.read[url]){delete state.read[url];}else{state.read[url]=true;}
+  }
+  persist();
+  if(!document.getElementById("view-saved").hidden)renderSaved();
+  applyState();applyFilter();
+});
+
+/* --- saved view --- */
+function renderSaved(){
+  var list=document.getElementById("saved-list");
+  var empty=document.getElementById("saved-empty");
+  var items=Object.keys(state.saved).map(function(u){return state.saved[u];});
+  items.sort(function(a,b){return String(b.savedAt||"").localeCompare(String(a.savedAt||""));});
+  list.innerHTML=items.map(storyRow).join("");
+  empty.hidden=items.length>0;
+  list.hidden=items.length===0;
+}
+
+/* --- tabs --- */
+var views={briefing:"view-briefing",saved:"view-saved",sources:"view-sources"};
+function showView(view){
+  document.querySelectorAll(".tab[data-view]").forEach(function(t){
+    t.setAttribute("aria-selected",t.getAttribute("data-view")===view?"true":"false");
+  });
+  Object.keys(views).forEach(function(k){
+    document.getElementById(views[k]).hidden=k!==view;
+  });
+  if(view==="saved"){renderSaved();applyState();}
+}
+document.querySelectorAll(".tab[data-view]").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    showView(tab.getAttribute("data-view"));
+    window.scrollTo({top:0});
+  });
+});
+
+/* --- WhatsApp deep link: #story-<stable-id> --- */
+function applyHash(){
+  var m=/^#story-([0-9a-f]{16})$/.exec(window.location.hash||"");
+  if(!m)return;
+  var id="story-"+m[1];
+  document.querySelectorAll("article.story.highlight").forEach(function(a){
+    a.classList.remove("highlight");
+  });
+  var el=document.getElementById(id);
+  if(el){
+    showView("briefing");
+    filter.cat="all";filter.q="";filter.hideRead=false;
+    if(searchInput)searchInput.value="";
+    var sec=el.closest("section.cat");
+    if(sec)expanded[sec.getAttribute("data-section")]=true;
+    applyState();applyFilter();
+    if(el.hidden){
+      var topEl=document.getElementById(id+"-top");
+      if(topEl&&!topEl.hidden)el=topEl;
+    }
+  }else{
+    var inSaved=Object.keys(state.saved).some(function(u){return storyId(u)===m[1];});
+    if(!inSaved)return;
+    showView("saved");
+    applyState();
+    el=document.getElementById(id+"-saved");
+    if(!el)return;
+  }
+  el.classList.add("highlight");
+  try{el.scrollIntoView({block:"start"});}catch(e){}
+}
+window.addEventListener("hashchange",applyHash);
+
+/* --- localised dates --- */
+document.querySelectorAll("time[datetime]").forEach(function(t){
+  var iso=t.getAttribute("datetime");
+  if(iso)t.textContent=relDate(iso);
+});
+var upd=document.getElementById("updated-at");
+if(upd&&upd.getAttribute("data-iso")){
+  var d=new Date(upd.getAttribute("data-iso"));
+  if(!isNaN(d))upd.textContent="Updated "+d.toLocaleString(undefined,
+    {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+
+applyState();
+applyFilter();
+applyHash();
+})();
+</script>
+</body></html>
